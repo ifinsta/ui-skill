@@ -1,10 +1,11 @@
 /* assistant.js — a simulated voice assistant. No dependencies, no servers of
    our own: it uses only browser APIs.
 
-     Orb          a dotted globe (Fibonacci sphere, procedural land) on a 2D
-                  canvas. It breathes when idle, ripples with your voice by
-                  frequency band, swirls while thinking and pulses with its
-                  own words while speaking. Colours come from theme tokens.
+     Portrait     a human head, neck and shoulders sculpted from dots and lit
+                  like a halftone engraving. It blinks, follows the pointer
+                  with its eyes and head, leans in and shivers with your voice
+                  while listening, looks up with a light sweep while thinking
+                  and moves its jaw with its own words. Colours from tokens.
      Hearing      getUserMedia + Web Audio AnalyserNode (levels, 8 bands).
      Listening    Web Speech API SpeechRecognition (interim + final text).
                   Not every browser has it; typing always works.
@@ -26,7 +27,7 @@
   if (!root) return;
   const $ = (s) => root.querySelector(s) || document.querySelector(s);
   const els = {
-    canvas: $(".c-voice__orb"),
+    canvas: $(".c-voice__portrait"),
     stateLabel: $("[data-voice-state]"),
     timer: $("[data-voice-timer]"),
     caption: $(".c-voice__caption"),
@@ -75,51 +76,113 @@
   }
 
   /* ===================================================================
-     Orb renderer
+     Portrait renderer: a sculpted head, neck and shoulders made of dots.
+     The surface is an ellipsoid shaped by facial features (Gaussian bumps
+     in yaw/pitch space), sampled along curved rows like an engraving.
+     Every frame each dot is rotated, lit by a fixed light and drawn as a
+     halftone: shadow (or light, in dark themes) grows the dot. The jaw
+     opens with speech, the eyes blink and follow the pointer, the head
+     turns toward the pointer, leans in while listening and looks up while
+     thinking.
      =================================================================== */
-  const orb = (function () {
+  const portrait = (function () {
     const canvas = els.canvas;
     const ctx = canvas.getContext("2d");
-    const N = 3600;
-    const pts = new Array(N);
+    const EYE_A = 0.31, EYE_B = 0.16, MOUTH_B = -0.48;
 
-    // 3D value noise for landmasses (deterministic).
-    function hash(x, y, z) {
-      let h = x * 374761393 + y * 668265263 + z * 2147483647;
-      h = (h ^ (h >>> 13)) * 1274126177;
-      return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+    const g = (a, b, a0, b0, sa, sb) => Math.exp(-(((a - a0) / sa) ** 2 + ((b - b0) / sb) ** 2));
+    const smooth = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+    const FEATURES = [
+      // a0, b0, sa, sb, amount  (yaw/pitch in radians, amount in head radii)
+      [0, 0.02, 0.07, 0.2, 0.09],                         // nose bridge
+      [0, -0.17, 0.09, 0.08, 0.15],                       // nose tip
+      [0.1, -0.22, 0.05, 0.05, 0.04], [-0.1, -0.22, 0.05, 0.05, 0.04], // nostril wings
+      [0, -0.33, 0.06, 0.05, -0.02],                      // philtrum
+      [EYE_A, EYE_B, 0.13, 0.08, -0.12], [-EYE_A, EYE_B, 0.13, 0.08, -0.12], // eye sockets
+      [EYE_A, EYE_B - 0.01, 0.065, 0.045, 0.04], [-EYE_A, EYE_B - 0.01, 0.065, 0.045, 0.04], // eyeballs
+      [0.3, 0.3, 0.16, 0.05, 0.05], [-0.3, 0.3, 0.16, 0.05, 0.05], // brows
+      [0, 0.55, 0.5, 0.25, 0.03],                         // forehead
+      [0.55, -0.05, 0.16, 0.12, 0.05], [-0.55, -0.05, 0.16, 0.12, 0.05], // cheekbones
+      [0.45, -0.35, 0.14, 0.12, -0.02], [-0.45, -0.35, 0.14, 0.12, -0.02], // cheek hollows
+      [0, -0.43, 0.16, 0.035, 0.05],                      // upper lip
+      [0, -0.53, 0.14, 0.04, 0.05],                       // lower lip
+      [0, MOUTH_B, 0.18, 0.015, -0.03],                   // mouth crease
+      [0, -0.78, 0.16, 0.09, 0.07],                       // chin
+      [1.45, 0.08, 0.07, 0.16, 0.06], [-1.45, 0.08, 0.07, 0.16, 0.06], // ears
+    ];
+    function headPoint(a, b) {
+      let r = 1;
+      for (const f of FEATURES) r += f[4] * g(a, b, f[0], f[1], f[2], f[3]);
+      const cb = Math.cos(b);
+      const front = Math.max(0, Math.cos(a));            // 1 at the face, 0 at the ears and behind
+      let x = Math.sin(a) * cb * r * 0.74;
+      let y = Math.sin(b) * r * (1 + 0.1 * smooth(0, 0.9, -b) * front); // a longer lower face
+      let z = Math.cos(a) * cb * r * 0.88;
+      if (Math.abs(a) > Math.PI / 2) z *= 1.1;            // fuller cranium
+      const jaw = smooth(0.12, 0.95, -b);                 // jaw tapers to the chin
+      x *= 1 - 0.4 * jaw * (0.4 + 0.6 * front);
+      if (Math.abs(a) > Math.PI / 2) { y += 0.12 * smooth(0.3, 1.1, -b); z *= 1 - 0.2 * smooth(0.3, 1.1, -b); } // skull base tucks into the neck
+      return [x, y, z];
     }
-    const fade = (t) => t * t * (3 - 2 * t);
-    function noise(x, y, z) {
-      const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
-      const xf = fade(x - xi), yf = fade(y - yi), zf = fade(z - zi);
-      let v = 0;
-      for (let dx = 0; dx < 2; dx++) for (let dy = 0; dy < 2; dy++) for (let dz = 0; dz < 2; dz++) {
-        const w = (dx ? xf : 1 - xf) * (dy ? yf : 1 - yf) * (dz ? zf : 1 - zf);
-        v += w * hash(xi + dx, yi + dy, zi + dz);
+    function normalOf(fn, u, v, e) {
+      const p1 = fn(u + e, v), p2 = fn(u - e, v), p3 = fn(u, v + e), p4 = fn(u, v - e);
+      const du = [p1[0] - p2[0], p1[1] - p2[1], p1[2] - p2[2]];
+      const dv = [p3[0] - p4[0], p3[1] - p4[1], p3[2] - p4[2]];
+      let n = [du[1] * dv[2] - du[2] * dv[1], du[2] * dv[0] - du[0] * dv[2], du[0] * dv[1] - du[1] * dv[0]];
+      const p = fn(u, v);
+      const len = Math.hypot(n[0], n[1], n[2]) || 1;
+      n = [n[0] / len, n[1] / len, n[2] / len];
+      // orient outward from the body's axis
+      if (n[0] * p[0] + n[2] * (p[2]) + (fn === headPoint ? n[1] * p[1] : 0) < 0) n = [-n[0], -n[1], -n[2]];
+      return n;
+    }
+    // Neck and shoulders: a surface of revolution around the vertical axis.
+    // Torso cross-section: an ellipse whose width and depth follow the height.
+    function bodySize(y) {
+      // trapezius: a long, gentle slope from the neck; deltoid: rounds over
+      const trap = smooth(-1.08, -1.55, y);
+      const delt = Math.sin(smooth(-1.45, -1.9, y) * Math.PI / 2);
+      const arm = smooth(-1.95, -2.5, y);                                    // arms fall slightly inward
+      const rx = 0.33 + 0.55 * trap + 0.62 * delt - 0.12 * arm;
+      const rz = 0.31 + 0.14 * trap + 0.12 * delt;
+      return [rx, rz];
+    }
+    function bodyRadius(y) { return bodySize(y)[0]; }
+    function bodyPoint(a, y) {
+      const [rx, rz] = bodySize(y);
+      return [Math.sin(a) * rx, y, Math.cos(a) * rz - 0.06];
+    }
+
+    const pts = [];
+    const STEP = 0.04;
+    // Head rows (curved engraving lines)
+    for (let b = -1.02; b <= 1.5; b += STEP) {
+      const count = Math.max(6, Math.round((2 * Math.PI * Math.cos(b) * 0.9) / STEP));
+      const offset = (Math.round(b / STEP) % 2) * 0.5;
+      for (let k = 0; k < count; k++) {
+        const a = -Math.PI + ((k + offset) / count) * 2 * Math.PI;
+        const p = headPoint(a, b);
+        const n = normalOf(headPoint, a, b, 0.01);
+        const jawW = smooth(0, 0.06, MOUTH_B - b) * (1 - smooth(0.35, 0.9, Math.abs(a))) * (b > -1.0 ? 1 : 0) * (Math.abs(a) < 1.2 ? 1 : 0);
+        const eyeD = Math.min(Math.hypot((a - EYE_A) / 1, (b - EYE_B)), Math.hypot((a + EYE_A), (b - EYE_B)));
+        const mouthD = Math.abs(a) < 0.2 ? Math.abs(b - MOUTH_B) : 9;
+        pts.push({ p, n, a, b, part: 0, jawW, eye: eyeD < 0.11, mouth: mouthD < 0.06, seed: Math.random() });
       }
-      return v;
     }
-    function fbm(x, y, z) {
-      let a = 0.5, f = 1, v = 0;
-      for (let o = 0; o < 4; o++) { v += a * noise(x * f, y * f, z * f); a *= 0.5; f *= 2.03; }
-      return v;
+    // Neck and shoulders
+    for (let y = -0.72; y >= -2.35; y -= STEP * 0.95) {
+      const [rx, rz] = bodySize(y);
+      const count = Math.max(8, Math.round((Math.PI * (rx + rz) * 1.0) / STEP));
+      for (let k = 0; k < count; k++) {
+        const a = -Math.PI + ((k + (Math.round(y / STEP) % 2) * 0.5) / count) * 2 * Math.PI;
+        const p = bodyPoint(a, y);
+        const n = normalOf(bodyPoint, a, y, 0.01);
+        pts.push({ p, n, a, b: y, part: y < -1.22 ? 2 : 1, jawW: 0, eye: false, mouth: false, seed: Math.random() });
+      }
     }
+    const eyeIdx = pts.map((q, i) => (q.eye ? i : -1)).filter((i) => i >= 0);
 
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < N; i++) {
-      const y = 1 - (i / (N - 1)) * 2;
-      const r = Math.sqrt(1 - y * y);
-      const th = golden * i;
-      const x = Math.cos(th) * r, z = Math.sin(th) * r;
-      const n = fbm(x * 1.15 + 4.1, y * 1.15 + 9.3, z * 1.15 + 1.7);
-      const lat = Math.asin(y);
-      pts[i] = { x, y, z, lat, lon: Math.atan2(z, x), land: n > 0.5 && Math.abs(y) < 0.9, seed: hash(i, 7, 3) };
-    }
-
-    const buckets = Array.from({ length: 20 }, () => []);
-    const bucketColor = new Array(20);
-    let colors = null;
+    let colors = null, darkInk = true;
     function readColor(token) {
       const probe = document.createElement("span");
       probe.className = "u-visually-hidden";
@@ -130,7 +193,9 @@
       return m.slice(0, 3);
     }
     function theme() {
-      colors = { ink: readColor("--color-fg-default"), faint: readColor("--color-fg-faint"), accent: readColor("--color-bg-accent"), bad: readColor("--color-fg-bad") };
+      colors = { ink: readColor("--color-fg-default"), accent: readColor("--color-bg-accent") };
+      const [r, gg, bb] = colors.ink;
+      darkInk = (0.2126 * r + 0.7152 * gg + 0.0722 * bb) / 255 < 0.5;      // light theme: dots are shadow
     }
     const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
     const rgb = (c) => "rgb(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + ")";
@@ -144,82 +209,123 @@
       canvas.width = w; canvas.height = h;
     }
 
-    let rotY = 0.6, rotX = -0.32, drag = null, spin = 0;
+    // Pointer: the head turns and the eyes look toward it; drag turns further.
+    const look = { x: 0, y: 0, tx: 0, ty: 0 };
+    let dragYaw = 0, dragPitch = 0, drag = null;
+    window.addEventListener("pointermove", (e) => {
+      const r = canvas.getBoundingClientRect();
+      look.tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width * 0.9)));
+      look.ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.4)) / (r.height * 0.9)));
+      if (drag) {
+        dragYaw = Math.max(-0.9, Math.min(0.9, dragYaw + (e.clientX - drag.x) * 0.006));
+        dragPitch = Math.max(-0.35, Math.min(0.35, dragPitch + (e.clientY - drag.y) * 0.004));
+        drag.moved += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
+        drag.x = e.clientX; drag.y = e.clientY;
+      }
+      wake();
+    }, { passive: true });
     canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener("pointermove", (e) => {
-      if (!drag) return;
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      drag.moved += Math.abs(dx) + Math.abs(dy);
-      rotY += dx * 0.008; rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.008));
-      spin = dx * 0.0004;
-      drag.x = e.clientX; drag.y = e.clientY; wake();
-    });
-    canvas.addEventListener("pointerup", () => {
-      const tap = drag && drag.moved < 6;
-      drag = null;
-      if (tap) toggleListening();   // tap the globe to talk
-    });
+    canvas.addEventListener("pointerup", () => { const tap = drag && drag.moved < 6; drag = null; if (tap) toggleListening(); });
+
+    // Blinks: every 2.5-6 s, 150 ms.
+    let nextBlink = 2000, blinkStart = -1;
+    const L = (() => { const v = [-0.55, 0.42, 0.72]; const l = Math.hypot(...v); return v.map((c) => c / l); })();
 
     function draw(t, dt) {
       if (!colors) theme();
       const still = reduced();
-      const energy = Math.max(S.level, S.speakEnv);
-      if (!drag) {
-        spin *= 0.95;
-        rotY += still ? 0 : dt * (0.00010 + 0.00045 * energy + 0.0012 * S.think) + spin;
-      }
-      ctx.clearRect(0, 0, w, h);
-      const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.4;
-      const cyR = Math.cos(rotY), syR = Math.sin(rotY), cxR = Math.cos(rotX), sxR = Math.sin(rotX);
       const amp = still ? 0.3 : 1;
-      const breathe = still ? 0 : Math.sin(t * 0.0012) * 0.008;
-      const tint = Math.min(1, S.listenBlend * (0.35 + S.level * 1.4));
-      const ink = mix(colors.ink, colors.accent, tint * 0.85);
-      const ocean = mix(colors.faint, colors.accent, tint * 0.6);
-      const sp = S.speakEnv, th = S.think, lv = S.level;
-      const base = (still ? 1.3 : 1.15) * dpr * 1.12;
+      look.x += (look.tx - look.x) * 0.08;
+      look.y += (look.ty - look.y) * 0.08;
+      if (!drag) { dragYaw *= 0.985; dragPitch *= 0.985; }
 
-      for (let i = 0; i < N; i++) {
-        const p = pts[i];
-        // displacement
-        const bandIdx = Math.min(7, Math.floor(((p.lat / Math.PI) + 0.5) * 8));
-        const band = S.bands[bandIdx];
-        let d = 1 + breathe;
-        d += amp * lv * 0.16 * band * (0.65 + 0.35 * Math.sin(p.lon * 4 + t * 0.006));
-        d += amp * th * 0.045 * Math.sin(p.lat * 9 - t * 0.008 + p.lon * 2);
-        d += amp * sp * 0.10 * (0.5 + 0.5 * Math.sin(p.lat * 6 + t * 0.012 + p.seed * 6.28));
-        // rotate Y then X
-        const x1 = p.x * cyR - p.z * syR;
-        const z1 = p.x * syR + p.z * cyR;
-        const y2 = p.y * cxR - z1 * sxR;
-        const z2 = p.y * sxR + z1 * cxR;
-        if (z2 < -0.2) continue; // back hemisphere hidden like the reference
-        const depth = (z2 + 0.2) / 1.2; // 0 back .. 1 front
-        const px = cx + x1 * R * d;
-        const py = cy - y2 * R * d;
-        const twinkle = th > 0.01 ? 0.75 + 0.25 * Math.sin(t * 0.02 + p.seed * 40) : 1;
-        let size, alpha, col;
-        if (p.land) {
-          size = base * (1.35 + 1.0 * depth);
-          alpha = (0.22 + 0.7 * depth) * twinkle;
-          col = ink;
-        } else {
-          size = base * (1.0 + 0.6 * depth);
-          alpha = (0.1 + 0.42 * depth) * twinkle;
-          col = ocean;
-        }
-        // limb fade so the edge dissolves softly
-        alpha *= Math.min(1, depth * 2.4);
-        // Batch round dots into alpha buckets: ~20 fills per frame, not 3600.
-        const bucket = (p.land ? 10 : 0) + Math.min(9, Math.floor(alpha * 10));
-        buckets[bucket].push(px, py, size / 2);
-        bucketColor[bucket] = col;
+      // Pose
+      const thinkLook = S.think;
+      let yaw = dragYaw + (still ? 0 : Math.sin(t * 0.00035) * 0.12) + look.x * 0.32 - thinkLook * 0.18;
+      let pitch = -0.05 + dragPitch + look.y * 0.12 - thinkLook * 0.12 + S.listenBlend * 0.04 + (still ? 0 : S.speakEnv * Math.sin(t * 0.004) * 0.03);
+      const roll = still ? 0 : (Math.sin(t * 0.00027) * 0.03 + thinkLook * 0.06);
+      const lean = 1 + S.listenBlend * 0.025 + S.level * 0.02;
+      const jaw = amp * Math.min(1, S.speakEnv * 1.1);
+
+      // Eyes: pointer gaze, up-left while thinking, blink
+      if (!still) {
+        if (blinkStart < 0 && t > nextBlink) blinkStart = t;
+        if (blinkStart >= 0 && t - blinkStart > 170) { blinkStart = -1; nextBlink = t + 2500 + Math.random() * 3500; }
       }
-      for (let k = 0; k < 20; k++) {
+      const lid = blinkStart >= 0 ? Math.sin(((t - blinkStart) / 170) * Math.PI) : 0;
+      const gazeA = look.x * 0.045 - thinkLook * 0.04;
+      const gazeB = -look.y * 0.03 + thinkLook * 0.03;
+      const scanB = 1.4 - ((t * 0.0012) % 3.4);   // thinking sweep from crown to shoulders
+
+      ctx.clearRect(0, 0, w, h);
+      const R = Math.min(w / 3.3, h / 3.5) * lean;
+      const cx = w / 2, cy = h * 0.36;
+      const tint = Math.min(1, S.listenBlend * (0.3 + S.level * 1.3));
+      const ink = mix(colors.ink, colors.accent, tint * 0.85);
+      const base = R * 0.0135;
+
+      const rots = [
+        [yaw, pitch, roll],              // head
+        [yaw * 0.45, pitch * 0.3, roll * 0.3], // neck
+        [yaw * 0.12, 0, 0],              // shoulders
+      ].map(([ya, pi, ro]) => ({ cy: Math.cos(ya), sy: Math.sin(ya), cp: Math.cos(pi), sp: Math.sin(pi), cr: Math.cos(ro), sr: Math.sin(ro) }));
+      const pivot = -0.8; // the head pivots at the top of the neck
+
+      for (let i = 0; i < pts.length; i++) {
+        const q = pts[i];
+        let [x, y, z] = q.p;
+        // jaw opens downward and back from the mouth line
+        if (q.jawW > 0 && jaw > 0.001) { y -= jaw * 0.11 * q.jawW; z -= jaw * 0.03 * q.jawW; }
+        // listening: the surface shivers with the voice, band by height
+        if (S.level > 0.01 && q.part === 0) {
+          const band = S.bands[Math.min(7, Math.max(0, Math.floor((q.b + 1) / 2.5 * 8)))];
+          const k = amp * S.level * band * 0.025 * Math.sin(q.a * 9 + t * 0.012 + q.seed * 6);
+          x += q.n[0] * k; y += q.n[1] * k; z += q.n[2] * k;
+        }
+        const r = rots[q.part];
+        // rotate about the neck pivot: roll (z), pitch (x), yaw (y)
+        y -= pivot;
+        let x1 = x * r.cr - y * r.sr, y1 = x * r.sr + y * r.cr;
+        let y2 = y1 * r.cp - z * r.sp, z2 = y1 * r.sp + z * r.cp;
+        let x3 = x1 * r.cy + z2 * r.sy, z3 = -x1 * r.sy + z2 * r.cy;
+        y2 += pivot;
+        if (z3 < -0.15) continue;
+        // rotate the normal the same way
+        const n = q.n;
+        const nx1 = n[0] * r.cr - n[1] * r.sr, ny1 = n[0] * r.sr + n[1] * r.cr;
+        const ny2 = ny1 * r.cp - n[2] * r.sp, nz2 = ny1 * r.sp + n[2] * r.cp;
+        const nx3 = nx1 * r.cy + nz2 * r.sy, nz3 = -nx1 * r.sy + nz2 * r.cy;
+        if (nz3 < -0.05) continue;                                      // back faces
+        const lambert = Math.max(0, nx3 * L[0] + ny2 * L[1] + nz3 * L[2]);
+        let light = 0.1 + 0.9 * lambert;
+        // features drawn on top of the shading
+        let ink2 = 0;
+        if (q.eye) {
+          const ea = q.a > 0 ? EYE_A : -EYE_A;
+          const d = Math.hypot(q.a - (ea + gazeA), (q.b - (EYE_B - 0.005 + gazeB)) * 1.3);
+          const open = 1 - lid;
+          ink2 += open * (d < 0.026 ? 0.95 : d < 0.055 ? 0.5 : 0) + lid * (Math.abs(q.b - EYE_B) < 0.03 ? 0.5 : 0);
+        }
+        if (q.mouth) ink2 += 0.25 + jaw * 0.75 * (1 - Math.abs(q.a) / 0.2);
+        if (S.think > 0.01) light += S.think * 0.35 * Math.exp(-((q.b - scanB) ** 2) / 0.004);
+        light = Math.min(1, light);
+        let tone = darkInk ? (1 - light) * 0.9 + ink2 : light * (1 - ink2 * 0.9);
+        // fade the bust out toward the bottom like a vignette
+        tone = 0.12 + 0.88 * Math.max(0, Math.min(1, tone));             // every dot stays visible, like an engraving
+        if (q.part === 2) tone *= 1 - smooth(-1.7, -2.3, q.b);           // the bust fades out at the bottom
+        if (tone < 0.04) continue;
+        const persp = 1 / (1 - z3 * 0.12);
+        const px = cx + x3 * R * persp;
+        const py = cy - y2 * R * persp;
+        const rad = base * persp * (0.35 + 0.95 * tone);
+        const bucket = Math.min(11, Math.floor(tone * 12));
+        buckets[bucket].push(px, py, rad);
+      }
+      ctx.fillStyle = rgb(ink);
+      for (let k = 0; k < 12; k++) {
         const b = buckets[k];
         if (!b.length) continue;
-        ctx.globalAlpha = ((k % 10) + 0.5) / 10;
-        ctx.fillStyle = rgb(bucketColor[k]);
+        ctx.globalAlpha = 0.25 + 0.75 * ((k + 0.5) / 12);
         ctx.beginPath();
         for (let j = 0; j < b.length; j += 3) {
           ctx.moveTo(b[j] + b[j + 2], b[j + 1]);
@@ -229,8 +335,10 @@
         b.length = 0;
       }
       ctx.globalAlpha = 1;
+      return eyeIdx.length;
     }
-    return { draw, resize, theme };
+    const buckets = Array.from({ length: 12 }, () => []);
+    return { draw, resize, theme, idle: () => blinkStart < 0 };
   })();
 
   /* ===================================================================
@@ -253,7 +361,7 @@
       S.speakEnv *= 0.88;
     }
     root.style.setProperty("--voice-level", Math.max(S.level, S.speakEnv * 0.6).toFixed(3));
-    orb.draw(t, dt);
+    portrait.draw(t, dt);
     updateTimer();
     const busy = S.state !== "idle" || S.level > 0.01 || S.speakEnv > 0.01 || S.think > 0.01 || S.timerEnd;
     idleFrames = busy ? 0 : idleFrames + 1;
@@ -263,9 +371,9 @@
   let visible = true;
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible) wake(); }).observe(els.canvas);
   document.addEventListener("visibilitychange", wake);
-  new ResizeObserver(() => { orb.resize(); wake(); }).observe(els.canvas);
-  new MutationObserver(() => { orb.theme(); wake(); }).observe(html, { attributes: true, attributeFilter: ["data-theme", "data-brand", "data-motion"] });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { orb.theme(); wake(); });
+  new ResizeObserver(() => { portrait.resize(); wake(); }).observe(els.canvas);
+  new MutationObserver(() => { portrait.theme(); wake(); }).observe(html, { attributes: true, attributeFilter: ["data-theme", "data-brand", "data-motion"] });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { portrait.theme(); wake(); });
 
   /* ===================================================================
      Microphone analysis
@@ -380,7 +488,7 @@
       setState("idle");
       if (after) after();
     }
-    // Timed reveal: drives captions and the orb even without a voice.
+    // Timed reveal: drives captions and the portrait even without a voice.
     const msPerWord = S.voiceOn ? 330 : 210;
     let tick = 0;
     const fallback = setInterval(() => {
@@ -439,7 +547,7 @@
     if (!SR) {
       if (!mic) { setState("error", "No microphone"); notice("No microphone was found. Type below or try the demo."); return; }
       setState("listening");
-      notice("This browser can hear you but cannot transcribe speech. The globe follows your voice; type below to talk to the assistant.");
+      notice("This browser can hear you but cannot transcribe speech. The portrait follows your voice; type below to talk to the assistant.");
       wantListening = true;
       return;
     }
@@ -576,7 +684,7 @@
       return { text: "Opening the " + m + ".", then: () => { window.location.href = page; } };
     } },
     { re: /\b(weather|forecast|rain)\b/, run: () => ({ text: "I can't reach live data in this demo. I'm a simulation that runs entirely in your browser, so nothing you say leaves it except through your browser's own speech service." }) },
-    { re: /\b(design system|this (site|page|kit)|ui skill|how (are|were) you (made|built))\b/, run: () => ({ text: "I'm built with the kit on this site: a dotted globe drawn on a canvas, the browser's own speech recognition and voice, and tokens for every colour, so I follow light, dark and high contrast." }) },
+    { re: /\b(design system|this (site|page|kit)|ui skill|how (are|were) you (made|built))\b/, run: () => ({ text: "I'm built with the kit on this site: a portrait sculpted from a few thousand dots on a canvas, the browser's own speech recognition and voice, and tokens for every colour, so I follow light, dark and high contrast." }) },
     { re: /\b(joke|funny)\b/, run: () => ({ text: "Why did the designer break up with the grid? It kept putting them in boxes." }) },
     { re: /\b(what can you do|help|commands|how does this work)\b/, run: () => ({ text: "Try: switch to dark mode, make it green, set a timer for ten seconds, what is twelve times seven, what time is it, open the dashboard, or start dictation." }) },
     { re: /\b(thank(s| you)|cheers)\b/, run: () => ({ text: "Any time." }) },
@@ -706,8 +814,8 @@
     }
   });
 
-  if (!SR) notice("Live transcription isn't available in this browser. The globe still follows your microphone, and you can type or try the demo.");
-  orb.resize();
+  if (!SR) notice("Live transcription isn't available in this browser. The portrait still follows your microphone, and you can type or try the demo.");
+  portrait.resize();
   setState("idle");
   // Show the loop on arrival for a few seconds if asked (?demo=1), e.g. for screenshots.
   if (/[?&]demo=1\b/.test(location.search)) runDemo("What can you do");
