@@ -24,7 +24,7 @@ little JavaScript: **no third-party code, fonts, CDNs or build step.**
 | CLI output, a TUI, terminal styling | `references/terminal.md` | `examples/terminal.html`, `examples/cli/demo.py` |
 | Animation, transitions, motion graphics | `references/motion.md` | `examples/motion.html` |
 | 3D, WebGL, depth effects | `references/3d.md` | `examples/3d.html`, `examples/js/scene.js` |
-| A voice assistant, dictation, conversational UI | `references/voice.md` | `examples/assistant.html`, `examples/js/assistant.js` |
+| A voice assistant, dictation, conversational UI, a talking head | `references/voice.md` | `examples/assistant.html`, `examples/js/assistant.js`, `examples/js/head.js` |
 | Illustrations, page art, icons | `references/art.md` | `assets/art/`, `assets/icons/sprite.svg` |
 | Tokens, themes, dark mode, brands | `references/theming.md`, `references/foundations.md` | `examples/index.html#themes` |
 | CSS structure, naming, adding components | `references/architecture.md` | `assets/css/` |

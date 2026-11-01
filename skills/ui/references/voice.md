@@ -19,10 +19,10 @@ between "Start listening" and "Stop listening"). Never rely on the portrait alon
 
 | State | Portrait | Pill | Sound/voice |
 |---|---|---|---|
-| idle | slow head sway, blinks, eyes and head follow the pointer | Ready | — |
+| idle | eye contact, saccades, varied blinks, a resting smile; eyes and head follow the pointer | Ready | — |
 | listening | leans in, tints to accent, the surface shivers with your voice by frequency band | red dot + Listening | — |
-| thinking | looks up and aside, a band of light sweeps down the face | blue dot + Thinking | — (keep it under 1.5 s or say "One moment") |
-| speaking | the jaw moves with each syllable and word | accent dot + Speaking | the reply, captioned word by word |
+| thinking | glances up and aside, brows knit slightly | blue dot + Thinking | — (keep it under 1.5 s or say "One moment") |
+| speaking | viseme lip-sync in step with each spoken word, nods on stressed vowels | accent dot + Speaking | the reply, captioned word by word |
 | error | at rest | amber dot + what's wrong | — |
 
 ## Rules
@@ -66,46 +66,79 @@ between "Start listening" and "Stop listening"). Never rely on the portrait alon
 - Editing: "scratch that" removes the last phrase. "Stop dictation" ends.
 - Copy and clear buttons next to the editor; typing into the same editor works.
 
-## The portrait
+## The head (`examples/js/head.js`)
 
-A realistic head (no neck or body) rendered as a fine, modern point cloud: about
-9,000 visible dots spread evenly over the surface, with no engraving rows. The
-silhouette and chin dissolve into scattered points, a few motes float around
-it, and every dot breathes slightly so it feels alive. Dots carry meaning
-only through motion and tone; the state is always also in words.
+A realistic head rendered as a fine point cloud with WebGL2, sculpted in code:
+no downloaded scans, no libraries, nothing to licence. Browsers without
+WebGL2 fall back to the 2D point portrait in `assistant.js`.
 
-- **Sculpture**: an ellipsoid head shaped by Gaussian bumps in yaw/pitch space:
-  brow ridge, eye sockets and eyeballs, a broad nose with alar wings, full
-  lips on a slightly smiling mouth line, cheekbones, nasolabial folds, chin,
-  ears; a jaw that tapers to the chin and a rounded skull.
-- **Likeness**: close-cropped hair as a slightly denser, darker region with a
-  natural hairline, eyebrows, almond eyes with iris, pupil and lids, nostrils
-  and lip tone. Proportions were taken from a reference photo; the photo itself
-  is not shipped.
-- **Light**: a soft key light from the upper left, ambient fill and a small
-  specular highlight, rotated with the head every frame. In light themes shadow
-  darkens and grows the dot; in dark themes light does.
-- **Mouth rig**: two values, *open* (the jaw drops along a hinge that follows
-  the lips, then runs flat to the cheeks) and *wide* (the vowel shape, from a
-  round "oo" to a wide "ee"). Between the parted lips a recessed sheet of dots
-  forms the mouth cavity, with a hint of upper teeth when wide open.
-  - **While you dictate or talk**, the mouth mirrors you: *open* follows your
-    loudness, *wide* follows the balance of high to low frequencies, and each
-    recognised word adds a small pulse.
-  - **Typed dictation** mouths the inserted words, one pulse per word.
-  - **While the assistant speaks**, the mouth lip-syncs a syllable envelope
-    plus a pulse on each spoken word boundary.
-- **Life**: blinks every 2.5 to 6 s; eyes and head follow the pointer; a slow
-  idle sway; drag to turn the head; tap the face to talk. While listening it
-  leans in and tints to the accent; while thinking it looks up and aside as a
-  band of light sweeps down.
-- **Theme**: ink and accent colours read from tokens, re-read on theme and
-  brand changes.
-- **Power**: back-facing dots are rejected before any other work; round dots
-  are batched into 14 tone buckets (14 fills a frame); renders only while
-  visible; DPR capped at 2.
-- **Reduced motion**: no sway, breathing, motes or blinking; the mouth moves at
-  35% amplitude; the state is still clear from tint, ring and words.
+### Model
+- **Lofted from anatomy, not an inflated sphere.** For each height, a table
+  gives the half-width, the face depth and the skull depth (classical
+  proportions: eyes at half height, nose base and lip line in thirds). Cross-
+  sections are flat across the face and round behind.
+- **Sculpted features**: eye sockets with lids that hug real eyeballs (the lid
+  crease falls out of the geometry), brow ridge, glabella, a nose built from a
+  bridge profile with tip, alae, alar creases and nostrils, philtrum, lips with
+  volume and a cupid's bow, mouth corners, cheekbones, cheeks, nasolabial folds,
+  chin, temples. Ears are sculpted sheets with helix, antihelix, concha and lobe.
+- **True openings**: the eyes and mouth are holes in the mesh. Behind them sit
+  eyeballs (sclera, iris with radial texture, pupil, limbal ring, a sharp
+  catchlight), upper and lower teeth, a tongue and a dark mouth cavity.
+- **Likeness** from the reference photo: proportions, close-cropped hair with a
+  natural hairline, eyebrows, lash lines, skin and lip tone, a resting smile.
+  The photo itself is not shipped.
+
+### Rendering
+- A hidden depth pass of the mesh gives true occlusion: teeth vanish behind
+  closed lips, eyes sit under the lids, the back of the head hides itself.
+- About 42,000 dots are Poisson-disk samples spread by surface area (denser in
+  hair, brows and the central face), so there are no rows, spirals or moiré.
+  Each dot is bound to its triangle and follows the rig.
+- One light model for every theme: a key light, fill, rim, specular and baked
+  cavity occlusion. Light themes draw shadow as ink; dark themes draw light.
+- Cost: about 0.6 s to build once; about 2.5 ms of JavaScript per frame.
+
+### Rig (blendshape channels)
+| Channel | Motion |
+|---|---|
+| jaw | rotation about the jaw hinge; the lower lip drops most at the centre, so the opening is a lens, not a box |
+| press | lips meet and roll in (M, B, P) |
+| funnel | lips push forward and round, corners draw in (O, U, W, CH, R) |
+| stretch | corners pull out, lips thin (E, I, S) |
+| tuck | lower lip rolls under the upper teeth (F, V) |
+| raise | upper lip lifts |
+| smile, brow | expression: resting smile, attentive brows, a knit while thinking |
+| blink L/R | the upper lid slides down over the eyeball surface |
+| tongue up/out | tongue tip for T, D, N, L and TH |
+
+### Viseme lip-sync
+- **Text to visemes**: letter-to-sound rules (digraphs such as th, sh, ch, ph,
+  oo, ee, ou, a silent final e) map words to 13 visemes: sil, PP, FF, TH, DD,
+  kk, CH, SS, RR, aa, E, I, O, U.
+- **Timing**: vowels last longer than consonants, closures hold long enough to
+  read, and there is a short rest between words. Neighbouring visemes blend
+  (coarticulation) and each channel eases in fast and out slower.
+- **The assistant speaking**: the schedule is re-anchored on every spoken word
+  boundary (`speechSynthesis` `onboundary`, or the caption timer when the voice
+  is muted), so the lips stay in step with the audio.
+- **You dictating or talking**: each newly recognised word is mouthed as it
+  arrives, gated by your microphone level, so the mouth closes the moment you
+  stop. Before any words arrive, the shape is estimated from your voice's
+  spectrum (bright = "s/ee", dark = "o/oo", otherwise "ah"). Typed dictation is
+  mouthed word by word too.
+
+### Life
+Saccades between fixations and microsaccade tremor; blinks of varied length,
+sometimes doubled, sometimes triggered by a large saccade; mostly eye contact
+when idle, eyes on you while listening or speaking, a glance up and aside while
+thinking; the head follows the gaze slowly, sways a little, nods on stressed
+vowels and gives a small listening nod when you pause. Drag to turn the head;
+tap it to talk.
+
+**Reduced motion**: no saccades, sway or nods; lip-sync at half amplitude.
+**No full-face tint**: the listening state shows in the halo, the mic ring and
+words, never by turning the skin a colour.
 
 ## Browser APIs and their limits
 
