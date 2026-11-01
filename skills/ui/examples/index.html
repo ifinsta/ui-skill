@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <meta name="description" content="The style guide and example gallery for the UI skill: tokens, themes, components and use cases.">
+  <title>UI Skill — style guide and examples</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to content</a>
+
+  <header class="c-site-header">
+    <div class="o-container c-site-header__inner">
+      <a class="c-site-header__brand" href="index.html">
+        <svg class="c-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="32" height="32" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg>
+        UI Skill
+      </a>
+      <nav class="c-site-header__nav" aria-label="Main">
+        <a class="c-site-header__link" href="#examples">Examples</a>
+        <a class="c-site-header__link" href="#themes">Themes</a>
+        <a class="c-site-header__link" href="#tokens">Tokens</a>
+        <a class="c-site-header__link" href="#components">Components</a>
+      </nav>
+      <fieldset class="c-segmented" data-ui="theme-picker" hidden>
+        <legend class="u-visually-hidden">Theme</legend>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="auto"><span class="c-segmented__label"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-monitor"/></svg><span class="u-visually-hidden">Auto</span></span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="light"><span class="c-segmented__label"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-sun"/></svg><span class="u-visually-hidden">Light</span></span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="dark"><span class="c-segmented__label"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-moon"/></svg><span class="u-visually-hidden">Dark</span></span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="dim"><span class="c-segmented__label"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-dim"/></svg><span class="u-visually-hidden">Dim</span></span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="contrast"><span class="c-segmented__label"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-contrast"/></svg><span class="u-visually-hidden">High contrast</span></span></label>
+      </fieldset>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="c-masthead" aria-labelledby="title">
+      <div class="c-art c-art--contours" aria-hidden="true"></div>
+      <div class="o-container c-masthead__inner">
+        <a class="c-masthead__eyebrow" href="#themes"><span class="c-status c-status--info">New</span> Five modes, three brands, one token file</a>
+        <h1 class="c-masthead__title" id="title">One design system for <em>every surface</em> you ship</h1>
+        <p class="c-masthead__lede">Web apps, checkouts, marketing pages, docs, diagrams, terminals, motion and 3D. Accessible by default, responsive without breakpoints, themeable to the last pixel, and free of third-party code.</p>
+        <div class="c-masthead__actions">
+          <a class="c-button c-button--primary c-button--lg" href="#examples">See the examples <svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></a>
+          <a class="c-button c-button--lg" href="#components">Browse components</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="o-container o-stack o-stack--section">
+
+      <!-- ================================================= Examples -->
+      <section class="c-demo-section" id="examples" aria-labelledby="examples-title">
+        <div class="c-demo-section__head">
+          <p class="c-overline">Use cases</p>
+          <h2 class="c-demo-section__title" id="examples-title">Examples</h2>
+          <p class="u-muted">Each page is plain HTML on the shared kit. Open one, switch the theme, shrink the window, tab through it.</p>
+        </div>
+        <ul class="o-grid o-grid--gap-lg" role="list">
+          <li class="c-card c-card--link">
+            <div class="c-example-art"><div class="c-art c-art--grid c-art--fade-center" aria-hidden="true"></div><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-grid"/></svg></div>
+            <h3 class="c-card__title"><a href="dashboard.html">Dashboard</a></h3>
+            <p class="c-card__body">App shell with a collapsible sidebar, one hero figure, a stat strip, a chart, a table and an activity feed.</p>
+          </li>
+          <li class="c-card c-card--link">
+            <div class="c-example-art"><div class="c-art c-art--rosette" aria-hidden="true"></div><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-card"/></svg></div>
+            <h3 class="c-card__title"><a href="checkout.html">Checkout</a></h3>
+            <p class="c-card__body">Phone-first transactional column: who is asking, how much, methods that work without script, a receipt.</p>
+          </li>
+          <li class="c-card c-card--link">
+            <div class="c-example-art"><div class="c-art c-art--lattice c-art--fade-center" aria-hidden="true"></div><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-lock"/></svg></div>
+            <h3 class="c-card__title"><a href="signin.html">Sign in</a></h3>
+            <p class="c-card__body">Authentication with passkey first, honest errors and a password field that can be revealed.</p>
+          </li>
+          <li class="c-card c-card--link">
+            <div class="c-example-art"><div class="c-art c-art--arcs" aria-hidden="true"></div><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-sparkle"/></svg></div>
+            <h3 class="c-card__title"><a href="landing.html">Landing page</a></h3>
+            <p class="c-card__body">Marketing site: masthead, features, product art, pricing, testimonials, FAQ and a call to action.</p>
+          </li>
+          <li class="c-card c-card--link">
+            <div class="c-example-art"><div class="c-art c-art--waves" aria-hidden="true"></div><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-file"/></svg></div>
+            <h3 class="c-card__title"><a href="docs.html">Documentation</a></h3>
+            <p class="c-card__body">Long-form reading: table of contents, prose, callouts, code with copy, keyboard shortcuts.</p>
+          </li>
+          <li class="c-card c-card--link">
+            <div class="c-example-art"><div class="c-art c-art--constellation" aria-hidden="true"></div><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-diagram"/></svg></div>
+            <h3 class="c-card__title"><a href="diagrams.html">Diagrams</a></h3>
+            <p class="c-card__body">Architecture, flowchart, sequence, state machine and timeline in themeable inline SVG.</p>
+          </li>
+          <li class="c-card c-card--link">
+            <div class="c-example-art"><div class="c-art c-art--grid c-art--fade-center" aria-hidden="true"></div><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-terminal"/></svg></div>
+            <h3 class="c-card__title"><a href="terminal.html">Terminal</a></h3>
+            <p class="c-card__body">CLI output that reads well: help, progress, tables, errors that say how to fix them, and colour that degrades.</p>
+          </li>
+          <li class="c-card c-card--link">
+            <div class="c-example-art"><div class="c-art c-art--waves c-art--soft" aria-hidden="true"></div><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-wave"/></svg></div>
+            <h3 class="c-card__title"><a href="motion.html">Motion</a></h3>
+            <p class="c-card__body">Durations, easings, choreography, scroll-driven reveals, view transitions and a motion graphic.</p>
+          </li>
+          <li class="c-card c-card--link">
+            <div class="c-example-art"><div class="c-art c-art--horizon" aria-hidden="true"></div><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-cube"/></svg></div>
+            <h3 class="c-card__title"><a href="3d.html">3D</a></h3>
+            <p class="c-card__body">CSS 3D tilt, flip and cube, and a dependency-free WebGL scene that is themed, keyboard-driven and pauses when hidden.</p>
+          </li>
+          <li class="c-card c-card--link">
+            <div class="c-example-art"><svg class="c-illo" viewBox="0 0 160 120" aria-hidden="true"><ellipse class="c-illo__ground" cx="80" cy="102" rx="58" ry="8"/><path class="c-illo__shade" d="M30 62h100l-8 34H38z"/><path class="c-illo__line" d="M30 62h100l-8 34H38z"/><path class="c-illo__paper" d="M44 62 52 28h56l8 34"/><path class="c-illo__line" d="M44 62 52 28h56l8 34"/><path class="c-illo__line" d="M30 62h28c2 8 8 12 22 12s20-4 22-12h28"/><path class="c-illo__accent" d="M122 16v10M117 21h10"/></svg></div>
+            <h3 class="c-card__title"><a href="states.html">States</a></h3>
+            <p class="c-card__body">Empty, loading, error, offline, not found, no access and success, each with art and one next action.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ================================================= Themes -->
+      <section class="c-demo-section" id="themes" aria-labelledby="themes-title">
+        <div class="c-demo-section__head">
+          <p class="c-overline">Theming</p>
+          <h2 class="c-demo-section__title" id="themes-title">Every theme, from one set of tokens</h2>
+          <p class="u-muted">Modes, brands and densities are independent attributes. They work on the whole page or on any part of it: each tile below sets its own <code>data-theme</code>.</p>
+        </div>
+        <div class="c-theme-matrix">
+          <div class="c-theme-tile" data-theme="light">
+            <span class="c-theme-tile__name">data-theme="light"</span>
+            <div class="o-cluster"><span class="c-status c-status--ok">Paid</span><span class="c-status c-status--warn">Due</span><span class="c-status c-status--bad">Failed</span></div>
+            <p class="c-money"><span class="c-money__currency">USD</span>1,284.00</p>
+            <div class="o-cluster"><button class="c-button c-button--primary c-button--sm" type="button">Primary</button><button class="c-button c-button--sm" type="button">Secondary</button></div>
+          </div>
+          <div class="c-theme-tile" data-theme="dark">
+            <span class="c-theme-tile__name">data-theme="dark"</span>
+            <div class="o-cluster"><span class="c-status c-status--ok">Paid</span><span class="c-status c-status--warn">Due</span><span class="c-status c-status--bad">Failed</span></div>
+            <p class="c-money"><span class="c-money__currency">USD</span>1,284.00</p>
+            <div class="o-cluster"><button class="c-button c-button--primary c-button--sm" type="button">Primary</button><button class="c-button c-button--sm" type="button">Secondary</button></div>
+          </div>
+          <div class="c-theme-tile" data-theme="dim">
+            <span class="c-theme-tile__name">data-theme="dim"</span>
+            <div class="o-cluster"><span class="c-status c-status--ok">Paid</span><span class="c-status c-status--warn">Due</span><span class="c-status c-status--bad">Failed</span></div>
+            <p class="c-money"><span class="c-money__currency">USD</span>1,284.00</p>
+            <div class="o-cluster"><button class="c-button c-button--primary c-button--sm" type="button">Primary</button><button class="c-button c-button--sm" type="button">Secondary</button></div>
+          </div>
+          <div class="c-theme-tile" data-theme="contrast">
+            <span class="c-theme-tile__name">data-theme="contrast"</span>
+            <div class="o-cluster"><span class="c-status c-status--ok">Paid</span><span class="c-status c-status--warn">Due</span><span class="c-status c-status--bad">Failed</span></div>
+            <p class="c-money"><span class="c-money__currency">USD</span>1,284.00</p>
+            <div class="o-cluster"><button class="c-button c-button--primary c-button--sm" type="button">Primary</button><button class="c-button c-button--sm" type="button">Secondary</button></div>
+          </div>
+          <div class="c-theme-tile" data-theme="light" data-brand="violet">
+            <span class="c-theme-tile__name">light + brand="violet"</span>
+            <div class="o-cluster"><span class="c-chip" aria-current="true">Selected</span><a href="#themes">A link</a></div>
+            <div class="c-progress" role="progressbar" aria-label="Upload" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"></div>
+            <div class="o-cluster"><button class="c-button c-button--primary c-button--sm" type="button">Primary</button><button class="c-button c-button--quiet c-button--sm" type="button">Quiet</button></div>
+          </div>
+          <div class="c-theme-tile" data-theme="dark" data-brand="forest">
+            <span class="c-theme-tile__name">dark + brand="forest"</span>
+            <div class="o-cluster"><span class="c-chip" aria-current="true">Selected</span><a href="#themes">A link</a></div>
+            <div class="c-progress" role="progressbar" aria-label="Upload" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"></div>
+            <div class="o-cluster"><button class="c-button c-button--primary c-button--sm" type="button">Primary</button><button class="c-button c-button--quiet c-button--sm" type="button">Quiet</button></div>
+          </div>
+          <div class="c-theme-tile" data-theme="dim" data-brand="ember">
+            <span class="c-theme-tile__name">dim + brand="ember"</span>
+            <div class="o-cluster"><span class="c-chip" aria-current="true">Selected</span><a href="#themes">A link</a></div>
+            <div class="c-progress" role="progressbar" aria-label="Upload" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"></div>
+            <div class="o-cluster"><button class="c-button c-button--primary c-button--sm" type="button">Primary</button><button class="c-button c-button--quiet c-button--sm" type="button">Quiet</button></div>
+          </div>
+          <div class="c-theme-tile" data-theme="light" data-density="compact">
+            <span class="c-theme-tile__name">light + density="compact"</span>
+            <div class="c-field"><label class="c-field__label" for="tm-q">Search</label><input class="c-input" id="tm-q" type="search" placeholder="Ref, email, amount"></div>
+            <div class="o-cluster"><button class="c-button c-button--primary c-button--sm" type="button">Apply</button><button class="c-button c-button--sm" type="button">Reset</button></div>
+          </div>
+        </div>
+        <div class="o-cluster o-cluster--lg">
+          <fieldset class="o-stack o-stack--xs">
+            <legend class="c-demo-label">Brand for this page</legend>
+            <div class="c-segmented" data-ui="pref" data-axis="brand" hidden>
+              <label class="c-segmented__option"><input type="radio" name="brand" value="default" checked><span class="c-segmented__label">Blue</span></label>
+              <label class="c-segmented__option"><input type="radio" name="brand" value="violet"><span class="c-segmented__label">Violet</span></label>
+              <label class="c-segmented__option"><input type="radio" name="brand" value="forest"><span class="c-segmented__label">Forest</span></label>
+              <label class="c-segmented__option"><input type="radio" name="brand" value="ember"><span class="c-segmented__label">Ember</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="o-stack o-stack--xs">
+            <legend class="c-demo-label">Motion</legend>
+            <div class="c-segmented" data-ui="pref" data-axis="motion" hidden>
+              <label class="c-segmented__option"><input type="radio" name="motion" value="auto" checked><span class="c-segmented__label">System</span></label>
+              <label class="c-segmented__option"><input type="radio" name="motion" value="reduce"><span class="c-segmented__label">Reduce</span></label>
+              <label class="c-segmented__option"><input type="radio" name="motion" value="full"><span class="c-segmented__label">Full</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- ================================================= Tokens -->
+      <section class="c-demo-section" id="tokens" aria-labelledby="tokens-title">
+        <div class="c-demo-section__head">
+          <p class="c-overline">Foundations</p>
+          <h2 class="c-demo-section__title" id="tokens-title">Tokens</h2>
+          <p class="u-muted">Components read semantic tokens only. Every text pair below is checked for 4.5:1 in every theme and brand by <code>scripts/contrast.py</code>.</p>
+        </div>
+        <div>
+          <p class="c-demo-label">Colour</p>
+          <ul class="c-swatches" role="list">
+            <li class="c-swatch c-swatch--canvas"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">bg-canvas</span><span class="c-swatch__use">Page ground</span></span></li>
+            <li class="c-swatch c-swatch--surface"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">bg-surface</span><span class="c-swatch__use">Cards, inputs</span></span></li>
+            <li class="c-swatch c-swatch--sunken"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">bg-sunken</span><span class="c-swatch__use">Wells, code</span></span></li>
+            <li class="c-swatch c-swatch--selected"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">bg-selected</span><span class="c-swatch__use">Current item</span></span></li>
+            <li class="c-swatch c-swatch--accent"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">bg-accent</span><span class="c-swatch__use">Interactive</span></span></li>
+            <li class="c-swatch c-swatch--brand"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">fg-brand</span><span class="c-swatch__use">Marks only</span></span></li>
+            <li class="c-swatch c-swatch--ink"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">fg-default</span><span class="c-swatch__use">Text</span></span></li>
+            <li class="c-swatch c-swatch--muted"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">fg-muted</span><span class="c-swatch__use">Helper text</span></span></li>
+            <li class="c-swatch c-swatch--line"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">border-default</span><span class="c-swatch__use">Hairlines</span></span></li>
+            <li class="c-swatch c-swatch--line-strong"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">border-strong</span><span class="c-swatch__use">Control edges, 3:1</span></span></li>
+            <li class="c-swatch c-swatch--ok"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">fg-ok</span><span class="c-swatch__use">Success</span></span></li>
+            <li class="c-swatch c-swatch--warn"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">fg-warn</span><span class="c-swatch__use">Attention</span></span></li>
+            <li class="c-swatch c-swatch--bad"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">fg-bad</span><span class="c-swatch__use">Error, destructive</span></span></li>
+            <li class="c-swatch c-swatch--info"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">fg-info</span><span class="c-swatch__use">Information</span></span></li>
+            <li class="c-swatch c-swatch--viz"><span class="c-swatch__chip"></span><span class="c-swatch__meta"><span class="c-swatch__name">viz-1 … viz-6</span><span class="c-swatch__use">Chart series</span></span></li>
+          </ul>
+        </div>
+        <div class="o-grid o-grid--lg o-grid--gap-lg">
+          <div class="c-panel c-panel--keep">
+            <div class="c-panel__head"><h3 class="c-panel__title">Type scale</h3><span class="c-panel__meta">System stack, no downloads</span></div>
+            <div class="c-panel__body c-specimen">
+              <span class="c-specimen__token">display</span><span class="c-specimen__sample c-specimen__sample--display">Aa</span>
+              <span class="c-specimen__token">4xl</span><span class="c-specimen__sample c-specimen__sample--4xl">Page hero</span>
+              <span class="c-specimen__token">2xl · 22</span><span class="c-specimen__sample c-specimen__sample--2xl">App page title</span>
+              <span class="c-specimen__token">xl · 20</span><span class="c-specimen__sample c-specimen__sample--xl">Section heading</span>
+              <span class="c-specimen__token">base · 16</span><span class="c-specimen__sample c-specimen__sample--base">Public body text reads at sixteen.</span>
+              <span class="c-specimen__token">md · 14</span><span class="c-specimen__sample c-specimen__sample--md">Dense app body text reads at fourteen.</span>
+              <span class="c-specimen__token">xs · 12</span><span class="c-specimen__sample c-specimen__sample--xs">Overline and table head</span>
+              <span class="c-specimen__token">mono</span><span class="c-specimen__sample c-specimen__sample--mono">USD 12,480.50</span>
+            </div>
+          </div>
+          <div class="o-stack o-stack--lg">
+            <div class="c-panel c-panel--keep">
+              <div class="c-panel__head"><h3 class="c-panel__title">Space · 4 px grid</h3></div>
+              <div class="c-panel__body c-scale">
+                <span class="c-scale__item"><span class="c-scale__bar c-scale__bar--1"></span>1</span>
+                <span class="c-scale__item"><span class="c-scale__bar c-scale__bar--2"></span>2</span>
+                <span class="c-scale__item"><span class="c-scale__bar c-scale__bar--3"></span>3</span>
+                <span class="c-scale__item"><span class="c-scale__bar c-scale__bar--4"></span>4</span>
+                <span class="c-scale__item"><span class="c-scale__bar c-scale__bar--6"></span>6</span>
+                <span class="c-scale__item"><span class="c-scale__bar c-scale__bar--8"></span>8</span>
+                <span class="c-scale__item"><span class="c-scale__bar c-scale__bar--12"></span>12</span>
+                <span class="c-scale__item"><span class="c-scale__bar c-scale__bar--16"></span>16</span>
+                <span class="c-scale__item"><span class="c-scale__bar c-scale__bar--24"></span>24</span>
+              </div>
+            </div>
+            <div class="c-panel c-panel--keep">
+              <div class="c-panel__head"><h3 class="c-panel__title">Corners</h3><span class="c-panel__meta">Restrained: never a pill button</span></div>
+              <div class="c-panel__body c-scale">
+                <span class="c-scale__item"><span class="c-scale__box c-scale__box--2xs"></span>2xs 2</span>
+                <span class="c-scale__item"><span class="c-scale__box c-scale__box--xs"></span>xs 4</span>
+                <span class="c-scale__item"><span class="c-scale__box c-scale__box--sm"></span>sm 6</span>
+                <span class="c-scale__item"><span class="c-scale__box c-scale__box--md"></span>md 8</span>
+                <span class="c-scale__item"><span class="c-scale__box c-scale__box--lg"></span>lg 12</span>
+                <span class="c-scale__item"><span class="c-scale__box c-scale__box--xl"></span>xl 16</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================= Components -->
+      <section class="c-demo-section" id="components" aria-labelledby="components-title">
+        <div class="c-demo-section__head">
+          <p class="c-overline">Library</p>
+          <h2 class="c-demo-section__title" id="components-title">Components</h2>
+          <p class="u-muted">Class names are the contract. Every one has light, dark, dim, contrast, forced-colours and phone behaviour.</p>
+        </div>
+
+        <div class="c-panel c-panel--keep">
+          <div class="c-panel__head"><h3 class="c-panel__title">Buttons</h3><span class="c-panel__meta">One primary per view</span></div>
+          <div class="c-panel__body o-stack">
+            <div class="c-demo-row">
+              <button class="c-button c-button--primary" type="button">Save changes</button>
+              <button class="c-button" type="button">Cancel</button>
+              <button class="c-button c-button--quiet" type="button">Learn more</button>
+              <button class="c-button c-button--danger" type="button"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-trash"/></svg>Delete key</button>
+              <button class="c-button c-button--icon" type="button" aria-label="More actions"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-more"/></svg></button>
+            </div>
+            <div class="c-demo-row">
+              <button class="c-button c-button--primary c-button--sm" type="button">Small</button>
+              <button class="c-button c-button--primary" type="button">Default</button>
+              <button class="c-button c-button--primary c-button--lg" type="button">Large</button>
+              <button class="c-button c-button--primary" type="button" aria-busy="true">Saving</button>
+              <button class="c-button" type="button" disabled>Disabled</button>
+              <button class="c-button" type="button" aria-pressed="true">Toggled</button>
+              <span class="c-button-group" role="group" aria-label="View">
+                <button class="c-button c-button--sm" type="button" aria-pressed="true">Day</button>
+                <button class="c-button c-button--sm" type="button" aria-pressed="false">Week</button>
+                <button class="c-button c-button--sm" type="button" aria-pressed="false">Month</button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="c-panel c-panel--keep">
+          <div class="c-panel__head"><h3 class="c-panel__title">Form controls</h3><span class="c-panel__meta">Visible labels, hints and errors tied by aria-describedby</span></div>
+          <div class="c-panel__body">
+            <form class="c-form-grid" action="#components">
+              <div class="c-field">
+                <label class="c-field__label" for="f-name">Business name</label>
+                <input class="c-input" id="f-name" name="name" autocomplete="organization" value="Halden Studio">
+              </div>
+              <div class="c-field">
+                <label class="c-field__label" for="f-email">Billing email</label>
+                <input class="c-input" id="f-email" name="email" type="email" aria-invalid="true" aria-describedby="f-email-err" value="billing@halden">
+                <p class="c-field__error" id="f-email-err">Enter an email with a domain, like name@example.com.</p>
+              </div>
+              <div class="c-field">
+                <label class="c-field__label" for="f-amount">Amount</label>
+                <div class="c-input-group">
+                  <span class="c-input-group__affix">USD</span>
+                  <input class="c-input c-input--mono" id="f-amount" name="amount" inputmode="decimal" value="1,284.00">
+                </div>
+              </div>
+              <div class="c-field">
+                <label class="c-field__label" for="f-country">Country</label>
+                <select class="c-select" id="f-country" name="country"><option>Kenya</option><option>Germany</option><option>Brazil</option></select>
+              </div>
+              <div class="c-field c-form-grid__full">
+                <label class="c-field__label" for="f-note">Note <span class="c-field__optional">(optional)</span></label>
+                <p class="c-field__hint" id="f-note-hint">Shown on the receipt. Up to 140 characters.</p>
+                <textarea class="c-textarea" id="f-note" name="note" aria-describedby="f-note-hint"></textarea>
+              </div>
+              <fieldset class="c-fieldset">
+                <legend class="c-fieldset__legend">Notifications</legend>
+                <label class="c-check"><input type="checkbox" name="n1" checked><span class="c-check__text">Payment received<span class="c-check__hint">Email me each time money arrives.</span></span></label>
+                <label class="c-check"><input type="checkbox" name="n2"><span class="c-check__text">Weekly summary</span></label>
+              </fieldset>
+              <fieldset class="c-fieldset">
+                <legend class="c-fieldset__legend">Payout schedule</legend>
+                <label class="c-check"><input type="radio" name="payout" checked><span class="c-check__text">Daily</span></label>
+                <label class="c-check"><input type="radio" name="payout"><span class="c-check__text">Weekly</span></label>
+                <label class="c-switch"><input type="checkbox" role="switch" name="auto" checked><span>Automatic payouts</span></label>
+              </fieldset>
+              <fieldset class="c-fieldset c-form-grid__full">
+                <legend class="c-fieldset__legend">Plan</legend>
+                <div class="o-grid o-grid--sm">
+                  <label class="c-choice"><input type="radio" name="plan" checked><span class="c-choice__body"><span class="c-choice__title">Starter</span><span class="c-choice__meta">Up to 1,000 payments a month</span></span></label>
+                  <label class="c-choice"><input type="radio" name="plan"><span class="c-choice__body"><span class="c-choice__title">Growth</span><span class="c-choice__meta">Unlimited, with payouts API</span></span></label>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+
+        <div class="o-grid o-grid--lg">
+          <div class="c-panel c-panel--keep">
+            <div class="c-panel__head"><h3 class="c-panel__title">Status, chips, badges</h3></div>
+            <div class="c-panel__body o-stack">
+              <div class="c-demo-row"><span class="c-status c-status--ok">Paid</span><span class="c-status c-status--warn">Pending</span><span class="c-status c-status--bad">Failed</span><span class="c-status c-status--info">Refunded</span><span class="c-status">Draft</span><span class="c-status c-status--ok c-status--live">Live</span></div>
+              <div class="c-demo-row"><button class="c-chip" type="button" aria-pressed="true">This month</button><button class="c-chip" type="button" aria-pressed="false">Card</button><span class="c-chip">Kenya <button class="c-chip__remove" type="button" aria-label="Remove Kenya"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-x"/></svg></button></span><span class="c-badge">12</span><span class="c-badge c-badge--accent">3</span></div>
+              <div class="c-demo-row"><span class="c-avatar-group"><span class="c-avatar">AK</span><span class="c-avatar">MW</span><span class="c-avatar">JO</span></span><span class="c-env">TEST</span><span class="c-env c-env--live">LIVE</span><span class="c-delta c-delta--up">12.4%</span><span class="c-delta c-delta--down">3.1%</span></div>
+            </div>
+          </div>
+          <div class="c-panel c-panel--keep">
+            <div class="c-panel__head"><h3 class="c-panel__title">Alerts</h3></div>
+            <div class="c-panel__body o-stack o-stack--sm">
+              <div class="c-alert" role="status"><svg class="c-alert__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-info"/></svg><p class="c-alert__title">Payouts move to Mondays</p><p class="c-alert__body">From 1 December, weekly payouts arrive on Monday instead of Friday.</p></div>
+              <div class="c-alert c-alert--ok"><svg class="c-alert__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check-circle"/></svg><p class="c-alert__title">Bank account verified</p><p class="c-alert__body">Payouts will arrive in 1 to 2 working days.</p></div>
+              <div class="c-alert c-alert--bad" role="alert"><svg class="c-alert__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-alert-circle"/></svg><p class="c-alert__title">Card declined</p><p class="c-alert__body">The bank refused it. Try another card or ask the bank why.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="o-grid o-grid--lg">
+          <div class="c-panel c-panel--keep">
+            <div class="c-panel__head"><h3 class="c-panel__title">Tabs</h3><span class="c-panel__meta">Arrow keys move, Home/End jump</span></div>
+            <div class="c-panel__body c-tabs" data-ui="tabs">
+              <div class="c-tabs__list" role="tablist" aria-label="Account">
+                <button class="c-tabs__tab" role="tab" type="button" id="t-1" aria-controls="p-1" aria-selected="true">Overview</button>
+                <button class="c-tabs__tab" role="tab" type="button" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1">Members <span class="c-badge">4</span></button>
+                <button class="c-tabs__tab" role="tab" type="button" id="t-3" aria-controls="p-3" aria-selected="false" tabindex="-1">Security</button>
+              </div>
+              <div class="c-tabs__panel" role="tabpanel" id="p-1" aria-labelledby="t-1" tabindex="0">
+                <dl class="c-kv"><dt class="c-kv__key">Plan</dt><dd class="c-kv__value">Growth</dd><dt class="c-kv__key">Account id</dt><dd class="c-kv__value u-mono">acct_7Hq2N9xKp</dd><dt class="c-kv__key">Region</dt><dd class="c-kv__value">East Africa</dd></dl>
+              </div>
+              <div class="c-tabs__panel" role="tabpanel" id="p-2" aria-labelledby="t-2" tabindex="0" hidden><p>Four people can see this account.</p></div>
+              <div class="c-tabs__panel" role="tabpanel" id="p-3" aria-labelledby="t-3" tabindex="0" hidden><p>Two-step sign-in is on for every member.</p></div>
+            </div>
+          </div>
+          <div class="c-panel c-panel--keep">
+            <div class="c-panel__head"><h3 class="c-panel__title">Overlays and feedback</h3></div>
+            <div class="c-panel__body o-stack">
+              <div class="c-demo-row">
+                <button class="c-button" type="button" commandfor="demo-dialog" command="show-modal">Open dialog</button>
+                <button class="c-button" type="button" data-ui="toast" data-toast-message="Invoice INV-2041 sent to billing@halden.studio" data-toast-tone="ok">Show toast</button>
+                <details class="c-menu" data-ui="menu">
+                  <summary class="c-button">Menu <svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevron-down"/></svg></summary>
+                  <div class="c-menu__panel">
+                    <a class="c-menu__item" href="#components"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-edit"/></svg>Rename</a>
+                    <a class="c-menu__item" href="#components"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-copy"/></svg>Duplicate</a>
+                    <hr class="c-menu__sep">
+                    <a class="c-menu__item c-menu__item--danger" href="#components"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-trash"/></svg>Delete</a>
+                  </div>
+                </details>
+                <span class="c-tooltip"><button class="c-button c-button--icon" type="button" aria-label="Keyboard shortcuts" aria-describedby="tip-1"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-info"/></svg></button><span class="c-tooltip__bubble" role="tooltip" id="tip-1">Press <kbd class="c-kbd">?</kbd> for shortcuts</span></span>
+              </div>
+              <div class="o-stack o-stack--xs">
+                <div class="c-progress" role="progressbar" aria-label="Import" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="c-progress c-progress--indeterminate" role="progressbar" aria-label="Loading"></div>
+              </div>
+              <div class="c-demo-row"><span class="c-spinner" role="status" aria-label="Loading"></span><span class="c-orbit" aria-hidden="true"><span class="c-orbit__ring"></span><span class="c-orbit__ring c-orbit__ring--inner"></span><span class="c-orbit__body"></span><span class="c-orbit__body c-orbit__body--inner"></span></span><span class="c-skeleton c-skeleton--circle"></span><span class="o-stack o-stack--xs u-grow"><span class="c-skeleton"></span><span class="c-skeleton c-skeleton--short"></span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="c-panel">
+          <div class="c-panel__head"><h3 class="c-panel__title">Table</h3><span class="c-panel__meta">Numbers right, mono, with currency</span><a class="c-button c-button--sm" href="dashboard.html">In context</a></div>
+          <div class="c-table-wrap" tabindex="0" role="region" aria-label="Recent payments">
+            <table class="c-table">
+              <thead><tr><th scope="col">Reference</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col" class="c-table__num">Amount</th></tr></thead>
+              <tbody>
+                <tr><td class="c-table__mono">pay_8Jd2kQ</td><td>Amina Kariuki</td><td><span class="c-status c-status--ok">Paid</span></td><td class="c-table__num">USD 1,284.00</td></tr>
+                <tr><td class="c-table__mono">pay_8Jc9pL</td><td>Jonas Weber</td><td><span class="c-status c-status--warn">Pending</span></td><td class="c-table__num">EUR 86.50</td></tr>
+                <tr><td class="c-table__mono">pay_8Jb1xR</td><td>Lucía Ortega</td><td><span class="c-status c-status--bad">Failed</span></td><td class="c-table__num">USD 420.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="o-grid o-grid--lg">
+          <div class="c-panel c-panel--keep">
+            <div class="c-panel__head"><h3 class="c-panel__title">Navigation</h3></div>
+            <div class="c-panel__body o-stack o-stack--lg">
+              <nav class="c-breadcrumb" aria-label="Breadcrumb"><ol class="c-breadcrumb__list"><li class="c-breadcrumb__item"><a href="#components">Payments</a></li><li class="c-breadcrumb__item"><a href="#components">pay_8Jd2kQ</a></li><li class="c-breadcrumb__item"><span aria-current="page">Refund</span></li></ol></nav>
+              <ol class="c-steps" aria-label="Checkout progress"><li class="c-steps__item" data-state="done"><span class="c-steps__label">Details</span></li><li class="c-steps__item" aria-current="step"><span class="c-steps__label">Payment</span></li><li class="c-steps__item"><span class="c-steps__label">Done</span></li></ol>
+              <nav class="c-pagination" aria-label="Pages"><span>1-20 of 248</span><ul class="c-pagination__pages" role="list"><li><a class="c-pagination__page" href="#components" aria-label="Previous page">‹</a></li><li><a class="c-pagination__page" href="#components" aria-current="page">1</a></li><li><a class="c-pagination__page" href="#components">2</a></li><li><a class="c-pagination__page" href="#components">3</a></li><li><a class="c-pagination__page" href="#components" aria-label="Next page">›</a></li></ul></nav>
+            </div>
+          </div>
+          <div class="c-panel c-panel--keep">
+            <div class="c-panel__head"><h3 class="c-panel__title">Disclosure and code</h3></div>
+            <div class="c-panel__body o-stack">
+              <div>
+                <details class="c-disclosure"><summary class="c-disclosure__summary">When do payouts arrive?</summary><div class="c-disclosure__body">One to two working days after the payment settles.</div></details>
+                <details class="c-disclosure"><summary class="c-disclosure__summary">Can I change the currency?</summary><div class="c-disclosure__body">Yes, per payment link. The receipt shows both amounts.</div></details>
+              </div>
+              <div class="c-code">
+                <div class="c-code__bar"><span>shell</span><button class="c-button c-button--quiet c-button--sm" type="button" data-ui="copy" data-copy-target="#code-1" hidden><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-copy"/></svg><span class="c-button__label">Copy</span></button></div>
+                <pre class="c-code__pre" id="code-1" tabindex="0"><code>python3 scripts/check.py</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="c-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title" data-dismiss="backdrop">
+    <div class="c-dialog__head">
+      <h2 class="c-dialog__title" id="demo-dialog-title">Revoke this API key?</h2>
+      <button class="c-dialog__close" type="button" commandfor="demo-dialog" command="close" aria-label="Close"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-x"/></svg></button>
+    </div>
+    <div class="c-dialog__body">
+      <p>Apps using <code>sk_live_…9f2a</code> stop working at once. You cannot undo this.</p>
+    </div>
+    <div class="c-dialog__foot">
+      <button class="c-button" type="button" commandfor="demo-dialog" command="close">Keep key</button>
+      <button class="c-button c-button--danger c-button--primary" type="button" commandfor="demo-dialog" command="close">Revoke key</button>
+    </div>
+  </dialog>
+
+  <footer class="c-site-footer">
+    <div class="o-container c-site-footer__base">
+      <span>Plain HTML, CSS and a little JavaScript. No third-party code.</span>
+      <a href="#main">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

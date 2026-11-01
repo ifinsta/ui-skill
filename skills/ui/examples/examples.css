@@ -1,0 +1,81 @@
+/* examples.css — helpers for the example pages only (swatches, specimens,
+   theme previews). Product code does not need this file. It follows the
+   same rules as the kit: BEM, tokens only, one layer. */
+@import url("../assets/css/ui.css");
+
+@layer overrides {
+  .c-demo-section { display: flex; flex-direction: column; gap: var(--space-6); scroll-margin-block-start: var(--space-20); }
+  .c-demo-section__head { display: flex; flex-direction: column; gap: var(--space-2); max-inline-size: 60ch; }
+  .c-demo-section__title { font-size: var(--text-2xl); letter-spacing: var(--tracking-tight); }
+
+  .c-demo-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .c-demo-label { font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--color-fg-faint); margin-block-end: var(--space-2); }
+
+  /* Swatches */
+  .c-swatches { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 100%), 1fr)); }
+  .c-swatch { display: flex; flex-direction: column; border: var(--border-width) solid var(--color-border-default); border-radius: var(--radius-md); overflow: hidden; background-color: var(--color-bg-surface); }
+  .c-swatch__chip { block-size: 3.5rem; border-block-end: var(--border-width) solid var(--color-border-default); }
+  .c-swatch__meta { padding: var(--space-2) var(--space-3); display: flex; flex-direction: column; gap: 2px; }
+  .c-swatch__name { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-fg-default); overflow-wrap: anywhere; }
+  .c-swatch__use { font-size: var(--text-xs); color: var(--color-fg-muted); }
+  .c-swatch--canvas .c-swatch__chip { background-color: var(--color-bg-canvas); }
+  .c-swatch--surface .c-swatch__chip { background-color: var(--color-bg-surface); }
+  .c-swatch--sunken .c-swatch__chip { background-color: var(--color-bg-sunken); }
+  .c-swatch--selected .c-swatch__chip { background-color: var(--color-bg-selected); }
+  .c-swatch--accent .c-swatch__chip { background-color: var(--color-bg-accent); }
+  .c-swatch--ink .c-swatch__chip { background-color: var(--color-fg-default); }
+  .c-swatch--muted .c-swatch__chip { background-color: var(--color-fg-muted); }
+  .c-swatch--line .c-swatch__chip { background-color: var(--color-border-default); }
+  .c-swatch--line-strong .c-swatch__chip { background-color: var(--color-border-strong); }
+  .c-swatch--brand .c-swatch__chip { background-color: var(--color-fg-brand); }
+  .c-swatch--ok .c-swatch__chip { background-color: var(--color-fg-ok); }
+  .c-swatch--warn .c-swatch__chip { background-color: var(--color-fg-warn); }
+  .c-swatch--bad .c-swatch__chip { background-color: var(--color-fg-bad); }
+  .c-swatch--info .c-swatch__chip { background-color: var(--color-fg-info); }
+  .c-swatch--viz .c-swatch__chip { background: linear-gradient(90deg, var(--color-viz-1) 0 16.6%, var(--color-viz-2) 0 33.3%, var(--color-viz-3) 0 50%, var(--color-viz-4) 0 66.6%, var(--color-viz-5) 0 83.3%, var(--color-viz-6) 0); }
+
+  /* Type specimen */
+  .c-specimen { display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-2) var(--space-4); align-items: baseline; }
+  .c-specimen__token { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-fg-muted); }
+  .c-specimen__sample { overflow-wrap: anywhere; line-height: var(--leading-snug); }
+  .c-specimen__sample--display { font-size: var(--text-display); font-weight: var(--weight-semibold); letter-spacing: -0.035em; line-height: 1.05; }
+  .c-specimen__sample--4xl { font-size: var(--text-4xl); font-weight: var(--weight-semibold); letter-spacing: -0.03em; }
+  .c-specimen__sample--3xl { font-size: var(--text-3xl); font-weight: var(--weight-semibold); }
+  .c-specimen__sample--2xl { font-size: var(--text-2xl); font-weight: var(--weight-semibold); }
+  .c-specimen__sample--xl { font-size: var(--text-xl); font-weight: var(--weight-semibold); }
+  .c-specimen__sample--base { font-size: var(--text-base); }
+  .c-specimen__sample--md { font-size: var(--text-md); }
+  .c-specimen__sample--xs { font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--color-fg-muted); }
+  .c-specimen__sample--mono { font-family: var(--font-mono); font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+
+  /* Scales (space, radius) */
+  .c-scale { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; }
+  .c-scale__item { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-fg-muted); }
+  .c-scale__bar { block-size: 0.5rem; border-radius: var(--radius-2xs); background-color: var(--color-bg-accent); }
+  .c-scale__bar--1 { inline-size: var(--space-1); } .c-scale__bar--2 { inline-size: var(--space-2); }
+  .c-scale__bar--3 { inline-size: var(--space-3); } .c-scale__bar--4 { inline-size: var(--space-4); }
+  .c-scale__bar--6 { inline-size: var(--space-6); } .c-scale__bar--8 { inline-size: var(--space-8); }
+  .c-scale__bar--12 { inline-size: var(--space-12); } .c-scale__bar--16 { inline-size: var(--space-16); }
+  .c-scale__bar--24 { inline-size: var(--space-24); }
+  .c-scale__box { inline-size: 3.5rem; block-size: 3.5rem; border: var(--border-width) solid var(--color-border-strong); background-color: var(--color-bg-selected); }
+  .c-scale__box--xs { border-radius: var(--radius-xs); } .c-scale__box--sm { border-radius: var(--radius-sm); }
+  .c-scale__box--md { border-radius: var(--radius-md); } .c-scale__box--lg { border-radius: var(--radius-lg); }
+  .c-scale__box--xl { border-radius: var(--radius-xl); } .c-scale__box--2xs { border-radius: var(--radius-2xs); }
+
+  /* Theme matrix: the same card rendered in every mode via local data-theme */
+  .c-theme-matrix { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+  .c-theme-tile { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border: var(--border-width) solid var(--color-border-default); border-radius: var(--radius-lg); }
+  .c-theme-tile__name { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-fg-muted); }
+
+  /* Example cards on the index */
+  .c-example-art { position: relative; isolation: isolate; block-size: 7.5rem; margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) 0; border-block-end: var(--border-width) solid var(--color-border-default); border-start-start-radius: var(--radius-lg); border-start-end-radius: var(--radius-lg); background-color: var(--color-bg-canvas-dense); overflow: hidden; display: grid; place-items: center; color: var(--color-fg-accent); }
+  .c-example-art > svg:not(.c-illo) { inline-size: 2rem; block-size: 2rem; }
+
+  .c-demo-phone { inline-size: 100%; max-inline-size: 24rem; }
+  .c-demo-canvas { padding: var(--space-6); border: var(--border-width) dashed var(--color-border-default); border-radius: var(--radius-md); }
+}
+
+@layer overrides {
+  /* Small frames: keep vector art at its native scale so hairlines stay 1 px. */
+  .c-example-art > .c-art:not(.c-art--lattice):not(.c-art--grid) { -webkit-mask-size: 1600px 900px, 100% 100%; mask-size: 1600px 900px, 100% 100%; }
+}
