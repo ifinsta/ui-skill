@@ -90,7 +90,7 @@ Shipped: `empty`, `search`, `success`, `offline`, `not-found`, `locked`,
 
 ## Icons
 
-See `foundations.md#icons`. The sprite has 72 original icons on one grid. Keep
+See `foundations.md#icons`. The sprite has 88 original icons on one grid. Keep
 new icons consistent: 1.75 stroke, 24 grid, 2-unit safe area, round joins,
 geometric construction, no fills except dots.
 

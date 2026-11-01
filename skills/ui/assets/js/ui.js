@@ -198,12 +198,15 @@
   });
 
   /* ---- Copy ------------------------------------------------------------ */
+  function readText(el) {
+    return (el.tagName === "TEXTAREA" || el.tagName === "INPUT") ? el.value : el.innerText;
+  }
   each('[data-ui="copy"]', function (btn) {
     btn.hidden = false;
     btn.addEventListener("click", function () {
       var target = btn.getAttribute("data-copy-target");
       var text = btn.getAttribute("data-copy-text") ||
-        (target && document.querySelector(target) ? document.querySelector(target).innerText : "");
+        (target && document.querySelector(target) ? readText(document.querySelector(target)) : "");
       var done = function () {
         var label = btn.querySelector(".c-button__label");
         var before = label ? label.textContent : null;

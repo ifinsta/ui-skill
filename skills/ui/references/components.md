@@ -109,6 +109,10 @@ anatomy, variants and states.
 **Band** `c-band` (`--tight` `--sunken` `--surface`) > `__head` (`--center`) `__title`. **Masthead** `c-masthead` > `__inner` (`__eyebrow` `__title` `__lede` `__actions` `__media`). **Feature** `c-feature`. **Pricing** `c-pricing` (cards inside, `c-card--featured`), `__price` `__amount` `__period` `__list`. **Logo cloud** `c-logo-cloud` in a `c-marquee`. **CTA** `c-cta`.
 **Transactional** `c-page-center` > `c-sheet` > `__section` (`__hero`) `__foot`; `c-who` (who is asking), `c-amount`, `c-receipt` (`__key` `__value` `__total`).
 
+## Voice
+
+**Voice assistant** `c-voice` (`--page`, `data-state`, `data-mode`) > `__main` (`__stage` > `__halo` + `canvas.__orb`, `__state` > `__dot` + label + `__timer`, `__caption` > `__interim`, `__controls` > `__mic` + `__side-button`, `__suggestions`, `__type`, `__hint`) and `__side` (`__log` > `__turn--user|--assistant|--action` > `__who` `__text`, `__editor`). `__only-chat` / `__only-dictation` show per mode. See `voice.md`.
+
 ## Terminal, diagrams, art, motion, 3D
 
 `c-terminal` (see `terminal.md`), `c-diagram` (see `diagrams.md`), `c-art` and `c-illo` and `c-mark` (see `art.md`), `c-reveal` `c-stagger` `c-tilt` `c-flip` `c-marquee` `c-ease` (see `motion.md`), `c-scene` `c-cube` `c-canvas-stage` (see `3d.md`).

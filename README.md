@@ -3,11 +3,12 @@
 A dedicated design skill for building interfaces that are **powerful,
 accessible, responsive, themeable and maintainable**, across every surface:
 web apps and dashboards, checkouts and sign-in, marketing and docs sites,
-diagrams and charts, terminal and CLI output, motion graphics and 3D.
+diagrams and charts, terminal and CLI output, voice assistants and dictation,
+motion graphics and 3D.
 
 It ships as an agent skill (`skills/ui/SKILL.md`) with everything it needs:
 deep reference guides, a zero-dependency CSS kit, original icons and generative
-art, eleven worked examples, and gates that keep the rules honest.
+art, twelve worked examples, and gates that keep the rules honest.
 
 > No third-party code, fonts, CDNs or build step. Plain HTML, CSS, SVG and a
 > little JavaScript, under a strict `default-src 'self'` Content Security Policy.
@@ -29,16 +30,18 @@ skills/ui/
     terminal.md            CLI output, colour, progress, errors, help, TUIs
     motion.md              tokens, choreography, view transitions, motion graphics
     3d.md                  CSS 3D and responsible WebGL
+    voice.md               voice assistants: turn-taking, captions, barge-in, dictation
     art.md                 page art, illustrations, icons, marks
     review.md              render, look, interact, run the gates
   assets/
-    css/                   the kit: tokens, themes, reset, base, objects, 14 component files, utilities
+    css/                   the kit: tokens, themes, reset, base, objects, 15 component files, utilities
     js/theme.js            no-flash theme loader
     js/ui.js               progressive enhancement (tabs, menus, dialogs, toasts, copy, tilt…)
-    icons/sprite.svg       72 original line icons
+    icons/sprite.svg       88 original line icons
     art/                   generated patterns, spot illustrations, a sample mark
   examples/                index (style guide), dashboard, checkout, signin, landing,
-                           docs, diagrams, terminal, motion, 3d, states, cli/demo.py
+                           docs, diagrams, terminal, motion, 3d, states, assistant,
+                           cli/demo.py
   scripts/                 check.py, contrast.py, shots.py, art.py, bundle.py, new_component.py
 ```
 
