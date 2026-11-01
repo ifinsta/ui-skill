@@ -136,7 +136,9 @@ assets/
                         workspace (dense tools: toolbar, search, score, bulk bar)
                         touch (app bar, large title, grouped lists, tab bar, fab, sheets, ripple)
                         agent (agent runs: run list, plan, activity, approval gates, diffs, citations)
+                        orb (a simulated globe of points; drawn by js/orb.js)
   js/theme.js           no-flash theme loader (blocking, in <head>)
+  js/orb.js             the orb: a simulated globe (satellites, links, beams)
   js/ui.js              enhancements: theme picker, tabs, menus, dialogs,
                         toasts, copy, sidebar, tilt, flip (data-ui hooks)
   icons/sprite.svg      88 original line icons, 24 grid, currentColor

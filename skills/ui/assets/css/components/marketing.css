@@ -16,7 +16,10 @@
   .c-band__title { font-size: var(--text-3xl); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); line-height: var(--leading-tight); }
 
   /* ---- Masthead ---- */
-  .c-masthead { position: relative; isolation: isolate; padding-block: clamp(4rem, 3rem + 7vw, 9rem) var(--space-section); overflow: hidden; }
+  /* The first content sits close under the header: a hero is already the
+     largest thing on the page and does not need a moat (--space-lead). */
+  .c-masthead { position: relative; isolation: isolate; padding-block: var(--space-lead) var(--space-section); overflow: hidden; }
+  main > .c-band:first-child { padding-block-start: var(--space-lead); }
   .c-masthead__inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-6); }
   .c-masthead__title {
     font-family: var(--font-display);

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="examples.css">
   <script src="../assets/js/ui.js" defer></script>
   <script src="js/scene.js" defer></script>
+  <script src="../assets/js/orb.js" defer></script>
 </head>
 <body>
   <a class="c-skip-link" href="#main">Skip to content</a>
@@ -48,6 +49,15 @@
           <p class="c-canvas-stage__fallback" hidden>This browser cannot draw WebGL. The scene is a turning knot of tube in the accent colour; nothing on this page depends on it.</p>
           <div class="c-canvas-stage__hud"><span class="c-status c-status--info">Interactive</span><span class="u-text-xs u-muted" id="scene-help">Drag, or focus and press <kbd class="c-kbd">←</kbd> <kbd class="c-kbd">→</kbd> <kbd class="c-kbd">+</kbd> <kbd class="c-kbd">−</kbd></span></div>
         </div>
+      </section>
+
+      <section class="o-switcher" aria-labelledby="orb-title">
+        <div class="o-stack">
+          <h2 id="orb-title">A simulated globe, in 2D</h2>
+          <p class="u-muted">The orb (<code>c-orb</code> + <code>assets/js/orb.js</code>) is a field of points on a sphere: continents from noise, satellites on tilted orbits that pass behind it, links that arc between places, and beams that light a place up as if it had just come online. It leans toward the pointer, reads the theme, draws one still frame with reduced motion and stops off-screen.</p>
+          <p class="u-muted">Use it as the one living picture on a page about networks, delivery, reach or presence, behind or beside content. It is decorative: say what it means in text.</p>
+        </div>
+        <div class="c-orb" data-ui="orb" data-orb-satellites="3" data-orb-links="5"><canvas class="c-orb__canvas"></canvas></div>
       </section>
 
       <div class="o-grid o-grid--gap-lg">

@@ -137,6 +137,10 @@ Ripples (`c-ripple__wave`) are added by `ui.js` inside `data-feel="tonal"`. See 
 
 **Agent runs** `c-agent` > `__runs` (`c-runlist` > `__group`, `__item[aria-current]` > `__title` `__meta` `__state`), `__run` (`c-run` > `__head` > `__goal` `__title` `__facts` `__controls`; `__scroll` > `__section` > `__label`; `__composer`), `__context` (sources with `c-cite`, permissions, `c-budget`, memory). Inside the run: `c-plan` > `__step--done|active|waiting|failed|skipped`; `c-stream` > `c-step--thought|tool|edit|message|steer|gate|error`; `c-approval` (`--approved`, `--rejected`) for gates; `c-diff` for edits. Use for any screen where software acts on someone's behalf. Not for a plain chat: use `c-voice` or a simple log. See `agents.md`.
 
+## Orb (orb.css + js/orb.js)
+
+**Orb** `c-orb[data-ui="orb"]` (`--faint`) > `canvas.c-orb__canvas`, optional `__label`. A simulated globe of points with satellites, ground links and signal beams. Decorative; one per view. See `3d.md`.
+
 ## Terminal, diagrams, art, motion, 3D
 
 `c-terminal` (see `terminal.md`), `c-diagram` (see `diagrams.md`), `c-art` and `c-illo` and `c-mark` (see `art.md`), `c-reveal` `c-stagger` `c-tilt` `c-flip` `c-marquee` `c-ease` (see `motion.md`), `c-scene` `c-cube` `c-canvas-stage` (see `3d.md`).

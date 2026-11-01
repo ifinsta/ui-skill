@@ -38,9 +38,10 @@ skills/ui/
     art.md                 page art, illustrations, icons, marks
     review.md              render, look, interact, run the gates
   assets/
-    css/                   the kit: tokens, themes, reset, base, objects, 18 component files, utilities
+    css/                   the kit: tokens, themes, reset, base, objects, 19 component files, utilities
     js/theme.js            no-flash theme loader
     js/ui.js               progressive enhancement (tabs, menus, dialogs, toasts, copy, tilt…)
+    js/orb.js              a simulated globe of points: satellites, links, beams
     icons/sprite.svg       88 original line icons
     art/                   generated patterns, spot illustrations, a sample mark
   examples/                index (style guide), dashboard, checkout, signin, landing,
