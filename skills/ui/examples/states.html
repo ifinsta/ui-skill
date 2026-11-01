@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <title>States — empty, loading, error and success examples</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to content</a>
+  <header class="c-site-header">
+    <div class="o-container c-site-header__inner">
+      <a class="c-site-header__brand" href="index.html"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-left"/></svg>Examples</a>
+      <span class="u-push-end"></span>
+      <fieldset class="c-segmented" data-ui="theme-picker" hidden>
+        <legend class="u-visually-hidden">Theme</legend>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="auto"><span class="c-segmented__label">Auto</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="light"><span class="c-segmented__label">Light</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="dark"><span class="c-segmented__label">Dark</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="contrast"><span class="c-segmented__label">Contrast</span></label>
+      </fieldset>
+    </div>
+  </header>
+  <main id="main" class="o-container c-band c-band--tight o-stack o-stack--xl">
+    <div class="c-page-head">
+      <div class="c-page-head__text">
+        <p class="c-page-head__kicker">States</p>
+        <h1 class="c-page-head__title">Every state says what happened and what to do next</h1>
+        <p class="c-page-head__aside">Empty, loading, waiting, error and success are designed, not left over. Each has one next action. The art is inline SVG tinted by tokens, so it changes with the theme.</p>
+      </div>
+    </div>
+    <div class="o-grid o-grid--lg o-grid--gap-lg">
+      <section class="c-panel c-panel--keep" aria-labelledby="empty-title" id="empty">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="empty-title">Empty: first use</h2></div>
+        <div class="c-empty">
+            <svg class="c-illo c-empty__art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+                <ellipse class="c-illo__ground" cx="80" cy="102" rx="58" ry="8"/>
+              <path class="c-illo__shade" d="M30 62h100l-8 34H38z"/>
+              <path class="c-illo__line" d="M30 62h100l-8 34H38z"/>
+              <path class="c-illo__paper" d="M44 62 52 28h56l8 34"/>
+              <path class="c-illo__line" d="M44 62 52 28h56l8 34"/>
+              <path class="c-illo__line" d="M30 62h28c2 8 8 12 22 12s20-4 22-12h28"/>
+              <path class="c-illo__faint" d="M62 40h36M66 50h28"/>
+              <path class="c-illo__accent" d="M122 16v10M117 21h10"/>
+              <circle class="c-illo__dot" cx="38" cy="22" r="2.5"/>
+              <circle class="c-illo__dot" cx="134" cy="44" r="1.8"/>
+            </svg>
+          <p class="c-empty__title">No payment links yet</p><p class="c-empty__body">A payment link is a page where customers pay you. Make one and share it by email or chat.</p>
+          <div class="c-empty__action o-cluster o-cluster--center"><a class="c-button c-button--primary" href="dashboard.html"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg>Create a payment link</a></div>
+        </div>
+      </section>
+      <section class="c-panel c-panel--keep" aria-labelledby="no-results-title" id="no-results">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="no-results-title">Empty: no results</h2></div>
+        <div class="c-empty">
+            <svg class="c-illo c-empty__art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+                <ellipse class="c-illo__ground" cx="80" cy="104" rx="56" ry="7"/>
+              <rect class="c-illo__paper" x="26" y="20" width="84" height="74" rx="8"/>
+              <rect class="c-illo__line" x="26" y="20" width="84" height="74" rx="8"/>
+              <path class="c-illo__faint" d="M40 38h44M40 52h56M40 66h32M40 80h48"/>
+              <circle class="c-illo__tint" cx="104" cy="66" r="22"/>
+              <circle class="c-illo__accent" cx="104" cy="66" r="22"/>
+              <path class="c-illo__accent" d="m120 82 16 16"/>
+              <path class="c-illo__line" d="M96 66h16"/>
+            </svg>
+          <p class="c-empty__title">No payments match “ortega refund”</p><p class="c-empty__body">Check the spelling, or search by reference, email or amount instead.</p>
+          <div class="c-empty__action o-cluster o-cluster--center"><a class="c-button" href="#no-results">Clear search</a></div>
+        </div>
+      </section>
+      <section class="c-panel c-panel--keep" aria-labelledby="offline-title" id="offline">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="offline-title">Error: offline</h2></div>
+        <div class="c-empty">
+            <svg class="c-illo c-empty__art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+                <ellipse class="c-illo__ground" cx="80" cy="104" rx="54" ry="7"/>
+              <path class="c-illo__paper" d="M46 78a18 18 0 0 1 2-36 26 26 0 0 1 50-6 20 20 0 0 1 16 42z"/>
+              <path class="c-illo__line" d="M46 78a18 18 0 0 1 2-36 26 26 0 0 1 50-6 20 20 0 0 1 16 42z"/>
+              <path class="c-illo__bad" d="M70 54l-6 6a6 6 0 0 0 8 8l6-6M90 62l6-6a6 6 0 0 0-8-8l-6 6"/>
+              <path class="c-illo__bad" d="M77 50l-3-6M85 70l3 6M92 64l6 2M68 56l-6-2"/>
+              <path class="c-illo__faint" d="M58 90v8M80 90v10M102 90v8"/>
+            </svg>
+          <p class="c-empty__title">You are offline</p><p class="c-empty__body">Your changes are saved on this device and will sync when the connection is back.</p>
+          <div class="c-empty__action o-cluster o-cluster--center"><button class="c-button" type="button"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-refresh"/></svg>Try again</button></div>
+        </div>
+      </section>
+      <section class="c-panel c-panel--keep" aria-labelledby="not-found-title" id="not-found">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="not-found-title">Not found (404)</h2></div>
+        <div class="c-empty">
+            <svg class="c-illo c-empty__art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+                <ellipse class="c-illo__ground" cx="80" cy="106" rx="58" ry="7"/>
+              <path class="c-illo__paper" d="M24 26l36-10 40 10 36-10v74l-36 10-40-10-36 10z"/>
+              <path class="c-illo__line" d="M24 26l36-10 40 10 36-10v74l-36 10-40-10-36 10z"/>
+              <path class="c-illo__faint" d="M60 16v74M100 26v74"/>
+              <path class="c-illo__accent" stroke-dasharray="3 5" d="M38 78c10-18 22-6 30-20s18-18 30-6 14 2 18-8"/>
+              <circle class="c-illo__dot" cx="38" cy="78" r="3"/>
+              <circle class="c-illo__tint" cx="120" cy="40" r="10"/>
+              <path class="c-illo__accent" d="M116.5 37a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.3-1.5 2.3M120 46.5v.1"/>
+            </svg>
+          <p class="c-empty__title">This page does not exist</p><p class="c-empty__body">The link may be old or mistyped. The page you wanted might be on the dashboard.</p>
+          <div class="c-empty__action o-cluster o-cluster--center"><a class="c-button c-button--primary" href="dashboard.html">Go to the dashboard</a></div>
+        </div>
+      </section>
+      <section class="c-panel c-panel--keep" aria-labelledby="locked-title" id="locked">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="locked-title">No access (403)</h2></div>
+        <div class="c-empty">
+            <svg class="c-illo c-empty__art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+                <ellipse class="c-illo__ground" cx="80" cy="106" rx="44" ry="7"/>
+              <path class="c-illo__paper" d="M80 12 46 24v26c0 22 14 38 34 46 20-8 34-24 34-46V24z"/>
+              <path class="c-illo__line" d="M80 12 46 24v26c0 22 14 38 34 46 20-8 34-24 34-46V24z"/>
+              <path class="c-illo__faint" d="M80 22 56 31v19c0 16 10 28 24 34"/>
+              <circle class="c-illo__tint" cx="80" cy="50" r="9"/>
+              <path class="c-illo__accent" d="M80 47v12"/>
+              <circle class="c-illo__accent" cx="80" cy="47" r="5"/>
+            </svg>
+          <p class="c-empty__title">You need the Finance role</p><p class="c-empty__body">Payouts are visible to owners and finance members. Amina Kariuki can give you access.</p>
+          <div class="c-empty__action o-cluster o-cluster--center"><button class="c-button" type="button">Ask for access</button></div>
+        </div>
+      </section>
+      <section class="c-panel c-panel--keep" aria-labelledby="paid-title" id="paid">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="paid-title">Success</h2></div>
+        <div class="c-empty">
+            <svg class="c-illo c-empty__art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+                <ellipse class="c-illo__ground" cx="80" cy="106" rx="48" ry="7"/>
+              <path class="c-illo__paper" d="M50 12h60v86l-7.5-5-7.5 5-7.5-5-7.5 5-7.5-5-7.5 5-7.5-5-7.5 5z"/>
+              <path class="c-illo__line" d="M50 12h60v86l-7.5-5-7.5 5-7.5-5-7.5 5-7.5-5-7.5 5-7.5-5-7.5 5z"/>
+              <circle class="c-illo__tint" cx="80" cy="40" r="14"/>
+              <path class="c-illo__ok" d="m73 40 5 5 10-10"/>
+              <path class="c-illo__faint" d="M62 64h36M62 74h24"/>
+              <path class="c-illo__line" d="M62 84h36"/>
+              <path class="c-illo__accent" d="M126 22v8M122 26h8M30 52v6M27 55h6"/>
+            </svg>
+          <p class="c-empty__title">Payment received</p><p class="c-empty__body">USD 64.00 to Northfield Ceramics. A receipt is on its way to your email.</p>
+          <div class="c-empty__action o-cluster o-cluster--center"><a class="c-button" href="checkout.html"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-download"/></svg>Download receipt</a></div>
+        </div>
+      </section>
+      <section class="c-panel" aria-labelledby="loading-title" aria-busy="true">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="loading-title">Loading: skeleton</h2><span class="c-spinner" role="status" aria-label="Loading payments"></span></div>
+        <ul class="c-list" role="list" aria-hidden="true">
+          <li class="c-list__item"><span class="c-skeleton c-skeleton--circle"></span><span class="c-list__main"><span class="c-skeleton c-skeleton--short"></span><span class="c-skeleton"></span></span></li>
+          <li class="c-list__item"><span class="c-skeleton c-skeleton--circle"></span><span class="c-list__main"><span class="c-skeleton c-skeleton--short"></span><span class="c-skeleton"></span></span></li>
+          <li class="c-list__item"><span class="c-skeleton c-skeleton--circle"></span><span class="c-list__main"><span class="c-skeleton c-skeleton--short"></span><span class="c-skeleton"></span></span></li>
+        </ul>
+      </section>
+      <section class="c-panel c-panel--keep" aria-labelledby="wait-title">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="wait-title">Waiting: never claim what is not certain</h2></div>
+        <div class="c-empty">
+          <span class="c-result c-result--wait"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-clock"/></svg></span>
+          <p class="c-empty__title" role="status">Checking with your bank</p>
+          <p class="c-empty__body">This usually takes under a minute. You can close this page; we will email you the result. Do not pay again.</p>
+          <div class="c-progress c-progress--indeterminate u-full" role="progressbar" aria-label="Checking payment"></div>
+        </div>
+      </section>
+      <section class="c-panel c-panel--keep" aria-labelledby="result-title">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="result-title">Outcome marks</h2></div>
+        <div class="c-panel__body o-cluster o-cluster--lg o-cluster--center">
+          <span class="o-stack o-stack--xs u-text-center"><span class="c-result c-result--draw"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg></span><span class="u-text-sm">Paid</span></span>
+          <span class="o-stack o-stack--xs u-text-center"><span class="c-result c-result--bad"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-x"/></svg></span><span class="u-text-sm">Failed</span></span>
+          <span class="o-stack o-stack--xs u-text-center"><span class="c-result c-result--wait"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-clock"/></svg></span><span class="u-text-sm">Checking</span></span>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <title>Pay Northfield Ceramics — checkout example</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to payment</a>
+  <div class="c-page-center">
+    <div class="c-art c-art--lattice c-art--desktop" aria-hidden="true"></div>
+
+    <main class="c-sheet" id="main" aria-labelledby="pay-title">
+      <section class="c-sheet__section c-sheet__hero">
+        <div class="o-cluster o-cluster--between">
+          <div class="c-who">
+            <span class="c-avatar c-avatar--square" aria-hidden="true">N</span>
+            <span class="c-who__text"><span class="c-who__name">Northfield Ceramics</span><span class="c-who__meta">asks you to pay</span></span>
+          </div>
+          <span class="c-env" title="No real money moves in test mode">TEST MODE</span>
+        </div>
+        <div class="c-amount">
+          <h1 class="c-amount__label" id="pay-title">Order NC-1042 · 2 stoneware mugs</h1>
+          <p class="c-amount__value"><span class="c-amount__currency">USD</span>64.00</p>
+        </div>
+        <dl class="c-receipt">
+          <dt class="c-receipt__key">Subtotal</dt><dd class="c-receipt__value">58.00</dd>
+          <dt class="c-receipt__key">Shipping</dt><dd class="c-receipt__value">6.00</dd>
+          <dt class="c-receipt__key c-receipt__total">Total</dt><dd class="c-receipt__value c-receipt__total">USD 64.00</dd>
+        </dl>
+      </section>
+
+      <form class="c-sheet__section" action="states.html#paid" method="get">
+        <ol class="c-steps" aria-label="Progress"><li class="c-steps__item" data-state="done"><span class="c-steps__label">Order</span></li><li class="c-steps__item" aria-current="step"><span class="c-steps__label">Pay</span></li><li class="c-steps__item"><span class="c-steps__label">Receipt</span></li></ol>
+
+        <fieldset class="c-fieldset">
+          <legend class="c-fieldset__legend">How would you like to pay?</legend>
+          <label class="c-choice"><input type="radio" name="method" value="card" checked><span class="c-choice__body"><span class="c-choice__title">Card</span><span class="c-choice__meta">Visa, Mastercard, Amex</span></span><svg class="c-choice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-card"/></svg></label>
+          <label class="c-choice"><input type="radio" name="method" value="mobile"><span class="c-choice__body"><span class="c-choice__title">Mobile money</span><span class="c-choice__meta">Approve on your phone</span></span><svg class="c-choice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg></label>
+          <label class="c-choice"><input type="radio" name="method" value="bank"><span class="c-choice__body"><span class="c-choice__title">Bank transfer</span><span class="c-choice__meta">Arrives in 1 to 2 working days</span></span><svg class="c-choice__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bank"/></svg></label>
+        </fieldset>
+
+        <div class="c-field">
+          <label class="c-field__label" for="email">Email for the receipt</label>
+          <input class="c-input" id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="c-field">
+          <label class="c-field__label" for="cc">Card number</label>
+          <input class="c-input c-input--mono" id="cc" name="cc" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" required>
+        </div>
+        <div class="c-form-grid c-form-grid--tight">
+          <div class="c-field">
+            <label class="c-field__label" for="exp">Expiry</label>
+            <input class="c-input c-input--mono" id="exp" name="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" required>
+          </div>
+          <div class="c-field">
+            <label class="c-field__label" for="cvc">Security code</label>
+            <input class="c-input c-input--mono" id="cvc" name="cvc" inputmode="numeric" autocomplete="cc-csc" aria-describedby="cvc-hint" required>
+            <p class="c-field__hint" id="cvc-hint">3 digits on the back</p>
+          </div>
+        </div>
+        <button class="c-button c-button--primary c-button--lg c-button--block" type="submit"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-lock"/></svg>Pay USD 64.00</button>
+        <p class="u-text-sm u-muted u-text-center">You will not be charged twice if you press again.</p>
+      </form>
+
+      <footer class="c-sheet__foot"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield"/></svg>Payments processed by Halden. <a href="docs.html">Privacy</a></footer>
+    </main>
+  </div>
+</body>
+</html>

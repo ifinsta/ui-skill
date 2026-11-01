@@ -19,8 +19,8 @@
     background-image: radial-gradient(circle at 1px 1px, var(--color-border-default) 1px, transparent 0);
     background-size: 16px 16px;
   }
-  .c-diagram__svg { display: block; inline-size: 100%; block-size: auto; min-inline-size: 36rem; font-family: var(--font-sans); overflow: visible; }
-  .c-diagram__svg--fluid { min-inline-size: 0; }
+  .c-diagram__svg { display: block; block-size: auto; max-inline-size: 100%; min-inline-size: 36rem; margin-inline: auto; font-family: var(--font-sans); overflow: visible; } /* width attribute = natural 1:1 size */
+  .c-diagram__svg--fluid { inline-size: 100%; min-inline-size: 0; }
   .c-diagram__caption { font-size: var(--text-sm); color: var(--color-fg-muted); }
 
   .c-diagram__node { fill: var(--color-bg-surface); stroke: var(--color-border-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }

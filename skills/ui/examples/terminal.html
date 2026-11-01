@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <title>Terminal design — CLI output examples</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to content</a>
+  <header class="c-site-header">
+    <div class="o-container c-site-header__inner">
+      <a class="c-site-header__brand" href="index.html"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-left"/></svg>Examples</a>
+      <span class="u-push-end"></span>
+      <fieldset class="c-segmented" data-ui="theme-picker" hidden>
+        <legend class="u-visually-hidden">Theme</legend>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="auto"><span class="c-segmented__label">Auto</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="light"><span class="c-segmented__label">Light</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="dark"><span class="c-segmented__label">Dark</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="contrast"><span class="c-segmented__label">Contrast</span></label>
+      </fieldset>
+    </div>
+  </header>
+
+  <main id="main" class="o-container c-band c-band--tight o-stack o-stack--xl">
+    <div class="c-page-head">
+      <div class="c-page-head__text">
+        <p class="c-page-head__kicker">Terminal design</p>
+        <h1 class="c-page-head__title">Command-line output people can read, pipe and trust</h1>
+        <p class="c-page-head__aside">Every transcript below is real output from <code>examples/cli/demo.py</code>, a standard-library CLI that follows the rules in <code>references/terminal.md</code>. The terminal follows the page theme; its eight colours are re-tuned per theme to stay at 4.5:1.</p>
+      </div>
+    </div>
+
+    <div class="o-grid o-grid--lg o-grid--gap-lg">
+      <figure class="o-stack o-stack--sm">
+        <div class="c-terminal">
+          <div class="c-terminal__bar"><span class="c-terminal__lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="c-terminal__title">Status: a word, a symbol, then colour</span></div>
+          <pre class="c-terminal__body" tabindex="0"><span class="c-terminal__prompt">$</span><span class="c-terminal__cmd">demo.py status</span>
+<span class="t-bold">Services</span><span class="t-dim">  (test mode)</span>
+  <span class="t-green">✓</span> api       <span class="t-green">healthy   </span><span class="t-dim">   38 ms</span>
+  <span class="t-yellow">!</span> payouts   <span class="t-yellow">degraded  </span><span class="t-dim">   1.2 s</span>
+  <span class="t-green">✓</span> webhooks  <span class="t-green">healthy   </span><span class="t-dim">   51 ms</span>
+  <span class="t-red">✗</span> ledger    <span class="t-red">down      </span><span class="t-dim">       —</span>
+
+<span class="t-red">✗</span> 1 service down. See <span class="t-cyan">demo.py logs ledger</span></pre>
+        </div>
+        <figcaption class="c-diagram__caption">Status reads correctly with colour off: each row has a symbol <em>and</em> a word. Numbers are right-aligned.</figcaption>
+      </figure>
+
+      <figure class="o-stack o-stack--sm">
+        <div class="c-terminal">
+          <div class="c-terminal__bar"><span class="c-terminal__lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="c-terminal__title">NO_COLOR=1: same meaning</span></div>
+          <pre class="c-terminal__body" tabindex="0"><span class="c-terminal__prompt">$</span><span class="c-terminal__cmd">NO_COLOR=1 demo.py status</span>
+Services  (test mode)
+  ✓ api       healthy      38 ms
+  ! payouts   degraded     1.2 s
+  ✓ webhooks  healthy      51 ms
+  ✗ ledger    down             —
+
+✗ 1 service down. See demo.py logs ledger</pre>
+        </div>
+        <figcaption class="c-diagram__caption">Honour <code>NO_COLOR</code>, a non-TTY stdout and <code>TERM=dumb</code>. Fall back to ASCII symbols when the encoding is not UTF-8.</figcaption>
+      </figure>
+
+      <figure class="o-stack o-stack--sm">
+        <div class="c-terminal">
+          <div class="c-terminal__bar"><span class="c-terminal__lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="c-terminal__title">Progress on stderr, result on stdout</span></div>
+          <pre class="c-terminal__body" tabindex="0"><span class="c-terminal__prompt">$</span><span class="c-terminal__cmd">demo.py deploy</span>
+<span class="t-green">✓</span> Build assets    <span class="t-dim">0.7s</span>
+<span class="t-green">✓</span> Run checks      <span class="t-dim">1.0s</span>
+<span class="t-cyan">⠹</span> Upload          <span class="t-cyan">██████████</span><span class="t-dim">░░░░░░░░░░</span> 3/4
+
+<span class="t-green">Deployed</span> <span class="t-bold">v2.14.0</span> to <span class="t-cyan">https://shop.example.com</span>
+<span class="t-dim">  Roll back with: demo.py rollback v2.13.2</span></pre>
+        </div>
+        <figcaption class="c-diagram__caption">Animate only on an interactive stderr; in CI print one line per finished step. End with what changed and how to undo it.</figcaption>
+      </figure>
+
+      <figure class="o-stack o-stack--sm">
+        <div class="c-terminal">
+          <div class="c-terminal__bar"><span class="c-terminal__lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="c-terminal__title">Errors: what, why, fix, docs</span></div>
+          <pre class="c-terminal__body" tabindex="0"><span class="c-terminal__prompt">$</span><span class="c-terminal__cmd">demo.py deploy</span>
+<span class="t-green">✓</span> Build assets    <span class="t-dim">0.7s</span>
+<span class="t-green">✓</span> Run checks      <span class="t-dim">1.0s</span>
+
+<span class="t-red t-bold">error</span>: upload refused: the bucket <span class="t-cyan">static-eu</span> is read-only
+  <span class="t-dim">why </span> the deploy key has the role <span class="t-cyan">viewer</span>
+  <span class="t-dim">fix </span> grant writer:  <span class="t-cyan">demo.py keys grant deploy --role writer</span>
+  <span class="t-dim">docs</span> https://example.com/docs/deploy#permissions
+<span class="c-terminal__prompt">$</span><span class="c-terminal__cmd">echo $?</span>
+1</pre>
+        </div>
+        <figcaption class="c-diagram__caption">Lead with the failure in plain words, then the cause, then a command that fixes it. Exit non-zero.</figcaption>
+      </figure>
+
+      <figure class="o-stack o-stack--sm">
+        <div class="c-terminal">
+          <div class="c-terminal__bar"><span class="c-terminal__lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="c-terminal__title">Tables for people, JSON for programs</span></div>
+          <pre class="c-terminal__body" tabindex="0"><span class="c-terminal__prompt">$</span><span class="c-terminal__cmd">demo.py list</span>
+<span class="t-dim">ID          STATUS            AMOUNT</span>
+pay_8Jd2kQ  <span class="t-green">paid      </span>  USD 1,284.00
+pay_8Jc9pL  <span class="t-yellow">pending   </span>     EUR 86.50
+pay_8Jb1xR  <span class="t-red">failed    </span>    USD 420.00
+<span class="c-terminal__prompt">$</span><span class="c-terminal__cmd">demo.py list --json | jq -r '.[0].id'</span>
+pay_8Jd2kQ</pre>
+        </div>
+        <figcaption class="c-diagram__caption">Headers are dim, not boxed. Offer <code>--json</code> with stable keys and no colour or decoration.</figcaption>
+      </figure>
+
+      <figure class="o-stack o-stack--sm">
+        <div class="c-terminal">
+          <div class="c-terminal__bar"><span class="c-terminal__lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="c-terminal__title">Help that teaches</span></div>
+          <pre class="c-terminal__body" tabindex="0"><span class="c-terminal__prompt">$</span><span class="c-terminal__cmd">demo.py</span>
+<span class="t-bold">usage:</span> demo.py [-h] &lt;command&gt; ...
+
+Reference CLI output: status, progress, tables and errors.
+
+<span class="t-bold">commands:</span>
+  status    show service health
+  deploy    deploy with progress and a summary
+  list      list recent payments
+
+<span class="t-bold">examples:</span>
+  demo.py status
+  demo.py list --json | jq '.[0]'</pre>
+        </div>
+        <figcaption class="c-diagram__caption">No command prints help to stderr and exits 2. Examples come last, because people copy them.</figcaption>
+      </figure>
+    </div>
+
+    <section class="o-stack" aria-labelledby="tui-title">
+      <h2 id="tui-title">A full-screen layout (TUI)</h2>
+      <p class="u-muted u-measure">Box-drawing frames, one focused pane, a key legend on the last line. Always dark here with a local <code>data-theme="dark"</code>.</p>
+      <div class="c-terminal" data-theme="dark">
+        <div class="c-terminal__bar"><span class="c-terminal__lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="c-terminal__title">halden top · 99×11</span></div>
+        <pre class="c-terminal__body" tabindex="0" aria-label="A terminal dashboard with a payments list, a selected payment's details and a key legend"><span class="t-dim">┌─ </span><span class="t-bold">Payments</span><span class="t-dim"> ───────────────────────────────┐</span><span class="t-dim">┌─ </span><span class="t-bold">pay_8Jd2kQ</span><span class="t-dim"> ────────────────────────────────────────────┐</span>
+<span class="t-dim">│</span><span class="t-inverse">▸ pay_8Jd2kQ  paid      USD 1,284.00 </span>   <span class="t-dim">││</span> Customer   Amina Kariuki                              <span class="t-dim">│</span>
+<span class="t-dim">│</span>  pay_8Jc9pL  <span class="t-yellow">pending</span>      EUR 86.50    <span class="t-dim">││</span> Method     Visa •••• 4242                             <span class="t-dim">│</span>
+<span class="t-dim">│</span>  pay_8Jb1xR  <span class="t-red">failed </span>     USD 420.00    <span class="t-dim">││</span> Created    2026-11-01 09:12 UTC                       <span class="t-dim">│</span>
+<span class="t-dim">│</span>  pay_8Ja7mT  <span class="t-green">paid   </span>  KES 15,000.00    <span class="t-dim">││</span>                                                       <span class="t-dim">│</span>
+<span class="t-dim">│</span>  pay_8J9zQe  <span class="t-blue">refund </span>      USD 64.00    <span class="t-dim">││</span><span class="t-dim"> Timeline</span>                                              <span class="t-dim">│</span>
+<span class="t-dim">│</span>                                        <span class="t-dim">││</span>  <span class="t-green">●</span> 09:12:04  created                                  <span class="t-dim">│</span>
+<span class="t-dim">│</span>                                        <span class="t-dim">││</span>  <span class="t-green">●</span> 09:12:05  authorized  <span class="t-dim">bank 302 ms</span>                  <span class="t-dim">│</span>
+<span class="t-dim">│</span>                                        <span class="t-dim">││</span>  <span class="t-green">●</span> 09:12:05  captured                                 <span class="t-dim">│</span>
+<span class="t-dim">└────────────────────────────────────────┘└───────────────────────────────────────────────────────┘</span>
+ <span class="t-cyan">↑↓</span> move  <span class="t-cyan">enter</span> open  <span class="t-cyan">r</span> refund  <span class="t-cyan">/</span> search  <span class="t-cyan">?</span> help  <span class="t-cyan">q</span> quit<span class="c-terminal__cursor"></span></pre>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -191,9 +191,10 @@
     block-size: var(--skeleton-h, 0.875rem);
     inline-size: var(--skeleton-w, 100%);
     border-radius: var(--radius-xs);
+    /* Tinted from ink, so it reads as a soft shape on any surface in any theme. */
     background:
-      linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-bg-surface) 60%, transparent), transparent) 0 0 / 40% 100% no-repeat,
-      var(--color-bg-sunken);
+      linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-fg-default) 6%, transparent), transparent) 0 0 / 40% 100% no-repeat,
+      color-mix(in srgb, var(--color-fg-default) 8%, transparent);
     animation: c-shimmer 1.6s linear infinite;
   }
   .c-skeleton--short { --skeleton-w: 60%; }

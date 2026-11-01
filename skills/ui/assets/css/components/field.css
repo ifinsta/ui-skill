@@ -122,6 +122,8 @@
   .c-choice__body { flex: 1; display: flex; flex-direction: column; gap: var(--space-0-5); }
   .c-choice__title { font-weight: var(--weight-medium); }
   .c-choice__meta { color: var(--color-fg-muted); font-size: var(--text-sm); }
+  .c-choice__icon { inline-size: var(--size-icon); block-size: var(--size-icon); flex-shrink: 0; color: var(--color-fg-muted); margin-block-start: 0.15em; }
+  .c-choice:has(input:checked) .c-choice__icon { color: var(--color-fg-accent); }
 
   /* Switch: a checkbox with role="switch". On/off is also said in text. */
   .c-switch { display: inline-flex; align-items: center; gap: var(--space-3); cursor: pointer; min-block-size: var(--size-target-min); }
@@ -163,6 +165,7 @@
   .c-fieldset__legend { font-size: var(--text-md); font-weight: var(--weight-medium); margin-block-end: var(--space-1); }
 
   /* Form layout: two columns that collapse with the container. */
-  .c-form-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+  .c-form-grid { --form-col-min: 14rem; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(var(--form-col-min), 100%), 1fr)); }
+  .c-form-grid--tight { --form-col-min: 8rem; }
   .c-form-grid__full { grid-column: 1 / -1; }
 }

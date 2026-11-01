@@ -71,6 +71,7 @@
 
   /* ---- Spot illustrations (inline SVG from assets/art/illustrations) ---- */
   .c-illo { inline-size: var(--illo-size, 8rem); block-size: auto; overflow: visible; }
+  .c-illo--hero { --illo-size: min(24rem, 100%); margin-inline: auto; }
   .c-illo__line   { fill: none; stroke: var(--color-fg-soft); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
   .c-illo__faint  { fill: none; stroke: var(--color-border-strong); stroke-width: 1.25; stroke-linecap: round; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
   .c-illo__paper  { fill: var(--color-bg-surface); }
