@@ -68,32 +68,44 @@ between "Start listening" and "Stop listening"). Never rely on the portrait alon
 
 ## The portrait
 
-A head, neck and shoulders sculpted from several thousand dots on a 2D canvas, drawn
-like an engraving. Dots carry meaning only through motion and tone; the state
-is always also in words.
+A realistic head (no neck or body) rendered as a fine, modern point cloud: about
+9,000 visible dots spread evenly over the surface, with no engraving rows. The
+silhouette and chin dissolve into scattered points, a few motes float around
+it, and every dot breathes slightly so it feels alive. Dots carry meaning
+only through motion and tone; the state is always also in words.
 
-- **Sculpture**: an ellipsoid head shaped by Gaussian bumps in yaw/pitch space
-  (brow, eye sockets and eyeballs, nose bridge and tip, cheekbones, lips, chin,
-  ears), with a narrowing jaw and a fuller cranium. Neck and shoulders are a
-  surface of revolution. Dots sit on curved rows, offset every other row.
-- **Halftone light**: each frame every surface normal is rotated with the head
-  and lit by one fixed light from the upper left. In light themes shadow grows
-  the dot; in dark themes light does, so the face always reads naturally.
-  Eyes (iris and pupil) and the mouth line are drawn as extra ink.
+- **Sculpture**: an ellipsoid head shaped by Gaussian bumps in yaw/pitch space:
+  brow ridge, eye sockets and eyeballs, a broad nose with alar wings, full
+  lips on a slightly smiling mouth line, cheekbones, nasolabial folds, chin,
+  ears; a jaw that tapers to the chin and a rounded skull.
+- **Likeness**: close-cropped hair as a slightly denser, darker region with a
+  natural hairline, eyebrows, almond eyes with iris, pupil and lids, nostrils
+  and lip tone. Proportions were taken from a reference photo; the photo itself
+  is not shipped.
+- **Light**: a soft key light from the upper left, ambient fill and a small
+  specular highlight, rotated with the head every frame. In light themes shadow
+  darkens and grows the dot; in dark themes light does.
+- **Mouth rig**: two values, *open* (the jaw drops along a hinge that follows
+  the lips, then runs flat to the cheeks) and *wide* (the vowel shape, from a
+  round "oo" to a wide "ee"). Between the parted lips a recessed sheet of dots
+  forms the mouth cavity, with a hint of upper teeth when wide open.
+  - **While you dictate or talk**, the mouth mirrors you: *open* follows your
+    loudness, *wide* follows the balance of high to low frequencies, and each
+    recognised word adds a small pulse.
+  - **Typed dictation** mouths the inserted words, one pulse per word.
+  - **While the assistant speaks**, the mouth lip-syncs a syllable envelope
+    plus a pulse on each spoken word boundary.
 - **Life**: blinks every 2.5 to 6 s; eyes and head follow the pointer; a slow
-  idle sway; drag to turn the head; tap to talk. The neck turns about half as
-  much as the head and the shoulders barely move.
-- **Listening**: leans in, tints to the accent with your level, and the face
-  shivers along its normals by 8 frequency bands from an `AnalyserNode`.
-- **Speaking**: the jaw opens from the mouth line with a syllable-rate envelope
-  plus a pulse on every spoken word boundary; the mouth darkens as it opens.
-- **Thinking**: looks up and aside, tilts, and a band of light sweeps down.
+  idle sway; drag to turn the head; tap the face to talk. While listening it
+  leans in and tints to the accent; while thinking it looks up and aside as a
+  band of light sweeps down.
 - **Theme**: ink and accent colours read from tokens, re-read on theme and
   brand changes.
-- **Power**: draws round dots batched into 12 tone buckets (12 fills a frame);
-  renders only while visible; DPR capped at 2.
-- **Reduced motion**: no sway or blinking, jaw and shiver at 30%; the state is
-  still clear from tint, ring and words.
+- **Power**: back-facing dots are rejected before any other work; round dots
+  are batched into 14 tone buckets (14 fills a frame); renders only while
+  visible; DPR capped at 2.
+- **Reduced motion**: no sway, breathing, motes or blinking; the mouth moves at
+  35% amplitude; the state is still clear from tint, ring and words.
 
 ## Browser APIs and their limits
 
