@@ -1,0 +1,185 @@
+/* ==========================================================================
+   themes.css — modes, brands and densities.
+
+   Three independent axes, each a data attribute on <html> or any subtree:
+
+     data-theme    auto (absent) | light | dark | dim | contrast   (mode)
+     data-brand    absent (blue)  | violet | forest | ember         (accent hue)
+     data-density  absent         | compact | comfortable          (size)
+
+   They compose: <html data-theme="dim" data-brand="forest"> works because
+   brands only re-point accent tokens with light-dark(), and modes only set
+   color-scheme or re-point neutral tokens.
+   ========================================================================== */
+
+@layer tokens {
+  /* ---- Modes ------------------------------------------------------------ */
+  [data-theme="light"] { color-scheme: light; }
+  [data-theme="dark"]  { color-scheme: dark; }
+
+  /* Dim: a softer dark for long sessions and dark rooms. Lifts the floor so
+     black text-on-OLED smearing and halation are reduced. */
+  [data-theme="dim"] {
+    color-scheme: dark;
+    --color-bg-canvas: #1a1f29;
+    --color-bg-canvas-dense: #1d232e;
+    --color-bg-surface: #232a36;
+    --color-bg-sunken: #181d26;
+    --color-bg-hover: #2a3240;
+    --color-bg-selected: #233455;
+    --color-bg-accent-wash: #22304a;
+    --color-border-default: #354052;
+    --color-border-strong: #6f7b8f;
+    --color-fg-default: #e3e7ee;
+    --color-fg-soft: #c9d0da;
+    --color-fg-muted: #aab3c1;
+    --color-fg-faint: #9aa4b3;
+    --color-bg-ok: #1d3a31;
+    --color-bg-warn: #3b3220;
+    --color-bg-bad: #3f2427;
+    --color-bg-info: #22314f;
+    --color-term-bg: #1b2029;
+  }
+
+  /* Contrast: maximum legibility. Black ground, white ink, white edges, a
+     yellow action. Tints are dropped in favour of edges. */
+  [data-theme="contrast"] {
+    color-scheme: dark;
+    --color-bg-canvas: #000000;
+    --color-bg-canvas-dense: #000000;
+    --color-bg-surface: #000000;
+    --color-bg-sunken: #000000;
+    --color-bg-hover: #1f1f1f;
+    --color-bg-selected: #2b2b00;
+    --color-bg-accent: #ffe14d;
+    --color-bg-accent-hover: #fff3a6;
+    --color-bg-accent-wash: #1f1f00;
+    --color-bg-inverse: #ffffff;
+    --color-bg-ok: #000000;
+    --color-bg-warn: #000000;
+    --color-bg-bad: #000000;
+    --color-bg-info: #000000;
+    --color-fg-default: #ffffff;
+    --color-fg-soft: #ffffff;
+    --color-fg-muted: #f0f0f0;
+    --color-fg-faint: #e0e0e0;
+    --color-fg-accent: #ffe14d;
+    --color-fg-on-accent: #000000;
+    --color-fg-inverse: #000000;
+    --color-fg-brand: #ffffff;
+    --color-fg-ok: #7dffb2;
+    --color-fg-warn: #ffe14d;
+    --color-fg-bad: #ff9a9a;
+    --color-fg-info: #a6ccff;
+    --color-border-default: #ffffff;
+    --color-border-strong: #ffffff;
+    --color-focus: #ffe14d;
+    --color-art: transparent;
+    --color-art-soft: transparent;
+    --color-term-bg: #000000;
+    --color-term-fg: #ffffff;
+    --color-term-dim: #e0e0e0;
+    --shadow-overlay: 0 0 0 1px #ffffff;
+  }
+
+  /* Auto mode honours an OS-level "increase contrast" request with a lighter
+     touch: edges and secondary text are strengthened, the palette is kept. */
+  @media (prefers-contrast: more) {
+    :root:not([data-theme]) {
+      --color-border-default: var(--color-border-strong);
+      --color-fg-muted: var(--color-fg-soft);
+      --color-fg-faint: var(--color-fg-soft);
+      --color-art: transparent;
+      --color-art-soft: transparent;
+    }
+  }
+
+  /* Some users ask the OS for less transparency (macOS, iOS). */
+  @media (prefers-reduced-transparency: reduce) {
+    :root { --color-bg-backdrop: light-dark(rgb(17 24 39 / 0.8), rgb(0 0 0 / 0.86)); }
+  }
+
+  /* ---- Brands: accent hue only ----------------------------------------- */
+  [data-brand="violet"] {
+    --color-bg-accent: light-dark(#6d28d9, #c4a8ff);
+    --color-bg-accent-hover: light-dark(#5b21b6, #dccbff);
+    --color-bg-accent-wash: light-dark(#f6f2ff, #1d1530);
+    --color-bg-selected: light-dark(#efe8ff, #2a1d47);
+    --color-fg-accent: light-dark(#6d28d9, #c4a8ff);
+    --color-focus: light-dark(#6d28d9, #c4a8ff);
+    --color-art: light-dark(rgb(109 40 217 / 0.40), rgb(196 168 255 / 0.24));
+    --color-art-soft: light-dark(rgb(109 40 217 / 0.12), rgb(196 168 255 / 0.10));
+    --color-selection: light-dark(rgb(109 40 217 / 0.18), rgb(196 168 255 / 0.30));
+  }
+  [data-brand="forest"] {
+    --color-bg-accent: light-dark(#0f7a4f, #5fd6a0);
+    --color-bg-accent-hover: light-dark(#0b5e3d, #93e7c1);
+    --color-bg-accent-wash: light-dark(#eef8f3, #0f2219);
+    --color-bg-selected: light-dark(#e2f4ea, #123326);
+    --color-fg-accent: light-dark(#0f7a4f, #5fd6a0);
+    --color-focus: light-dark(#0f7a4f, #5fd6a0);
+    --color-art: light-dark(rgb(15 122 79 / 0.40), rgb(95 214 160 / 0.22));
+    --color-art-soft: light-dark(rgb(15 122 79 / 0.12), rgb(95 214 160 / 0.10));
+    --color-selection: light-dark(rgb(15 122 79 / 0.18), rgb(95 214 160 / 0.30));
+  }
+  [data-brand="ember"] {
+    --color-bg-accent: light-dark(#c2410c, #ffa274);
+    --color-bg-accent-hover: light-dark(#9a3412, #ffc2a3);
+    --color-bg-accent-wash: light-dark(#fff5ef, #2a160c);
+    --color-bg-selected: light-dark(#ffeadf, #3a1d0f);
+    --color-fg-accent: light-dark(#b93d0b, #ffa274);
+    --color-focus: light-dark(#c2410c, #ffa274);
+    --color-art: light-dark(rgb(194 65 12 / 0.38), rgb(255 162 116 / 0.22));
+    --color-art-soft: light-dark(rgb(194 65 12 / 0.12), rgb(255 162 116 / 0.10));
+    --color-selection: light-dark(rgb(194 65 12 / 0.18), rgb(255 162 116 / 0.30));
+  }
+  /* Contrast wins over any brand: a brand never lowers legibility. */
+  [data-theme="contrast"][data-brand],
+  [data-theme="contrast"] [data-brand] {
+    --color-bg-accent: #ffe14d;
+    --color-bg-accent-hover: #fff3a6;
+    --color-bg-selected: #2b2b00;
+    --color-fg-accent: #ffe14d;
+    --color-focus: #ffe14d;
+    --color-art: transparent;
+    --color-art-soft: transparent;
+  }
+
+  /* ---- Densities --------------------------------------------------------- */
+  /* Default is the dense app scale (14 px text, 36 px controls).
+     comfortable = public pages: 16 px text, 44 px controls, rounder cards.
+     compact     = data-heavy tools: 13 px text, 32 px controls.          */
+  :root {
+    --density-text: var(--text-md);
+    --density-leading: var(--leading-normal);
+    --density-control-base: var(--size-control);
+    --density-control-min: 0px;
+    --density-pad: var(--space-4);
+    --density-row: var(--space-3);
+  }
+  [data-density="comfortable"] {
+    --density-text: var(--text-base);
+    --density-leading: var(--leading-relaxed);
+    --density-control-base: var(--size-control-lg);
+    --density-pad: var(--space-6);
+    --density-row: var(--space-4);
+  }
+  [data-density="compact"] {
+    --density-text: var(--text-sm);
+    --density-leading: var(--leading-snug);
+    --density-control-base: var(--size-control-sm);
+    --density-pad: var(--space-3);
+    --density-row: var(--space-2);
+  }
+  /* Touch: never smaller than 44 px, whatever the density. */
+  @media (pointer: coarse) {
+    :root { --density-control-min: var(--size-control-lg); }
+  }
+  :root, [data-density] {
+    --density-control: max(var(--density-control-min), var(--density-control-base));
+  }
+}
+
+/* ---- Contrast contract for brands (read by scripts/contrast.py) ----------
+   @brand violet forest ember
+   ------------------------------------------------------------------------- */

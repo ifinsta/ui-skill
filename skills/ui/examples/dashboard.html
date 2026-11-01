@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <title>Overview · Halden — dashboard example</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to content</a>
+
+  <div class="c-shell">
+    <aside class="c-sidebar" aria-label="Sidebar">
+      <div class="c-sidebar__top">
+        <a class="c-sidebar__brand" href="index.html">
+          <svg class="c-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="32" height="32" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg>
+          <span class="c-sidebar__wordmark">Halden</span>
+        </a>
+        <span class="c-env" title="Test mode: no real money moves">TEST</span>
+      </div>
+
+      <nav class="c-sidebar__nav" aria-label="Main">
+        <ul class="c-sidebar__group" role="list">
+          <li><a class="c-sidebar__item" href="dashboard.html" aria-current="page"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-home"/></svg><span class="c-sidebar__label">Overview</span></a></li>
+          <li><a class="c-sidebar__item" href="#payments"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-card"/></svg><span class="c-sidebar__label">Payments</span><span class="c-badge">12</span></a></li>
+          <li><a class="c-sidebar__item" href="#main"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bank"/></svg><span class="c-sidebar__label">Payouts</span></a></li>
+          <li><a class="c-sidebar__item" href="#main"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-users"/></svg><span class="c-sidebar__label">Customers</span></a></li>
+        </ul>
+        <p class="c-sidebar__group-label">Build</p>
+        <ul class="c-sidebar__group" role="list">
+          <li><a class="c-sidebar__item" href="#main"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-code"/></svg><span class="c-sidebar__label">Developers</span></a></li>
+          <li><a class="c-sidebar__item" href="#main"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-settings"/></svg><span class="c-sidebar__label">Settings</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="c-sidebar__foot">
+        <details class="c-account c-menu" data-ui="menu">
+          <summary class="c-account__trigger" aria-label="Account and appearance">
+            <span class="c-avatar c-avatar--sm">AK</span>
+            <span class="c-account__text"><span class="c-account__name">Amina Kariuki</span><span class="c-account__sub">Owner · Halden Studio</span></span>
+          </summary>
+          <div class="c-menu__panel">
+            <div class="c-menu__head"><strong>Amina Kariuki</strong><span class="u-muted u-text-sm">amina@halden.studio</span></div>
+            <hr class="c-menu__sep">
+            <div class="c-menu__section">
+              <p class="c-menu__label">Appearance</p>
+              <fieldset class="c-segmented c-segmented--block" data-ui="theme-picker" hidden>
+                <legend class="u-visually-hidden">Theme</legend>
+                <label class="c-segmented__option"><input type="radio" name="theme" value="auto"><span class="c-segmented__label">Auto</span></label>
+                <label class="c-segmented__option"><input type="radio" name="theme" value="light"><span class="c-segmented__label">Light</span></label>
+                <label class="c-segmented__option"><input type="radio" name="theme" value="dark"><span class="c-segmented__label">Dark</span></label>
+                <label class="c-segmented__option"><input type="radio" name="theme" value="contrast"><span class="c-segmented__label"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-contrast"/></svg><span class="u-visually-hidden">High contrast</span></span></label>
+              </fieldset>
+            </div>
+            <hr class="c-menu__sep">
+            <a class="c-menu__item" href="signin.html"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-logout"/></svg>Sign out</a>
+          </div>
+        </details>
+        <button class="c-sidebar__collapse" type="button" data-ui="sidebar-toggle" aria-label="Collapse sidebar" hidden><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevrons-left"/></svg></button>
+      </div>
+    </aside>
+
+    <main class="c-shell__main" id="main">
+      <div class="c-art c-art--lattice c-art--band c-art--desktop" aria-hidden="true"></div>
+      <div class="c-shell__content">
+        <header class="c-page-head">
+          <div class="c-page-head__text">
+            <p class="c-page-head__kicker">Halden Studio</p>
+            <h1 class="c-page-head__title">Overview</h1>
+            <p class="c-page-head__aside">Money in and out over the last 30 days.</p>
+          </div>
+          <div class="c-page-head__actions">
+            <button class="c-button" type="button"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-download"/></svg>Export</button>
+            <button class="c-button c-button--primary" type="button" commandfor="new-link" command="show-modal"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg>Payment link</button>
+          </div>
+        </header>
+
+        <section class="c-hero" aria-labelledby="balance-label">
+          <div class="c-hero__text">
+            <p class="c-hero__label" id="balance-label">Available balance</p>
+            <p class="c-hero__figure">48,210.75<span class="c-hero__unit">USD</span></p>
+            <p class="c-hero__caption">Next payout <time datetime="2026-11-03">Monday 3 November</time> to •••• 4021</p>
+          </div>
+          <a class="c-button" href="#main">View payouts <svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></a>
+        </section>
+
+        <section class="c-stats" aria-label="Last 30 days">
+          <div class="c-stats__item"><span class="c-stats__label">Gross volume</span><span class="c-stats__value">94,302.10</span><span class="c-stats__foot"><span class="c-delta c-delta--up">12.4%</span> vs last month</span></div>
+          <div class="c-stats__item"><span class="c-stats__label">Payments</span><span class="c-stats__value">1,284</span><span class="c-stats__foot"><span class="c-delta c-delta--up">4.0%</span> vs last month</span></div>
+          <div class="c-stats__item"><span class="c-stats__label">Success rate</span><span class="c-stats__value">97.8%</span><span class="c-stats__foot"><span class="c-delta c-delta--down">0.3 pt</span> vs last month</span></div>
+          <div class="c-stats__item"><span class="c-stats__label">Refunds</span><span class="c-stats__value">1,920.00</span><span class="c-stats__foot">14 refunds</span></div>
+        </section>
+
+        <div class="o-split o-split--end">
+          <section class="c-panel" aria-labelledby="chart-title">
+            <div class="c-panel__head">
+              <h2 class="c-panel__title" id="chart-title">Gross volume</h2>
+              <ul class="c-chart__legend" role="list"><li class="c-chart__key c-chart__s1">This year</li><li class="c-chart__key c-chart__s2">Last year</li></ul>
+            </div>
+            <div class="c-panel__body">
+              <figure class="c-chart">
+                <svg class="c-chart__svg" viewBox="0 0 640 220" role="img" aria-labelledby="chart-svg-title chart-svg-desc">
+                  <title id="chart-svg-title">Gross volume by month</title>
+                  <desc id="chart-svg-desc">This year rises from 42 thousand in December to 94 thousand in November. Last year rose from 38 to 63 thousand over the same months.</desc>
+                  <g aria-hidden="true">
+                    <path class="c-chart__grid" d="M40 20.5H620M40 63H620M40 105.5H620M40 148H620M40 190.5H620"/>
+                    <text class="c-chart__axis" x="32" y="24" text-anchor="end">100k</text>
+                    <text class="c-chart__axis" x="32" y="109" text-anchor="end">50k</text>
+                    <text class="c-chart__axis" x="32" y="194" text-anchor="end">0</text>
+                    <text class="c-chart__axis" x="40" y="212" text-anchor="middle">Dec</text>
+                    <text class="c-chart__axis" x="196" y="212" text-anchor="middle">Mar</text>
+                    <text class="c-chart__axis" x="352" y="212" text-anchor="middle">Jun</text>
+                    <text class="c-chart__axis" x="508" y="212" text-anchor="middle">Sep</text>
+                    <text class="c-chart__axis" x="612" y="212" text-anchor="middle">Nov</text>
+                    <polyline class="c-chart__line c-chart__s2" points="40,125.4 92,122.0 144,120.3 196,115.2 248,110.1 300,111.8 352,105.0 404,99.9 456,96.5 508,93.1 560,88.0 612,82.9"/>
+                    <polygon class="c-chart__area c-chart__s1" points="40,190 40,118.6 92,108.4 144,113.5 196,94.8 248,86.3 300,91.4 352,76.1 404,67.6 456,71.0 508,52.3 560,43.8 612,30.2 612,190"/>
+                    <polyline class="c-chart__line c-chart__s1" points="40,118.6 92,108.4 144,113.5 196,94.8 248,86.3 300,91.4 352,76.1 404,67.6 456,71.0 508,52.3 560,43.8 612,30.2"/>
+                    <circle class="c-chart__point c-chart__s1" cx="612" cy="30.2" r="4"/>
+                    <text class="c-chart__label" x="604" y="18" text-anchor="end">94.3k</text>
+                  </g>
+                </svg>
+              </figure>
+            </div>
+          </section>
+
+          <section class="c-panel" aria-labelledby="activity-title">
+            <div class="c-panel__head"><h2 class="c-panel__title" id="activity-title">Activity</h2></div>
+            <div class="c-panel__body">
+              <ol class="c-timeline">
+                <li class="c-timeline__item c-timeline__item--ok"><span class="c-timeline__dot"></span><div><p class="c-timeline__title">Payout sent</p><p class="c-timeline__meta">USD 12,400.00 · 2 h ago</p></div></li>
+                <li class="c-timeline__item c-timeline__item--accent"><span class="c-timeline__dot"></span><div><p class="c-timeline__title">New member joined</p><p class="c-timeline__meta">Jonas Weber · yesterday</p></div></li>
+                <li class="c-timeline__item c-timeline__item--bad"><span class="c-timeline__dot"></span><div><p class="c-timeline__title">Dispute opened</p><p class="c-timeline__meta">pay_8Jb1xR · 2 days ago</p></div></li>
+                <li class="c-timeline__item"><span class="c-timeline__dot"></span><div><p class="c-timeline__title">API key created</p><p class="c-timeline__meta">sk_test_…a91c · 4 days ago</p></div></li>
+              </ol>
+            </div>
+          </section>
+        </div>
+
+        <section class="c-panel" id="payments" aria-labelledby="payments-title">
+          <div class="c-panel__head">
+            <h2 class="c-panel__title" id="payments-title">Recent payments</h2>
+            <div class="o-cluster">
+              <button class="c-chip" type="button" aria-pressed="true">All</button>
+              <button class="c-chip" type="button" aria-pressed="false">Succeeded</button>
+              <button class="c-chip" type="button" aria-pressed="false">Failed</button>
+            </div>
+          </div>
+          <div class="c-table-wrap" tabindex="0" role="region" aria-labelledby="payments-title">
+            <table class="c-table">
+              <thead>
+                <tr><th scope="col">Reference</th><th scope="col">Customer</th><th scope="col">Method</th><th scope="col">Status</th><th scope="col" aria-sort="descending"><button type="button">Date</button></th><th scope="col" class="c-table__num">Amount</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="c-table__mono">pay_8Jd2kQ</td><td>Amina Kariuki</td><td class="c-table__muted">Visa •••• 4242</td><td><span class="c-status c-status--ok">Paid</span></td><td><time datetime="2026-11-01T09:12">1 Nov, 09:12</time></td><td class="c-table__num">USD 1,284.00</td></tr>
+                <tr><td class="c-table__mono">pay_8Jc9pL</td><td>Jonas Weber</td><td class="c-table__muted">SEPA debit</td><td><span class="c-status c-status--warn">Pending</span></td><td><time datetime="2026-11-01T08:40">1 Nov, 08:40</time></td><td class="c-table__num">EUR 86.50</td></tr>
+                <tr><td class="c-table__mono">pay_8Jb1xR</td><td>Lucía Ortega</td><td class="c-table__muted">Mastercard •••• 8812</td><td><span class="c-status c-status--bad">Failed</span></td><td><time datetime="2026-10-31T17:02">31 Oct, 17:02</time></td><td class="c-table__num">USD 420.00</td></tr>
+                <tr><td class="c-table__mono">pay_8Ja7mT</td><td>Wanjiru Mwangi</td><td class="c-table__muted">Mobile money</td><td><span class="c-status c-status--ok">Paid</span></td><td><time datetime="2026-10-31T11:25">31 Oct, 11:25</time></td><td class="c-table__num">KES 15,000.00</td></tr>
+                <tr><td class="c-table__mono">pay_8J9zQe</td><td>Kenji Sato</td><td class="c-table__muted">Visa •••• 1881</td><td><span class="c-status c-status--info">Refunded</span></td><td><time datetime="2026-10-30T15:48">30 Oct, 15:48</time></td><td class="c-table__num">USD 64.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="c-panel__foot">
+            <nav class="c-pagination u-full" aria-label="Payments pages"><span>1-5 of 1,284</span><ul class="c-pagination__pages" role="list"><li><a class="c-pagination__page" href="#payments" aria-current="page">1</a></li><li><a class="c-pagination__page" href="#payments">2</a></li><li><a class="c-pagination__page" href="#payments">3</a></li><li><a class="c-pagination__page" href="#payments" aria-label="Next page">›</a></li></ul></nav>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="c-dialog" id="new-link" aria-labelledby="new-link-title" data-dismiss="backdrop">
+    <form method="dialog">
+      <div class="c-dialog__head">
+        <h2 class="c-dialog__title" id="new-link-title">New payment link</h2>
+        <button class="c-dialog__close" type="button" commandfor="new-link" command="close" aria-label="Close"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-x"/></svg></button>
+      </div>
+      <div class="c-dialog__body">
+        <div class="c-field"><label class="c-field__label" for="nl-title">What is it for?</label><input class="c-input" id="nl-title" name="title" placeholder="Studio session, 2 hours" required></div>
+        <div class="c-field"><label class="c-field__label" for="nl-amount">Amount</label><div class="c-input-group"><span class="c-input-group__affix">USD</span><input class="c-input c-input--mono" id="nl-amount" name="amount" inputmode="decimal" placeholder="0.00" required></div></div>
+      </div>
+      <div class="c-dialog__foot">
+        <button class="c-button" value="cancel" formnovalidate>Cancel</button>
+        <button class="c-button c-button--primary" value="create">Create link</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
