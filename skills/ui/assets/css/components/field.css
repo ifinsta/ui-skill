@@ -31,7 +31,7 @@
     border-radius: var(--radius-sm);
     background-color: var(--color-bg-surface);
     color: var(--color-fg-default);
-    font-size: max(var(--density-text), 1rem); /* 16 px floor stops iOS zoom */
+    font-size: max(var(--density-text), 1rem); /* 16 px floor stops mobile browsers zooming in */
     transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
   }
   @media (pointer: fine) {

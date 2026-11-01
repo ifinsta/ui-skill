@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-feel="tonal" data-brand="seed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f5fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f131b" media="(prefers-color-scheme: dark)">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="icon" href="../assets/art/mark.svg" type="image/svg+xml">
+  <title>Wallet — mobile app example</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to content</a>
+  <div class="o-container o-container--column">
+    <header class="c-appbar">
+      <div class="c-appbar__lead"><a class="c-button c-button--quiet c-button--icon" href="index.html" aria-label="Back to examples"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevron-left"/></svg></a></div>
+      <p class="c-appbar__title" aria-hidden="true">Wallet</p>
+      <div class="c-appbar__trail"><button class="c-button c-button--quiet c-button--icon" type="button" aria-label="Notifications"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bell"/></svg></button></div>
+    </header>
+
+    <main id="main" class="o-stack o-stack--lg">
+      <h1 class="c-largetitle">Wallet</h1>
+
+      <section class="c-hero c-hero--card" aria-labelledby="bal">
+        <div class="c-hero__text">
+          <p class="c-hero__label" id="bal">Balance</p>
+          <p class="c-hero__figure">2,480.75<span class="c-hero__unit">USD</span></p>
+          <p class="c-hero__caption">+120.00 this week</p>
+        </div>
+      </section>
+
+      <section class="c-group" aria-labelledby="look-title">
+        <h2 class="c-group__title" id="look-title">Look and feel</h2>
+        <ul class="c-group__list" role="list">
+          <li><div class="c-group__row">
+            <span class="c-group__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-layers"/></svg></span>
+            <span class="c-group__text"><span class="c-group__label">Feel</span><span class="c-group__sub">Glass is light and quiet; tonal is warm and tactile</span></span>
+          </div></li>
+          <li><div class="c-group__row">
+            <span class="c-group__icon c-group__icon--info" aria-hidden="true"></span>
+            <fieldset class="c-segmented c-segmented--block u-grow" data-ui="pref" data-axis="feel" hidden>
+              <legend class="u-visually-hidden">Feel</legend>
+              <label class="c-segmented__option"><input type="radio" name="feel" value="glass"><span class="c-segmented__label">Glass</span></label>
+              <label class="c-segmented__option"><input type="radio" name="feel" value="tonal" checked><span class="c-segmented__label">Tonal</span></label>
+            </fieldset>
+          </div></li>
+          <li><label class="c-group__row" for="seed">
+            <span class="c-group__icon c-group__icon--warn"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-palette"/></svg></span>
+            <span class="c-group__text"><span class="c-group__label">Seed colour</span><span class="c-group__sub">One colour themes everything</span></span>
+            <input class="c-seed" id="seed" type="color" value="#2f5fe0" data-ui="seed">
+          </label></li>
+          <li><div class="c-group__row">
+            <span class="c-group__icon c-group__icon--ok"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-dim"/></svg></span>
+            <fieldset class="c-segmented c-segmented--block u-grow" data-ui="theme-picker" hidden>
+              <legend class="u-visually-hidden">Theme</legend>
+              <label class="c-segmented__option"><input type="radio" name="theme" value="auto"><span class="c-segmented__label">Auto</span></label>
+              <label class="c-segmented__option"><input type="radio" name="theme" value="light"><span class="c-segmented__label">Light</span></label>
+              <label class="c-segmented__option"><input type="radio" name="theme" value="dark"><span class="c-segmented__label">Dark</span></label>
+            </fieldset>
+          </div></li>
+        </ul>
+      </section>
+
+      <section class="c-group" aria-labelledby="cards-title">
+        <h2 class="c-group__title" id="cards-title">Cards</h2>
+        <ul class="c-group__list" role="list">
+          <li><a class="c-group__row" href="#main">
+            <span class="c-group__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-card"/></svg></span>
+            <span class="c-group__text"><span class="c-group__label">Everyday</span><span class="c-group__sub">Visa •••• 4021</span></span>
+            <span class="c-group__value">1,920.40</span>
+            <svg class="c-group__chevron" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevron-right"/></svg>
+          </a></li>
+          <li><a class="c-group__row" href="#main">
+            <span class="c-group__icon c-group__icon--ok"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-wallet"/></svg></span>
+            <span class="c-group__text"><span class="c-group__label">Savings</span><span class="c-group__sub">4.1% a year</span></span>
+            <span class="c-group__value">560.35</span>
+            <svg class="c-group__chevron" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevron-right"/></svg>
+          </a></li>
+          <li><a class="c-group__row" href="#main">
+            <span class="c-group__icon c-group__icon--info"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg></span>
+            <span class="c-group__text"><span class="c-group__label">Add a card</span></span>
+            <svg class="c-group__chevron" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevron-right"/></svg>
+          </a></li>
+        </ul>
+      </section>
+
+      <section class="c-group" aria-labelledby="prefs-title">
+        <h2 class="c-group__title" id="prefs-title">Preferences</h2>
+        <ul class="c-group__list" role="list">
+          <li><label class="c-group__row">
+            <span class="c-group__icon c-group__icon--bad"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bell"/></svg></span>
+            <span class="c-group__text"><span class="c-group__label">Payment alerts</span></span>
+            <span class="c-switch"><input type="checkbox" role="switch" name="alerts" checked><span class="u-visually-hidden">Payment alerts</span></span>
+          </label></li>
+          <li><label class="c-group__row">
+            <span class="c-group__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-lock"/></svg></span>
+            <span class="c-group__text"><span class="c-group__label">Lock with passkey</span><span class="c-group__sub">Asks before every payment over 100.00</span></span>
+            <span class="c-switch"><input type="checkbox" role="switch" name="lock"><span class="u-visually-hidden">Lock with passkey</span></span>
+          </label></li>
+        </ul>
+        <p class="c-group__note">Alerts arrive as notifications and email. You can change this at any time.</p>
+      </section>
+
+      <section class="c-group" aria-labelledby="act-title">
+        <h2 class="c-group__title" id="act-title">Recent</h2>
+        <ul class="c-group__list" role="list">
+          <li><a class="c-group__row" href="#main"><span class="c-avatar">KC</span><span class="c-group__text"><span class="c-group__label">Kibo Coffee</span><span class="c-group__sub">Today, 08:12</span></span><span class="c-group__value c-money">−4.50</span></a></li>
+          <li><a class="c-group__row" href="#main"><span class="c-avatar">AK</span><span class="c-group__text"><span class="c-group__label">Amina Kariuki</span><span class="c-group__sub">Yesterday · <span class="c-status c-status--ok">Received</span></span></span><span class="c-group__value c-money">+120.00</span></a></li>
+          <li><a class="c-group__row" href="#main"><span class="c-avatar">NC</span><span class="c-group__text"><span class="c-group__label">Northfield Ceramics</span><span class="c-group__sub">Mon · <span class="c-status c-status--warn">Pending</span></span></span><span class="c-group__value c-money">−64.00</span></a></li>
+        </ul>
+      </section>
+      <div class="c-tabbar-spacer"></div>
+    </main>
+  </div>
+
+  <button class="c-fab c-fab--column" type="button" commandfor="send-sheet" command="show-modal"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-up-right"/></svg><span class="c-fab__label">Send</span></button>
+
+  <nav class="c-tabbar c-tabbar--column" aria-label="Main">
+    <a class="c-tabbar__item" href="#main" aria-current="page"><span class="c-tabbar__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-home"/></svg></span>Home</a>
+    <a class="c-tabbar__item" href="#cards-title"><span class="c-tabbar__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-card"/></svg></span>Cards</a>
+    <a class="c-tabbar__item" href="#act-title"><span class="c-tabbar__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-list"/></svg></span>Activity</a>
+    <a class="c-tabbar__item" href="#prefs-title"><span class="c-tabbar__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-user"/></svg></span>Profile</a>
+  </nav>
+
+  <dialog class="c-dialog c-dialog--sheet" id="send-sheet" data-ui="sheet" data-detent="medium" aria-labelledby="send-title" data-dismiss="backdrop">
+    <button class="c-dialog__grabber" type="button" aria-label="Make the sheet larger"></button>
+    <div class="c-dialog__head">
+      <h2 class="c-dialog__title" id="send-title">Send money</h2>
+      <button class="c-dialog__close" type="button" commandfor="send-sheet" command="close" aria-label="Close"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-x"/></svg></button>
+    </div>
+    <div class="c-dialog__body">
+      <div class="c-field"><label class="c-field__label" for="send-amount">Amount</label><div class="c-input-group"><span class="c-input-group__affix">USD</span><input class="c-input c-input--mono" id="send-amount" name="amount" inputmode="decimal" placeholder="0.00"></div></div>
+      <section class="c-group" aria-labelledby="to-title">
+        <h3 class="c-group__title" id="to-title">To</h3>
+        <ul class="c-group__list" role="list">
+          <li><label class="c-group__row"><span class="c-avatar">AK</span><span class="c-group__text"><span class="c-group__label">Amina Kariuki</span><span class="c-group__sub">amina@halden.studio</span></span><input type="radio" name="to" checked></label></li>
+          <li><label class="c-group__row"><span class="c-avatar">JW</span><span class="c-group__text"><span class="c-group__label">Jonas Weber</span><span class="c-group__sub">+49 151 0000 0000</span></span><input type="radio" name="to"></label></li>
+        </ul>
+      </section>
+      <button class="c-button c-button--primary c-button--lg c-button--block" type="button" commandfor="send-sheet" command="close">Send</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -142,6 +142,17 @@
 
     --color-selection: light-dark(rgb(26 86 219 / 0.18), rgb(143 178 255 / 0.30));
 
+    /* Surface levels: five steps from the ground to the most raised
+       container. Neutral here; the tonal feel tints them with the seed. */
+    --color-surface-1: light-dark(var(--ref-white), var(--ref-d-925));
+    --color-surface-2: light-dark(var(--ref-n-25), var(--ref-d-900));
+    --color-surface-3: light-dark(var(--ref-n-50), var(--ref-d-850));
+    --color-surface-4: light-dark(var(--ref-n-75), var(--ref-d-800));
+    --color-surface-5: light-dark(var(--ref-n-100), var(--ref-d-700));
+
+    /* Seed: one colour that the seed brand and the tonal feel derive from. */
+    --seed: #2f5fe0;
+
     /* ---- Typography ------------------------------------------------------- */
     /* System stacks: zero downloads. To brand with a typeface, self-host it
        (see references/foundations.md) and put its family first. */
@@ -300,6 +311,9 @@
    @contrast fg-default      bg-canvas         4.5
    @contrast fg-default      bg-canvas-dense   4.5
    @contrast fg-default      bg-sunken         4.5
+   @contrast fg-default      surface-3         4.5
+   @contrast fg-default      surface-5         4.5
+   @contrast fg-muted        surface-3         4.5
    @contrast fg-soft         bg-surface        4.5
    @contrast fg-muted        bg-surface        4.5
    @contrast fg-muted        bg-canvas         4.5

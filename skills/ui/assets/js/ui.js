@@ -12,6 +12,9 @@
      data-ui="tilt"             pointer-driven 3D tilt (.c-tilt)
      data-ui="flip"             a button inside .c-flip that flips it
      data-ui="toast"            a button that shows data-toast-message
+     data-ui="sheet"            a <dialog class="c-dialog c-dialog--sheet"> with resting heights
+     data-ui="seed"             an <input type=color> that sets the seed colour
+     (ripples are automatic inside data-feel="tonal")
      commandfor / command       invoker commands for <dialog> (polyfilled)
    API: window.ui.toast(message, { tone: "ok" | "bad" | "info", timeout: ms }) */
 (function () {
@@ -267,6 +270,78 @@
       var face = card.getAttribute("data-flipped") === "true" ? back : front;
       var focusable = face && face.querySelector('[data-ui="flip"]');
       if (focusable) focusable.focus({ preventScroll: true });
+    });
+  });
+
+  /* ---- Ripple: press feedback from the touch point (tonal feel) ------- */
+  var RIPPLE = ".c-button, .c-chip, .c-group__row, .c-tabbar__item, .c-fab, .c-sidebar__item, .c-menu__item";
+  document.addEventListener("pointerdown", function (e) {
+    if (motionReduced() || e.button > 0) return;
+    var host = e.target.closest && e.target.closest(RIPPLE);
+    if (!host || !host.closest('[data-feel="tonal"]')) return;
+    var r = host.getBoundingClientRect();
+    var size = Math.hypot(r.width, r.height) * 2;
+    var wave = document.createElement("span");
+    wave.className = "c-ripple__wave";
+    wave.setAttribute("aria-hidden", "true");
+    var x = e.clientX - r.left;
+    if (getComputedStyle(host).direction === "rtl") x = r.right - e.clientX;
+    wave.style.setProperty("--rx", x + "px");
+    wave.style.setProperty("--ry", e.clientY - r.top + "px");
+    wave.style.setProperty("--rs", size + "px");
+    host.appendChild(wave);
+    wave.addEventListener("animationend", function () { wave.remove(); });
+  });
+
+  /* ---- Sheet with resting heights: drag the grabber, or use it as a button */
+  each('dialog[data-ui="sheet"]', function (sheet) {
+    var grab = sheet.querySelector(".c-dialog__grabber");
+    if (!grab) return;
+    var start = null;
+    function setDetent(d) {
+      sheet.setAttribute("data-detent", d);
+      grab.setAttribute("aria-label", d === "large" ? "Make the sheet smaller" : "Make the sheet larger");
+    }
+    setDetent(sheet.getAttribute("data-detent") || "medium");
+    grab.addEventListener("click", function () { if (!start || !start.moved) setDetent(sheet.getAttribute("data-detent") === "large" ? "medium" : "large"); });
+    grab.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowUp") { e.preventDefault(); setDetent("large"); }
+      if (e.key === "ArrowDown") { e.preventDefault(); if (sheet.getAttribute("data-detent") === "large") setDetent("medium"); else sheet.close(); }
+    });
+    grab.addEventListener("pointerdown", function (e) {
+      start = { y: e.clientY, h: sheet.getBoundingClientRect().height, moved: false };
+      grab.setPointerCapture(e.pointerId);
+      sheet.classList.add("is-dragging");
+    });
+    grab.addEventListener("pointermove", function (e) {
+      if (!start) return;
+      var dy = e.clientY - start.y;
+      if (Math.abs(dy) > 4) start.moved = true;
+      sheet.style.setProperty("--sheet-h", Math.max(80, start.h - dy) + "px");
+    });
+    grab.addEventListener("pointerup", function (e) {
+      if (!start) return;
+      sheet.classList.remove("is-dragging");
+      var h = start.h - (e.clientY - start.y), vh = window.innerHeight;
+      sheet.style.removeProperty("--sheet-h");
+      if (start.moved) {
+        if (h < vh * 0.3) sheet.close();
+        else setDetent(h > vh * 0.72 ? "large" : "medium");
+      }
+      setTimeout(function () { start = null; }, 0);
+    });
+  });
+
+  /* ---- Seed colour: one colour themes the whole kit ------------------- */
+  each('input[data-ui="seed"]', function (input) {
+    var current = getComputedStyle(root).getPropertyValue("--seed").trim();
+    if (/^#[0-9a-f]{6}$/i.test(current)) input.value = current;
+    input.addEventListener("input", function () {
+      root.style.setProperty("--seed", input.value);
+      root.setAttribute("data-brand", "seed");
+      store("ui:seed", input.value);
+      store("ui:brand", "seed");
+      syncPrefs("brand", "seed");
     });
   });
 
