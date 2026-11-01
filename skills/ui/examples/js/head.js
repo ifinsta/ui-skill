@@ -639,6 +639,7 @@
     uniform float uJaw; uniform vec2 uHinge; uniform float uTeeth; uniform float uTongueUp; uniform float uTongueOut;
     uniform vec3 uKey; uniform vec3 uFill; uniform float uDarkInk; uniform float uSize; uniform float uFocal; uniform float uExposure;
     uniform mat4 uLightVP; uniform mediump sampler2DShadow uShadow; uniform float uShadowTexel;
+    uniform float uAssemble; uniform float uTime;
     out float vTone;
     float shadowAt(vec4 world) {
       vec4 ls = uLightVP * world; vec3 sc = ls.xyz / ls.w * 0.5 + 0.5;
@@ -657,6 +658,7 @@
       return vec3(p.x, uHinge.x + c * q.x - s * q.y, uHinge.y + s * q.x + c * q.y);
     }
     vec3 jawRotN(vec3 n) { float c = cos(uJaw), s = sin(uJaw); return vec3(n.x, c * n.y - s * n.z, s * n.y + c * n.z); }
+    float hash(uint x) { x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu; x ^= x >> 16; return float(x) / 4294967295.0; }
     void main() {
       vec3 p = aPos, n = aNor; float alb = aAlb; float sizeMul = 1.0;
       float shin = 20.0, ks = 0.08;
@@ -677,14 +679,33 @@
       if (aMat > 0.5 && aMat < 1.5) { shin = 40.0; ks = 0.18; }   // lips
       if (aMat > 2.5 && aMat < 3.5) { shin = 30.0; ks = 0.25; alb *= uTeeth; sizeMul = 0.7; }   // teeth: only seen once the lips part
       if (aMat > 3.5) { ks = 0.02; }                               // hair and cavity
+      // Intro: the head gathers out of drifting dust. Each dot starts in a wide
+      // swirl, waits a moment that grows from the face outward, then settles.
+      float form = 1.0;
+      if (uAssemble < 1.0) {
+        uint id = uint(gl_VertexID);
+        float r1 = hash(id * 3u + 1u), r2 = hash(id * 3u + 2u), r3 = hash(id * 3u + 3u);
+        float delay = 0.08 + 0.42 * (0.55 * r1 + 0.45 * smoothstep(0.9, -0.9, aPos.z));
+        float k = clamp((uAssemble - delay) / 0.5, 0.0, 1.0);
+        k = 1.0 - pow(1.0 - k, 3.0);
+        float ang = r2 * 6.2832 + uTime * (0.25 + 0.3 * r3), rad = 1.4 + 2.2 * r1;
+        vec3 dust = vec3(cos(ang) * rad, mix(-1.4, 2.0, r3) + 0.15 * sin(uTime * 0.7 + r1 * 9.0), sin(ang) * rad * 0.6);
+        // the path curls in rather than flying straight
+        float curl = (1.0 - k) * 1.6;
+        vec3 q = mix(dust, p, k);
+        p = vec3(q.x * cos(curl) - q.z * sin(curl), q.y, q.x * sin(curl) + q.z * cos(curl));
+        p = mix(p, q, k);
+        form = k;
+        if (aPart > 2.5 && aPart < 6.5 && uAssemble < 0.97) form = 0.0;   // the mouth's inside waits for the surface
+      }
       vec4 world = uModel * vec4(p, 1.0);
-      float sh = shadowAt(world);
+      float sh = mix(1.0, shadowAt(world), form);
       vec3 N = normalize(uNorm * n);
       vec3 H = normalize(uKey + vec3(0.0, 0.0, 1.0));
       float light;
       if (aMat > 6.5) {                                          // hair strand: Kajiya-Kay, n is the tangent
         float tl = dot(N, uKey), th = dot(N, H);
-        float diffH = sqrt(max(0.0, 1.0 - tl * tl)), specH = pow(sqrt(max(0.0, 1.0 - th * th)), 60.0) * mix(0.38, 0.06, aLocal.y);
+        float diffH = sqrt(max(0.0, 1.0 - tl * tl)), specH = pow(sqrt(max(0.0, 1.0 - th * th)), 80.0) * mix(0.16, 0.04, aLocal.y);
         light = alb * (0.14 + 0.85 * diffH * (0.35 + 0.65 * sh)) + specH * sh;
         sizeMul = mix(0.82, 0.5, aLocal.y) * (1.0 - 0.4 * aLocal.x);   // strands taper to the tip; brows finer
         N = vec3(0.0, 0.0, 1.0);
@@ -704,7 +725,9 @@
       vec4 clip = uViewProj * world;
       gl_Position = clip;
       gl_PointSize = max(0.0, uSize * sizeMul * (0.35 + 1.0 * tone) * uFocal / clip.w);
-      vTone = N.z < -0.2 ? 0.0 : tone;
+      if (form < 1.0) { tone *= mix(0.35, 1.0, form); sizeMul *= mix(0.6, 1.0, form); gl_PointSize = max(0.0, uSize * sizeMul * (0.35 + tone) * uFocal / clip.w); }
+      bool hidden = form <= 0.0 || (N.z < -0.2 && form > 0.98);   // the back faces away once formed
+      vTone = hidden ? 0.0 : form < 1.0 ? max(tone, 0.05) : tone;
     }`;
   const FS_DOTS = `#version 300 es
     precision mediump float; in float vTone; uniform vec3 uInk; out vec4 o;
@@ -748,7 +771,11 @@
       const s1 = (arr) => arr[a] * b0 + arr[b] * b1 + arr[d] * b2;
       const hair = s1(model.hairM), brow = s1(model.browM), lash = s1(model.lashM), ao = s1(model.ao);
       let alb = s1(model.albedo) * ao, mat = model.mat[a] === 1 && model.mat[b] === 1 ? 1 : 0, off = 0;
-      if (hair > 0.5) { alb = 0.12 * ao; mat = 4; }                         // scalp, mostly hidden by strands
+      if (hair > 0.5) {
+        const px = at(model.pos, 0), py = at(model.pos, 1), pz = at(model.pos, 2);
+        const nearPart = py > 0.35 && pz > -0.5 ? Math.exp(-(((Math.atan2(px, pz) - 0.42) / 0.03) ** 2)) : 0;
+        alb = (0.12 + 0.26 * nearPart) * ao; mat = nearPart > 0.5 ? 0 : 4;   // scalp; skin shows along the parting
+      }
       if (brow > 0.45) { alb *= 0.85; }                                     // the brow is drawn by its strands, not painted on the skin
       if (lash > 0.3) { alb = Math.min(alb, 0.06 + 0.3 * (1 - lash)); mat = 4; off = 0.004; }
       const nx = at(model.nor, 0), ny = at(model.nor, 1), nz = at(model.nor, 2);
@@ -866,24 +893,76 @@
       };
       const norm = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
       const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-      const WHORL = [0.06, 0.93, -0.4];
-      grow(HM, 0.45, 16000, (p0, n0, m) => {
-        const edge = sm(0.45, 0.85, m);                                  // softer and shorter at the hairline
-        let f = [p0[0] - WHORL[0], p0[1] - WHORL[1], p0[2] - WHORL[2]];
-        const dn = f[0] * n0[0] + f[1] * n0[1] + f[2] * n0[2];
-        f = norm([f[0] - n0[0] * dn, f[1] - n0[1] * dn, f[2] - n0[2] * dn]);
-        const b1 = norm(cross(n0, f));
-        const L = (0.035 + 0.04 * rnd()) * (0.4 + 0.6 * edge);
-        const lift = 0.5 + 0.35 * edge, lean = 0.75 - 0.35 * edge;
-        const curl = 0.004 + 0.005 * rnd(), turns = 1.1 + 1.4 * rnd(), ph = rnd() * Math.PI * 2;
-        const alb = rnd() < 0.08 ? 0.16 : 0.05 + 0.07 * rnd();
-        const PTS = 6;
-        for (let i = 0; i < PTS; i++) {
-          const k = i / (PTS - 1), ang = ph + k * turns * Math.PI * 2, cr = curl * sm(0, 0.35, k);
-          const ax = [n0[0] * lift + f[0] * lean, n0[1] * lift + f[1] * lean, n0[2] * lift + f[2] * lean];
-          const pos = [0, 1, 2].map((j) => p0[j] + ax[j] * L * k + (Math.cos(ang) * b1[j] + Math.sin(ang) * f[j]) * cr + n0[j] * 0.002);
-          const tan = norm([0, 1, 2].map((j) => ax[j] * L + (-Math.sin(ang) * b1[j] + Math.cos(ang) * f[j]) * cr * turns * 6.28));
-          pushDot(pos[0], pos[1], pos[2], tan[0], tan[1], tan[2], alb, 0, 7, k, 0, 0);
+      // Hair: medium length with a side parting and natural volume.
+      // Guide strands are grown step by step: they lift off the scalp at the
+      // root (volume), are combed away from the part, fall with gravity and
+      // never pass through the skull. Each guide leads a lock of child strands
+      // that follow it with a tapering offset, so the hair falls in clumps.
+      const PART = 0.42;                                                 // part angle (head's side, viewer's right)
+      const atTop = (p) => sm(-0.62, -0.3, p[2]) * sm(0.25, 0.5, p[1]);  // the parted region: front and top
+      const flowAt = (p, n) => {
+        const th = Math.atan2(p[0], p[2]), side = th > PART ? 1 : -1;
+        const top = atTop(p);
+        const swept = side < 0 ? [-1, -0.22, 0.12] : [1, -0.5, -0.05];     // across the forehead / down toward the ear
+        const back = [0.15 * Math.sign(p[0] || 1), -1, -0.25];
+        let f = [0, 1, 2].map((j) => swept[j] * top + back[j] * (1 - top));
+        const dn = f[0] * n[0] + f[1] * n[1] + f[2] * n[2];
+        return norm([f[0] - n[0] * dn, f[1] - n[1] * dn, f[2] - n[2] * dn]);
+      };
+      // keep a point at least `gap` outside the skull
+      const collide = (p, gap) => {
+        const y = Math.min(p[1], 0.995);
+        const th = Math.atan2(p[0], p[2]);
+        const sx = W(y) * Math.sin(th), sz = headZ(th, y);
+        const rs = Math.hypot(sx, sz), r = Math.hypot(p[0], p[2]);
+        // near the crown the section is small: push out along the skull's slope, not just sideways
+        const slope = sm(0.6, 0.95, y);
+        if (r < rs + gap) {
+          const need = rs + gap - r;
+          if (r > 1e-4) { const k = (r + need * (1 - slope * 0.6)) / r; p[0] *= k; p[2] *= k; }
+          p[1] += need * slope;
+        }
+      };
+      const SEG = 11, CHILDREN = 7;
+      grow(HM, 0.45, 2300, (p0, n0, m) => {
+        const th0 = Math.atan2(p0[0], p0[2]);
+        if (atTop(p0) > 0.5 && Math.abs(th0 - PART) < 0.035) return;     // the parting stays clear
+        const edge = sm(0.5, 0.9, m);
+        const front = p0[2] > 0.3 && p0[1] < 0.75;
+        let L = p0[1] > 0.55 ? 0.42 + 0.14 * rnd() : p0[2] < -0.4 ? 0.3 + 0.1 * rnd() : 0.26 + 0.08 * rnd();
+        if (front) L *= 0.9;
+        L *= 0.55 + 0.45 * edge;
+        const lift = 0.62 + 0.2 * rnd();                                   // volume at the root
+        const gap0 = 0.012 + 0.03 * rnd();                                 // layers: some lie close, some stand off
+        const path = [];
+        let p = p0.slice(), dir = norm([0, 1, 2].map((j) => n0[j] * lift + flowAt(p0, n0)[j] * (1 - lift)));
+        for (let i = 0; i < SEG; i++) {
+          const k = i / (SEG - 1);
+          path.push(p.slice());
+          const r = Math.hypot(p[0], p[1] - 0.05, p[2]) || 1;
+          const n = [p[0] / r, (p[1] - 0.05) / r, p[2] / r];
+          const f = flowAt(p, n);
+          dir = norm([0, 1, 2].map((j) => dir[j] * 0.8 + f[j] * 0.28 + (j === 1 ? -(0.1 + 0.3 * k) : 0)));
+          p = [0, 1, 2].map((j) => p[j] + dir[j] * L / (SEG - 1));
+          collide(p, gap0 * (0.4 + 0.6 * Math.min(1, k * 3)));
+          if (p[2] > 0.25 && p[1] < 0.5 && Math.abs(p[0]) < 0.6) break;   // never over the eyes
+          if (p[1] < (p[2] < -0.3 ? -0.62 : -0.22)) break;                 // ends above the jaw and the nape
+        }
+        const lockAlb = 0.045 + 0.05 * rnd();
+        const b1 = norm(cross(n0, flowAt(p0, n0))), b2 = flowAt(p0, n0);
+        for (let c = 0; c < CHILDREN; c++) {
+          const ang = rnd() * Math.PI * 2, rad = 0.004 + 0.014 * Math.sqrt(rnd());
+          const off = [0, 1, 2].map((j) => (Math.cos(ang) * b1[j] + Math.sin(ang) * b2[j]) * rad);
+          const wave = rnd() * 6.28, amp = 0.002 + 0.004 * rnd(), cut = Math.floor(path.length * (0.75 + 0.25 * rnd()));
+          const alb = lockAlb * (0.85 + 0.3 * rnd());
+          for (let i = 0; i < cut; i++) {
+            const k = i / (SEG - 1), q = path[i];
+            const nxt = path[Math.min(path.length - 1, i + 1)], prv = path[Math.max(0, i - 1)];
+            const tan = norm([nxt[0] - prv[0], nxt[1] - prv[1], nxt[2] - prv[2]]);
+            const w = Math.sin(wave + k * 9) * amp;
+            const pos = [0, 1, 2].map((j) => q[j] + off[j] * (1 - 0.55 * k) + b1[j] * w);
+            pushDot(pos[0], pos[1], pos[2], tan[0], tan[1], tan[2], alb * (0.5 + 0.5 * k), 0, 7, k, 0, 0);
+          }
         }
       });
       // brows: short strands lying along the skin, pointing outward and slightly up
@@ -1058,11 +1137,14 @@
     }
 
     // --- per-frame ---
-    let lastT = 0;
+    let lastT = 0, born = -1;
+    const ASSEMBLE_MS = 3200;
     function frame(t, s) {
       const dt = lastT ? Math.min(50, t - lastT) : 16; lastT = t;
       const still = reduced();
       const amp = still ? 0.5 : 1;
+      if (born < 0) born = t;
+      const assemble = still ? 1 : Math.min(1, (t - born) / ASSEMBLE_MS);
       const state = s.state, level = s.level || 0, bands = s.bands || new Float32Array(8);
 
       // ---- mouth: visemes from text, gated by voice when mirroring ----
@@ -1180,7 +1262,9 @@
       gl.clearColor(0, 0, 0, 0);
       gl.colorMask(true, true, true, true);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      // 1. hidden depth pass: the surface hides what is behind it
+      // 1. hidden depth pass: the surface hides what is behind it (not while
+      //    the dust is still gathering: there is no surface yet)
+      if (assemble >= 0.6) {
       gl.useProgram(pDepth);
       gl.uniformMatrix4fv(U(pDepth, "uMVP"), false, mvp);
       gl.colorMask(false, false, false, false);
@@ -1190,6 +1274,7 @@
       gl.bindVertexArray(vaoMesh);
       gl.drawElements(gl.TRIANGLES, model.tris.length, gl.UNSIGNED_INT, 0);
       gl.disable(gl.POLYGON_OFFSET_FILL);
+      }
       // 2. dots
       gl.colorMask(true, true, true, true);
       gl.depthMask(false);
@@ -1222,6 +1307,8 @@
       gl.uniform1f(U(pDots, "uSize"), 0.0082);
       gl.uniform1f(U(pDots, "uFocal"), (h / 2) / Math.tan(fovFit / 2));
       gl.uniform3f(U(pDots, "uInk"), ink[0], ink[1], ink[2]);
+      gl.uniform1f(U(pDots, "uAssemble"), assemble);
+      gl.uniform1f(U(pDots, "uTime"), t / 1000);
       gl.bindVertexArray(vaoDots);
       gl.drawArrays(gl.POINTS, 0, nDots);
       gl.disable(gl.BLEND);
@@ -1229,7 +1316,7 @@
       lastLevel = level;
 
       const moving = lips.busy(t) || ch.some((v) => v > 0.01) || blink.start >= 0 || Math.abs(gaze.tx - gaze.x) > 0.002 || Math.abs(head.nodV) > 1e-5;
-      return !still || moving;
+      return !still || moving || assemble < 1;
     }
 
     const timing = { model: Math.round(tm - tb), rig: Math.round(td - tm), dots: Math.round(te - td), total: Math.round(performance.now() - tb) };
