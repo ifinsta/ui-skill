@@ -1,0 +1,12 @@
+{
+  "name": "Wallet (UI Skill example)",
+  "short_name": "Wallet",
+  "start_url": "mobile.html",
+  "display": "standalone",
+  "background_color": "#f3f5fb",
+  "theme_color": "#2f5fe0",
+  "icons": [
+    { "src": "../assets/art/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "../assets/art/mark-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

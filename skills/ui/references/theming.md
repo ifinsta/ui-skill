@@ -11,6 +11,8 @@ second brand.
 | `data-theme` | absent = auto, `light`, `dark`, `dim`, `contrast` | grounds, ink, lines, status, art | `<html>` or any element |
 | `data-brand` | absent = blue, `violet`, `forest`, `ember`, your own | accent family only | same |
 | `data-density` | absent, `compact`, `comfortable` | text size, control height, padding | same |
+| `data-feel` | absent, `glass`, `tonal` | materials, surface tint, corners, press feedback, targets | same |
+| `--seed` + `data-brand="seed"` | any colour | the whole accent family, derived in OKLCH | same |
 | `data-motion` | absent = system, `reduce`, `full` | durations and travel | `<html>` |
 
 They compose: `<html data-theme="dim" data-brand="forest" data-density="compact">`.

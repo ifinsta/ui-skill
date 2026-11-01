@@ -131,8 +131,54 @@ def selector_list(prelude: str):
 
 
 # --------------------------------------------------------------------------- evaluation
+# --------------------------------------------------------------------------- OKLCH
+def _lin(c):
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def _enc(c):
+    return 12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
+
+
+def srgb_to_oklch(rgb):
+    r, g, b = (_lin(v / 255) for v in rgb[:3])
+    l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3)
+    m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3)
+    s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3)
+    L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s
+    A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s
+    B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+    import math
+    return L, math.hypot(A, B), math.degrees(math.atan2(B, A)) % 360
+
+
+def _oklch_lin(L, C, H):
+    import math
+    a, b = C * math.cos(math.radians(H)), C * math.sin(math.radians(H))
+    l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+    m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+    s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3
+    return (4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+            -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+            -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)
+
+
+def oklch_to_srgb(L, C, H, alpha=1.0):
+    """Gamut-map by reducing chroma (as CSS Color 4 does), then encode sRGB."""
+    def inside(c):
+        return all(-1e-4 <= v <= 1 + 1e-4 for v in _oklch_lin(L, c, H))
+    if not inside(C):
+        lo, hi = 0.0, C
+        for _ in range(24):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if inside(mid) else (lo, mid)
+        C = lo
+    rgb = _oklch_lin(L, C, H)
+    return tuple(255 * min(1, max(0, _enc(min(1, max(0, v))))) for v in rgb) + (alpha,)
+
+
 class Theme:
-    def __init__(self, blocks, mode: str, brand: str | None):
+    def __init__(self, blocks, mode: str, brand: str | None, feel: str | None = None, seed: str | None = None):
         self.scheme = MODES[mode]
         self.vars: dict[str, str] = {}
         for ctx, prelude, decls in blocks:
@@ -148,10 +194,23 @@ class Theme:
             for ctx, prelude, decls in blocks:
                 if not in_media(ctx) and target in selector_list(prelude):
                     self.vars.update({k: v for k, v in decls.items() if k.startswith("--")})
+        if feel:
+            # [data-feel="x"] blocks; a :not([data-theme="m"]) guard excludes mode m
+            for ctx, prelude, decls in blocks:
+                if in_media(ctx):
+                    continue
+                for sel in selector_list(prelude):
+                    if not sel.startswith(f'[data-feel="{feel}"]'):
+                        continue
+                    if f':not([data-theme="{mode}"])' in sel or (sel != f'[data-feel="{feel}"]' and ":not(" not in sel):
+                        continue
+                    self.vars.update({k: v for k, v in decls.items() if k.startswith("--")})
         if brand and mode == "contrast":
             for ctx, prelude, decls in blocks:
                 if not in_media(ctx) and '[data-theme="contrast"][data-brand]' in selector_list(prelude):
                     self.vars.update(decls)
+        if seed:
+            self.vars["--seed"] = seed
 
     def color(self, name: str):
         return self.eval(f"var({name})", 0)
@@ -190,6 +249,45 @@ class Theme:
                 return (0, 0, 0, 0.0)
             rgb = tuple((c1[i] * a1 + c2[i] * a2) / alpha for i in range(3))
             return rgb + (alpha * min(1.0, tot),)
+        if e.startswith("oklch("):
+            body = e[len("oklch("):-1].strip()
+            alpha = 1.0
+            if "/" in body:
+                body, a = body.rsplit("/", 1)
+                alpha = float(a.strip().rstrip("%")) / (100 if a.strip().endswith("%") else 1)
+            env = {}
+            if body.startswith("from "):
+                rest = body[5:].strip()
+                # origin is the first top-level token
+                depth_, i = 0, 0
+                while i < len(rest):
+                    ch = rest[i]
+                    if ch == "(":
+                        depth_ += 1
+                    elif ch == ")":
+                        depth_ -= 1
+                    elif ch == " " and depth_ == 0:
+                        break
+                    i += 1
+                origin, body = rest[:i], rest[i:].strip()
+                L0, C0, H0 = srgb_to_oklch(self.eval(origin, depth + 1))
+                env = {"l": L0, "c": C0, "h": H0}
+            parts = split_top(body.replace("  ", " "), " ")
+            parts = [p for p in parts if p.strip()]
+
+            def num(tok):
+                tok = tok.strip()
+                if tok in env:
+                    return env[tok]
+                m2 = re.fullmatch(r"(min|max)\((.*)\)", tok)
+                if m2:
+                    vals = [num(x) for x in split_top(m2.group(2), ",")]
+                    return min(vals) if m2.group(1) == "min" else max(vals)
+                if tok.endswith("%"):
+                    return float(tok[:-1]) / 100
+                return float(tok)
+            L, C, H = (num(p) for p in parts[:3])
+            return oklch_to_srgb(L, C, H, alpha)
         if e == "transparent":
             return (0, 0, 0, 0.0)
         if e.startswith("#"):
@@ -246,6 +344,9 @@ def main(argv=None) -> int:
     pairs = re.findall(r"@contrast\s+([\w-]+)\s+([\w-]+)\s+([\d.]+)", raw)
     surfaces = re.findall(r"@surface\s+([\w-]+)\s+([\w-]+)\s+([\d.]+)", raw)
     brands = [None] + sum((m.split() for m in re.findall(r"@brand\s+([\w ]+)", raw)), [])
+    feels = [None] + sum((m.split() for m in re.findall(r"@feel\s+([\w ]+)", raw)), [])
+    seeds = sum((m.split() for m in re.findall(r"@seed\s+([#\w ]+)", raw)), [])
+    combos = [(b, None) for b in brands] + [("seed", sd) for sd in seeds]
 
     if args.table:
         for mode in MODES:
@@ -260,9 +361,9 @@ def main(argv=None) -> int:
 
     failures, warnings, checked = 0, 0, 0
     for mode in MODES:
-        for brand in brands:
-            th = Theme(blocks, mode, brand)
-            label = mode + (f"+{brand}" if brand else "")
+        for (brand, seed), feel in [(c, f) for c in combos for f in feels]:
+            th = Theme(blocks, mode, brand, feel, seed)
+            label = mode + (f"+{brand}" if brand else "") + (f":{seed}" if seed else "") + (f"/{feel}" if feel else "")
             for fg_n, bg_n, minimum in pairs:
                 try:
                     bg = th.color(token(bg_n))

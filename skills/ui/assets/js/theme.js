@@ -3,7 +3,7 @@
    Applies the saved mode, brand, density and motion choices to <html> so
    the first paint is already correct (no flash of the wrong theme).
    A query string overrides storage for previews and screenshots:
-     ?theme=dark&brand=forest&density=compact&motion=reduce
+     ?theme=dark&brand=forest&density=compact&motion=reduce&feel=tonal&seed=e11d48
    Storage can be unavailable (private mode, blocked cookies): every access
    is wrapped and the page still renders in auto mode. */
 (function () {
@@ -11,7 +11,8 @@
   var root = document.documentElement;
   var axes = {
     theme: ["light", "dark", "dim", "contrast"],
-    brand: ["violet", "forest", "ember"],
+    brand: ["violet", "forest", "ember", "seed"],
+    feel: ["glass", "tonal"],
     density: ["compact", "comfortable"],
     motion: ["reduce", "full"]
   };
@@ -27,4 +28,8 @@
       root.setAttribute("data-" + axis, value);
     }
   });
+  // A saved seed colour (#rrggbb) for the seed brand; set through the CSSOM.
+  var seed = params && params.get("seed");
+  if (!seed) { try { seed = window.localStorage.getItem("ui:seed"); } catch (e) { seed = null; } }
+  if (seed && /^#?[0-9a-f]{6}$/i.test(seed)) root.style.setProperty("--seed", seed.charAt(0) === "#" ? seed : "#" + seed);
 })();

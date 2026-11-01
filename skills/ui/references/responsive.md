@@ -50,8 +50,8 @@ Breakpoints are in `rem` so they scale with the user's font size. Prefer
 | `(any-pointer: fine)` | A mouse is available even on a touch device. |
 
 Never hide essential actions behind hover. Use `touch-action: manipulation` on
-buttons (removes the double-tap delay). Inputs on phones use 16 px text so iOS
-does not zoom (`.c-input` handles it).
+buttons (removes the double-tap delay). Inputs on phones use 16 px text so mobile browsers
+do not zoom (`.c-input` handles it).
 
 ## Viewport and safe areas
 

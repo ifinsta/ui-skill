@@ -1,6 +1,6 @@
 ---
 name: ui
-description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, thirteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "illustration", "empty state", "looks dull", "polish".
+description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, fourteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "mobile", "app", "touch", "bottom sheet", "seed colour", "dynamic colour", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "illustration", "empty state", "looks dull", "polish".
 ---
 
 # UI: one system for every surface
@@ -15,6 +15,7 @@ little JavaScript: **no third-party code, fonts, CDNs or build step.**
 
 | You are making | Read first | Then look at |
 |---|---|---|
+| A mobile app, touch-first screens, installable web app, seed-colour theming | `references/feel.md` | `examples/mobile.html` |
 | A console, admin, back office, trading, monitoring or any data-dense tool | `references/density.md` | `examples/console.html` |
 | An app screen, dashboard, settings, table | `references/components.md`, `references/ux-patterns.md` | `examples/dashboard.html` |
 | A checkout, payment, sign-in or any single-task flow | `references/ux-patterns.md` (transactional) | `examples/checkout.html`, `examples/signin.html` |
@@ -109,7 +110,12 @@ Always finish with `references/review.md`: render, look, run the gates.
     clipping data, keyboard-first. Density comes from `--density-*` tokens,
     never from hard-coded smaller sizes, and never below 24 px targets or
     4.5:1 text.
-16. **BEM, layered, dependency-free.** `c-block__element--modifier`, `o-` for
+16. **Feel is a choice, not a fork.** `data-feel="glass"` (light, translucent,
+    quiet press) or `"tonal"` (seed-tinted surface levels, state layers,
+    ripples, 48 px targets) re-points tokens and a few behaviours; structure
+    stays shared. One `--seed` colour can theme the whole kit, and the gate
+    proves it at every mode and feel.
+17. **BEM, layered, dependency-free.** `c-block__element--modifier`, `o-` for
     layout, `u-` for utilities, `is-`/`has-` for rare states (prefer ARIA
     attributes), `data-ui` for script hooks. Cascade layers set precedence, so
     `!important` and specificity battles are unnecessary. No third-party
@@ -127,6 +133,7 @@ assets/
   css/components/*.css  button field surface table feedback navigation overlay
                         data content marketing terminal diagram art motion voice
                         workspace (dense tools: toolbar, search, score, bulk bar)
+                        touch (app bar, large title, grouped lists, tab bar, fab, sheets, ripple)
   js/theme.js           no-flash theme loader (blocking, in <head>)
   js/ui.js              enhancements: theme picker, tabs, menus, dialogs,
                         toasts, copy, sidebar, tilt, flip (data-ui hooks)
@@ -134,7 +141,7 @@ assets/
   art/patterns/*.svg    generated masks: contours rosette arcs waves
                         constellation horizon (scripts/art.py)
   art/illustrations/    empty search success offline not-found locked layers
-examples/               thirteen pages: one per use case (serve, do not open as file)
+examples/               fourteen pages: one per use case (serve, do not open as file)
 scripts/
   check.py              the gate: CSS + HTML + contrast
   contrast.py           WCAG + APCA, every theme x brand, or two colours ad hoc

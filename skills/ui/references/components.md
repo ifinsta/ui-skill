@@ -119,6 +119,16 @@ anatomy, variants and states.
 **Detail** `c-detail__head`, `__title`, `__section`, `__label`.
 **Tables** add `c-table-wrap--scroll` for a scrolling body with a sticky head, `c-table__check` for selection, `c-table__optional` / `__secondary` for priority columns. See `density.md`.
 
+## Touch (touch.css)
+
+**App bar** `c-appbar` > `__lead` `__title` `__trail`; **large title** `c-largetitle` hands over to it on scroll.
+**Grouped list** `c-group` > `__title`, `__list` (`--plain`) > `li` > `__row` (`a`, `button` or `label`) > `__icon` (`--ok|warn|bad|info`), `__text` > `__label` `__sub`, `__value`, `__chevron`; `__note`.
+**Tab bar** `c-tabbar` (`--column`) > `__item[aria-current]` > `__icon` + label; `c-tabbar-spacer`.
+**Floating action** `c-fab` (`--column`) > svg + `__label`.
+**Sheet** `dialog.c-dialog.c-dialog--sheet[data-ui=sheet][data-detent]` > `__grabber` (a button).
+**Hero card** `c-hero--card` stays rounded on phones. **Seed well** `input.c-seed[type=color][data-ui=seed]`.
+Ripples (`c-ripple__wave`) are added by `ui.js` inside `data-feel="tonal"`. See `feel.md`.
+
 ## Voice
 
 **Voice assistant** `c-voice` (`--page`, `data-state`, `data-mode`) > `__main` (`__stage` > `__halo` + `canvas.__orb`, `__state` > `__dot` + label + `__timer`, `__caption` > `__interim`, `__controls` > `__mic` + `__side-button`, `__suggestions`, `__type`, `__hint`) and `__side` (`__log` > `__turn--user|--assistant|--action` > `__who` `__text`, `__editor`). `__only-chat` / `__only-dictation` show per mode. See `voice.md`.

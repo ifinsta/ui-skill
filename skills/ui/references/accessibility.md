@@ -114,7 +114,7 @@ element that already does the job.
 3. Switch to contrast mode and forced colours (Chrome DevTools > Rendering >
    Emulate forced-colors).
 4. Turn on reduced motion (DevTools > Rendering).
-5. Screen reader pass: VoiceOver (macOS: Cmd+F5) or NVDA (Windows). Headings
+5. Screen reader pass with the one built into your system, or NVDA. Headings
    list, landmarks list, form labels, live announcements.
 6. `python3 scripts/check.py` for the mechanical rules.
 
