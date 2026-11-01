@@ -43,7 +43,7 @@
   /* ---- Stat strip ---- */
   .c-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--stats-min, 11rem), 100%), 1fr));
     border: var(--border-width) solid var(--color-border-default);
     border-radius: var(--radius-md);
     background-color: var(--color-bg-surface);

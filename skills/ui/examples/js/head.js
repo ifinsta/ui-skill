@@ -1081,7 +1081,9 @@
 
       // ---- draw ----
       const fov = 0.62, camZ = 4.4;                                       // closer, with real perspective
-      const proj = M4.persp(fov, w / h, 0.5, 20);
+      const aspect = w / h;
+      const fovFit = aspect < 0.82 ? 2 * Math.atan(Math.tan(fov / 2) * 0.82 / aspect) : fov;   // narrow stages: widen the view, never crop the head
+      const proj = M4.persp(fovFit, aspect, 0.5, 20);
       const view = M4.trans(0, -0.02, -camZ);
       const pivot = [0, -0.45, -0.1];
       let mdl = M4.trans(pivot[0], pivot[1], pivot[2]);
@@ -1152,7 +1154,7 @@
       gl.uniform1f(U(pDots, "uDarkInk"), darkInk ? 1 : 0);
       gl.uniform1f(U(pDots, "uExposure"), 1.75);
       gl.uniform1f(U(pDots, "uSize"), 0.0082);
-      gl.uniform1f(U(pDots, "uFocal"), (h / 2) / Math.tan(fov / 2));
+      gl.uniform1f(U(pDots, "uFocal"), (h / 2) / Math.tan(fovFit / 2));
       gl.uniform3f(U(pDots, "uInk"), ink[0], ink[1], ink[2]);
       gl.bindVertexArray(vaoDots);
       gl.drawArrays(gl.POINTS, 0, nDots);

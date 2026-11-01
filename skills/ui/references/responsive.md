@@ -41,6 +41,26 @@ Breakpoints are in `rem` so they scale with the user's font size. Prefer
 - **Primary action within thumb reach**: at the end of the form, full width.
 - **Art is off** in app shells (`.c-art--desktop`); a masthead can keep it.
 
+## App screens fit the viewport
+
+Documents scroll; **app screens fit**. A conversation, a console, a canvas
+or a map fills exactly the visible height (`100dvh` minus the bars) and its
+panes scroll inside themselves:
+
+- The page is a column whose flexible part takes the leftover height
+  (`flex: 1; min-block-size: 0`). Grids that hold panes need
+  `grid-template-rows: minmax(0, 1fr)`, or the row grows with its content.
+- Media stages (canvas, video, the talking head) take the leftover space and
+  adapt their framing to its aspect instead of keeping a fixed size.
+- On short viewports, drop secondary chrome (suggestions, hints) with
+  `@media (max-height: …)` before anything essential.
+- Below the layout breakpoint, the primary pane fills the first screen and
+  secondary panes follow; nothing scrolls sideways at 320 px.
+
+Audit it: at 320, 390, 768, 1024, 1280 and 1920 wide, `scrollWidth` must equal
+the viewport width, and an app screen's document height must equal the
+viewport height.
+
 ## Input modes
 
 | Query | Use |

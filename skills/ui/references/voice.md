@@ -151,6 +151,24 @@ tap it to talk.
 **No full-face tint**: the listening state shows in the halo, the mic ring and
 words, never by turning the skin a colour.
 
+## When speech recognition is unavailable
+
+In most browsers speech-to-text runs on an online service. It fails with a
+`network` error when the device is offline, the network blocks the service,
+or the browser build has no access to it. The assistant handles this in
+order:
+
+1. **On-device first**: where the browser offers local recognition
+   (`SpeechRecognition.available` / `install` with `processLocally`), use it;
+   it works offline and keeps audio on the device.
+2. **Retry once**: a `network` error is often transient.
+3. **Hearing-only mode**: if it still fails, keep the microphone open (the
+   face keeps mirroring the voice from its spectrum), say plainly why there is
+   no text, and move focus to the typing field, which does everything speech
+   does. Coming back online re-enables transcription.
+
+Never leave a person with a dead microphone button and a vague error.
+
 ## Browser APIs and their limits
 
 | Need | API | Notes |

@@ -274,6 +274,7 @@
     --density-icon: 0.875rem;
     --density-sidebar: 12rem;
     --density-hero: var(--text-2xl);
+    --stats-min: 8.5rem;
   }
   /* Touch: never smaller than 44 px, whatever the density. */
   @media (pointer: coarse) {
