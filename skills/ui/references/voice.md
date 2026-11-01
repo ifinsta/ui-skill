@@ -96,6 +96,15 @@ so the outline is hair rather than a cap edge. Strands are lit as fibres
 (Kajiya-Kay: diffuse and a sheen along the strand). Brows are 1,100 short
 matte strands lying along the skin, pointing outward.
 
+### Eyes
+About 300 eyelashes (110 upper and 40 lower per eye, 3 to 5 tapering dots
+each) are bound to the lid-margin vertices, so they ride every blink: upper
+lashes curl up and splay toward the outer corner, are longest in the outer
+third, and swing down as the lid closes. The lid margins roll in toward the
+eye instead of ending in a cut edge, a gentle fold sits above the upper lid,
+the lash line is feathered and fades at the corners, and the upper lid casts
+a soft shadow across the top of the eyeball.
+
 ### Rendering
 - A shadow map from the key light: the nose shades the cheek, brows shade the
   eyes, lips shade the teeth. Skin gets wrap lighting (soft scatter); the far

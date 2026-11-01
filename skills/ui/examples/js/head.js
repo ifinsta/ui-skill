@@ -111,6 +111,16 @@
       if (lid > 0) z = Math.max(z, lid);
       z += 0.012 * gauss(dx, dy + 0.05, 0.09, 0.025);                      // lower lid fullness
     }
+    // Soft lid edges: the margins roll in toward the eye instead of ending in
+    // a cut edge, with a gentle fold above the upper lid.
+    const es = eyeShape(x, y);
+    if (es.yT !== null) {
+      const du = Math.pow(1 - Math.min(1, Math.abs(es.dx) / 0.125), 0.6);
+      const up = y - es.yT, lo = es.yB - y;
+      if (up > -0.002) z -= 0.007 * Math.exp(-((up / 0.008) ** 2)) * du;
+      if (lo > -0.002) z -= 0.0045 * Math.exp(-((lo / 0.007) ** 2)) * du;
+      if (up > 0) z += 0.0045 * Math.exp(-(((up - 0.024) / 0.011) ** 2)) * du;
+    }
     z += 0.02 * gauss(x, y - 0.1, 0.07, 0.06);                            // glabella
     // nose
     // Nose: one smooth form. A bell across (no width cut-off, so no edge line),
@@ -357,8 +367,10 @@
         if (Math.abs(bdx) < 0.17) browM[k] = sm(half, half * 0.4, Math.abs(y - by)) * sm(0.17, 0.12, Math.abs(bdx));
         // lash line along the upper lid edge, faint lower lash line
         if (e.yT !== null) {
-          if (y >= e.yT - 0.002 && y < e.yT + 0.01) lashM[k] = 1;
-          else if (y <= e.yB + 0.002 && y > e.yB - 0.006) lashM[k] = 0.4;
+          const w = 1 - Math.min(1, Math.abs(e.dx) / 0.125);
+          if (y >= e.yT - 0.002) lashM[k] = 0.85 * sm(e.yT + 0.012, e.yT, y) * Math.pow(w, 0.4);          // feathered, fades at the corners
+          else if (y <= e.yB + 0.002) lashM[k] = 0.3 * sm(e.yB - 0.008, e.yB, y) * Math.pow(w, 0.6);
+          ao[k] *= 1 - 0.22 * Math.exp(-(((y - e.yT) / 0.012) ** 2)) * w - 0.12 * Math.exp(-(((y - e.yB) / 0.009) ** 2)) * w;
         }
         // lips
         if (ax < LIP.w + 0.02 && y < yU(x) + 0.004 && y > yD(x) - 0.004) { albedo[k] = 0.33; mat[k] = 1; }
@@ -656,6 +668,8 @@
         alb = ang < 0.17 ? 0.02 : ang < 0.47 ? 0.07 + 0.1 * stripes * smoothstep(0.17, 0.47, ang) : ang < 0.53 ? 0.03 : 0.74;
         sizeMul = 0.62;
         n = uGaze * l; p = c + uGaze * aLocal; shin = 260.0; ks = 1.6;
+        alb *= 1.0 - 0.5 * smoothstep(0.012, 0.055, p.y - c.y);   // the upper lid's soft shadow on the eye
+        alb *= 1.0 - 0.25 * smoothstep(0.07, 0.11, abs(p.x - c.x)); // corners of the eye sit in shade
       } else if (aPart > 3.5 && aPart < 5.5) {                 // jaw-attached: lower teeth, tongue
         if (aPart > 4.5) { float tip = aLocal.y; p.y += uTongueUp * 0.06 * tip; p.z += uTongueOut * 0.07 * tip; }
         p = jawRot(p); n = jawRotN(n);
@@ -739,11 +753,55 @@
       if (lash > 0.3) { alb = Math.min(alb, 0.06 + 0.3 * (1 - lash)); mat = 4; off = 0.004; }
       const nx = at(model.nor, 0), ny = at(model.nor, 1), nz = at(model.nor, 2);
       pushDot(at(model.pos, 0) + nx * off, at(model.pos, 1) + ny * off, at(model.pos, 2) + nz * off, nx, ny, nz, alb, 0, mat, 0, 0, 0);
-      if (isDyn) dynMeta.push(t, b1, b2, off);
+      if (isDyn) dynMeta.push(t, b1, b2, off, 0, 0, 0);
     };
     const dynMeta = [];
     for (const c of dynDots) meshDot(c, true);
-    const nDyn = dynDots.length;
+    // Eyelashes: bound to the lid-margin vertices so they ride every blink.
+    // Upper lashes curve up and out, longest at the outer third; lower ones are
+    // short and sparse. Each lash is a few tapering dots.
+    (function lashes() {
+      const triOf = new Int32Array(model.nVert).fill(-1);
+      for (let t = 0; t < T.length / 3; t++) for (let j = 0; j < 3; j++) if (triOf[T[t * 3 + j]] < 0) triOf[T[t * 3 + j]] = t;
+      const P = model.pos;
+      const nearest = (x, y, z) => {
+        let best = -1, bd = 1e9;
+        for (const k of rig.ids) {
+          const d = (P[k * 3] - x) ** 2 + (P[k * 3 + 1] - y) ** 2 + (P[k * 3 + 2] - z) ** 2;
+          if (d < bd && triOf[k] >= 0) { bd = d; best = k; }
+        }
+        return best;
+      };
+      for (const s of [-1, 1]) {
+        for (const [upper, count] of [[true, 110], [false, 40]]) {
+          for (let i = 0; i < count; i++) {
+            const u = -0.96 + 1.92 * ((i + rnd() * 0.6) / count);
+            const x = s * EYE.x + u * 0.125;
+            const e = eyeShape(x, upper ? EYE.y + 0.03 : EYE.y - 0.02);
+            if (e.yT === null) continue;
+            const y = upper ? e.yT + 0.0015 : e.yB - 0.0015;
+            const v = nearest(x, y, eyeballZ(x - s * EYE.x, y - EYE.y) + 0.012);
+            if (v < 0) continue;
+            const t = triOf[v], j = T[t * 3] === v ? 0 : T[t * 3 + 1] === v ? 1 : 2;
+            const b1 = j === 1 ? 1 : 0, b2 = j === 2 ? 1 : 0;
+            const outer = Math.max(0, u * s);                              // 0 inner corner .. 1 outer corner
+            const L = (upper ? 0.02 + 0.016 * Math.sin(Math.PI * (0.25 + 0.6 * (u * s + 1) / 2)) : 0.009 + 0.004 * rnd()) * (0.85 + 0.3 * rnd());
+            const n = [model.nor[v * 3], model.nor[v * 3 + 1], model.nor[v * 3 + 2]];
+            const PTS = upper ? 5 : 3;
+            for (let k = 1; k <= PTS; k++) {
+              const q = k / PTS;
+              const off = L * (0.15 + 0.6 * q);                           // out of the lid
+              const lift = (upper ? 1 : -0.8) * L * (0.2 * q + 0.8 * q * q);  // curls up (or down)
+              const lat = s * L * 0.35 * q * outer;                       // splays toward the outer corner
+              pushDot(P[v * 3] + n[0] * off + lat, P[v * 3 + 1] + n[1] * off + lift, P[v * 3 + 2] + n[2] * off,
+                n[0], n[1], n[2], 0.02 + 0.03 * rnd(), 0, 7, q, 1, 0);
+              dynMeta.push(t, b1, b2, off, lift, s, lat);
+            }
+          }
+        }
+      }
+    })();
+    const nDyn = dynMeta.length / 7;
     for (const c of dots.stat) meshDot(c, false);
     // eyes
     for (const s of [-1, 1]) {
@@ -980,12 +1038,20 @@
       }
       // dynamic dots follow their triangles
       for (let i = 0; i < nDyn; i++) {
-        const t = dynMeta[i * 4], b1 = dynMeta[i * 4 + 1], b2 = dynMeta[i * 4 + 2], off = dynMeta[i * 4 + 3], b0 = 1 - b1 - b2;
+        const m = i * 7;
+        const t = dynMeta[m], b1 = dynMeta[m + 1], b2 = dynMeta[m + 2], off = dynMeta[m + 3], b0 = 1 - b1 - b2;
+        const lift = dynMeta[m + 4], side = dynMeta[m + 5], lat = dynMeta[m + 6];
         const a = T[t * 3], b = T[t * 3 + 1], d = T[t * 3 + 2], o = i * 12;
         for (let c = 0; c < 3; c++) {
           const n = liveNor[a * 3 + c] * b0 + liveNor[b * 3 + c] * b1 + liveNor[d * 3 + c] * b2;
           A[o + c] = livePos[a * 3 + c] * b0 + livePos[b * 3 + c] * b1 + livePos[d * 3 + c] * b2 + n * off;
           A[o + 3 + c] = n;
+        }
+        if (lift !== 0) {
+          // upper lashes swing down as the lid closes; lower lashes stay put
+          const bl = side > 0 ? blR : blL;
+          A[o + 1] += lift > 0 ? lift * (1 - 1.7 * bl) : lift;
+          A[o] += lat;
         }
       }
       return true;
