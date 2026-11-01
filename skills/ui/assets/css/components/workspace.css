@@ -93,6 +93,17 @@
     .c-workspace__detail { position: static; }
   }
 
+  /* Fill the screen: on large viewports the queue and the record fill the
+     remaining height and scroll inside, so the page itself never scrolls. */
+  @media (min-width: 72rem) and (min-height: 40rem) {
+    .c-shell__content--fill { block-size: calc(100dvh - 2 * var(--density-gap)); }
+    .c-shell__content--fill > .c-workspace { flex: 1; min-block-size: 0; align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+    .c-workspace > .c-workspace__main, .c-workspace > .c-workspace__detail { display: flex; flex-direction: column; min-block-size: 0; max-block-size: 100%; }
+    .c-workspace__detail { overflow-y: auto; scrollbar-width: thin; }
+    .c-workspace__main > .c-table-wrap { flex: 1; min-block-size: 0; max-block-size: none; overflow: auto; }
+  }
+  .c-shell__main:has(> .c-shell__content--fill) { padding-block-end: var(--density-gap); }
+
   .c-detail__head { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--density-pad); border-block-end: var(--border-width) solid var(--color-border-default); }
   .c-detail__title { font-size: var(--density-text); font-weight: var(--weight-semibold); }
   .c-detail__section { padding: var(--density-row) var(--density-pad) var(--density-pad); border-block-end: var(--border-width) solid var(--color-border-default); }

@@ -616,6 +616,35 @@
      Listening (speech recognition)
      =================================================================== */
   let rec = null, wantListening = false;
+  // Speech recognition in most browsers runs on an online service. When it
+  // cannot be reached we prefer on-device recognition (where the browser
+  // offers it), retry once, and otherwise keep listening without text: the
+  // face still mirrors the voice and typing does everything speech does.
+  let srOffline = false, hearingOnly = false;
+  window.addEventListener("online", () => { srOffline = false; });
+  async function onDevice(lang) {
+    if (!SR || typeof SR.available !== "function") return false;
+    try {
+      const status = await SR.available({ langs: [lang], processLocally: true });
+      if (status === "available") return true;
+      if (status === "downloadable" || status === "downloading") {
+        notice("Getting on-device speech recognition ready. This happens once.");
+        return !!(await SR.install({ langs: [lang], processLocally: true }));
+      }
+    } catch (_) { /* not supported here */ }
+    return false;
+  }
+  function startHearingOnly(reason) {
+    hearingOnly = true;
+    wantListening = true;
+    setState("listening", "Listening (no text)");
+    notice(reason);
+    if (els.typeInput) els.typeInput.focus({ preventScroll: true });
+  }
+  const OFFLINE_MSG = "Live transcription is unavailable: this browser's speech service runs online and could not be reached " +
+    "(offline, a network that blocks it, or a browser without it). I can still hear you and the face follows your voice, " +
+    "but to talk to me, type below. Try again when you are online, or in another browser.";
+
   async function startListening() {
     stopSpeaking();           // barge-in: speaking stops the moment you talk
     stopDemo();
@@ -633,9 +662,19 @@
       wantListening = true;
       return;
     }
+    const lang = html.lang && html.lang.length > 2 ? html.lang : "en-US";
+    const local = await onDevice(lang);
+    if (srOffline && !local) {
+      if (mic) startHearingOnly(OFFLINE_MSG);
+      else { setState("error", "No transcription"); notice(OFFLINE_MSG); }
+      return;
+    }
+    hearingOnly = false;
     wantListening = true;
     rec = new SR();
-    rec.lang = html.lang && html.lang.length > 2 ? html.lang : "en-US";
+    rec.lang = lang;
+    if (local && "processLocally" in rec) rec.processLocally = true;
+    let retried = false;
     rec.interimResults = true;
     rec.continuous = S.mode === "dictation";
     rec.maxAlternatives = 1;
@@ -669,12 +708,23 @@
         "service-not-allowed": "Speech recognition is turned off in this browser. Type below instead.",
         "no-speech": "I didn't hear anything. Tap the microphone and try again.",
         "audio-capture": "No microphone was found.",
-        "network": "Speech recognition needs a connection right now. Type below instead.",
       };
+      if (e.error === "network") {
+        if (!retried && navigator.onLine !== false) {               // often transient: try once more
+          retried = true;
+          setTimeout(() => { if (wantListening) { try { rec.start(); } catch (_) { /* still running */ } } }, 500);
+          return;
+        }
+        srOffline = true;
+        if (audio) startHearingOnly(OFFLINE_MSG); else notice(OFFLINE_MSG);
+        return;
+      }
       if (e.error !== "aborted") notice(messages[e.error] || "Something stopped the microphone. Try again.");
       if (e.error === "not-allowed" || e.error === "service-not-allowed") wantListening = false;
     };
     rec.onend = () => {
+      if (hearingOnly) return;                                          // the mic stays open without text
+      if (retried && wantListening && !srOffline && !finalChunk) return; // the retry is starting
       if (S.mode === "dictation" && wantListening) { try { rec.start(); } catch (_) { /* already restarting */ } return; }
       const text = finalChunk.trim();
       wantListening = false;
@@ -689,7 +739,7 @@
   function stopListening() {
     wantListening = false;
     if (rec) { try { rec.stop(); } catch (_) { /* not started */ } }
-    if (!SR) { closeMic(); setState("idle"); }
+    if (!SR || hearingOnly) { hearingOnly = false; closeMic(); setState("idle"); }
   }
   function toggleListening() {
     if (S.state === "listening") stopListening();

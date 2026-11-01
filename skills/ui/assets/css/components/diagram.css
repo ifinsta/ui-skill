@@ -20,7 +20,7 @@
     background-size: 16px 16px;
   }
   .c-diagram__svg { display: block; block-size: auto; max-inline-size: 100%; min-inline-size: 36rem; margin-inline: auto; font-family: var(--font-sans); overflow: visible; } /* width attribute = natural 1:1 size */
-  .c-diagram__svg--fluid { inline-size: 100%; min-inline-size: 0; }
+  .c-diagram__svg--fluid { min-inline-size: 0; }   /* shrinks with its box, never past its width attribute */
   .c-diagram__caption { font-size: var(--text-sm); color: var(--color-fg-muted); }
 
   .c-diagram__node { fill: var(--color-bg-surface); stroke: var(--color-border-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }

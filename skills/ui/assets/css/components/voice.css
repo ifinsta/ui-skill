@@ -35,10 +35,30 @@
     gap: var(--space-8);
   }
   .c-voice__main { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); min-inline-size: 0; }
+  /* The page fits the screen: the stage takes whatever height is left after
+     the controls, so nothing is pushed below the fold at any size. */
+  .c-voice--page {
+    --voice-top: 3.8125rem;            /* the site header */
+    block-size: calc(100dvh - var(--voice-top));
+    padding-block: var(--space-3);
+    align-items: stretch;
+  }
+  .c-voice--page .c-voice__main { block-size: 100%; min-block-size: 0; gap: clamp(var(--space-2), 1.6dvh, var(--space-4)); }
+  .c-voice--page .c-voice__stage { flex: 1 1 0; min-block-size: 9rem; inline-size: 100%; max-inline-size: 34rem; aspect-ratio: auto; }
+  .c-voice--page .c-voice__side { position: static; block-size: 100%; min-block-size: 0; display: flex; flex-direction: column; }
+  .c-voice--page .c-voice__side > .c-panel { flex: 1; min-block-size: 0; display: flex; flex-direction: column; }
+  .c-voice--page .c-voice__log { flex: 1; max-block-size: none; min-block-size: 0; }
+  .c-voice--page .c-voice__editor { flex: 1; }
+  .c-voice--page .c-voice__side .c-panel__body { flex: 1; display: flex; flex-direction: column; min-block-size: 0; }
+  @media (max-height: 50rem) { .c-voice--page .c-voice__suggestions { display: none; } }
+  @media (max-height: 42rem) { .c-voice--page .c-voice__hint { display: none; } .c-voice--page .c-voice__caption { min-block-size: 2.6em; font-size: var(--text-lg); } }
   .c-voice__side { position: sticky; inset-block-start: var(--space-6); min-inline-size: 0; }
   @media (max-width: 63.99rem) {
-    .c-voice--page { grid-template-columns: minmax(0, 1fr); }
-    .c-voice__side { position: static; }
+    /* stacked: the conversation fills the first screen, the transcript follows */
+    .c-voice--page { grid-template-columns: minmax(0, 1fr); block-size: auto; }
+    .c-voice--page .c-voice__main { block-size: calc(100dvh - var(--voice-top) - var(--space-6)); }
+    .c-voice--page .c-voice__side { block-size: auto; }
+    .c-voice--page .c-voice__log { max-block-size: 60dvh; }
   }
 
   /* ---- Stage and portrait ---- */
