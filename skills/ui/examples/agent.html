@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-density="compact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <title>Refund the duplicate charges · Agent runs — run screen example</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="js/agent.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to the run</a>
+  <div class="c-shell">
+    <aside class="c-sidebar" aria-label="Sidebar">
+      <div class="c-sidebar__top">
+        <a class="c-sidebar__brand" href="index.html">
+          <svg class="c-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="32" height="32" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg>
+          <span class="c-sidebar__wordmark">Operators</span>
+        </a>
+        <span class="c-env c-env--live">LIVE</span>
+      </div>
+      <nav class="c-sidebar__nav" aria-label="Main">
+        <ul class="c-sidebar__group" role="list">
+          <li><a class="c-sidebar__item" href="agent.html" aria-current="page"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-zap"/></svg><span class="c-sidebar__label">Runs</span><span class="c-badge c-badge--accent" data-agent-needs-count hidden>1</span></a></li>
+          <li><a class="c-sidebar__item" href="#run"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-sparkle"/></svg><span class="c-sidebar__label">Agents</span></a></li>
+          <li><a class="c-sidebar__item" href="#permissions-title"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield"/></svg><span class="c-sidebar__label">Permissions</span></a></li>
+          <li><a class="c-sidebar__item" href="#memory-title"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-layers"/></svg><span class="c-sidebar__label">Memory</span></a></li>
+          <li><a class="c-sidebar__item" href="#run"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-list"/></svg><span class="c-sidebar__label">Audit log</span></a></li>
+        </ul>
+      </nav>
+      <div class="c-sidebar__foot">
+        <details class="c-account c-menu" data-ui="menu">
+          <summary class="c-account__trigger" aria-label="Account and appearance">
+            <span class="c-avatar c-avatar--sm">AM</span>
+            <span class="c-account__text"><span class="c-account__name">Amara Mensah</span><span class="c-account__sub">Support operations</span></span>
+          </summary>
+          <div class="c-menu__panel">
+            <div class="c-menu__section">
+              <p class="c-menu__label">Density</p>
+              <fieldset class="c-segmented c-segmented--block" data-ui="pref" data-axis="density" hidden>
+                <legend class="u-visually-hidden">Density</legend>
+                <label class="c-segmented__option"><input type="radio" name="density" value="compact" checked><span class="c-segmented__label">Compact</span></label>
+                <label class="c-segmented__option"><input type="radio" name="density" value="default"><span class="c-segmented__label">Default</span></label>
+                <label class="c-segmented__option"><input type="radio" name="density" value="comfortable"><span class="c-segmented__label">Roomy</span></label>
+              </fieldset>
+            </div>
+            <div class="c-menu__section">
+              <p class="c-menu__label">Appearance</p>
+              <fieldset class="c-segmented c-segmented--block" data-ui="theme-picker" hidden>
+                <legend class="u-visually-hidden">Theme</legend>
+                <label class="c-segmented__option"><input type="radio" name="theme" value="auto"><span class="c-segmented__label">Auto</span></label>
+                <label class="c-segmented__option"><input type="radio" name="theme" value="light"><span class="c-segmented__label">Light</span></label>
+                <label class="c-segmented__option"><input type="radio" name="theme" value="dark"><span class="c-segmented__label">Dark</span></label>
+                <label class="c-segmented__option"><input type="radio" name="theme" value="dim"><span class="c-segmented__label">Dim</span></label>
+              </fieldset>
+            </div>
+            <hr class="c-menu__sep">
+            <a class="c-menu__item" href="signin.html"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-logout"/></svg>Sign out</a>
+          </div>
+        </details>
+        <button class="c-sidebar__collapse" type="button" data-ui="sidebar-toggle" aria-label="Collapse sidebar" hidden><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevrons-left"/></svg></button>
+      </div>
+    </aside>
+
+    <main class="c-shell__main" id="main">
+      <div class="c-shell__content c-shell__content--fluid c-shell__content--fill">
+        <div class="c-agent">
+
+          <!-- Runs: what needs you first, then what is running, then the rest -->
+          <nav class="c-panel c-panel--keep c-agent__runs" aria-labelledby="runs-title">
+            <div class="c-panel__head">
+              <h2 class="c-panel__title" id="runs-title">Runs</h2>
+              <button class="c-button c-button--sm" type="button"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-plus"/></svg>New run</button>
+            </div>
+            <p class="c-runlist__group" data-agent-list-group>This run</p>
+            <ul class="c-runlist" role="list">
+              <li><a class="c-runlist__item" href="#run" aria-current="page"><span class="c-runlist__title">Refund the duplicate charges</span><span class="c-runlist__meta">Billing agent · started 10:02</span><span class="c-runlist__state c-status c-status--info" data-agent-list-state>Running</span></a></li>
+            </ul>
+            <p class="c-runlist__group">Running</p>
+            <ul class="c-runlist" role="list">
+              <li><a class="c-runlist__item" href="#run"><span class="c-runlist__title">Weekly churn report</span><span class="c-runlist__meta">Analyst · step 3 of 5</span><span class="c-runlist__state c-status c-status--info c-status--live">Running</span></a></li>
+              <li><a class="c-runlist__item" href="#run"><span class="c-runlist__title">Triage new support tickets</span><span class="c-runlist__meta">Support agent · 41 sorted</span><span class="c-runlist__state c-status c-status--info c-status--live">Running</span></a></li>
+            </ul>
+            <p class="c-runlist__group">Earlier today</p>
+            <ul class="c-runlist" role="list">
+              <li><a class="c-runlist__item" href="#run"><span class="c-runlist__title">Migrate webhook endpoints</span><span class="c-runlist__meta">Platform agent · step 2 failed</span><span class="c-runlist__state c-status c-status--bad">Failed</span></a></li>
+              <li><a class="c-runlist__item" href="#run"><span class="c-runlist__title">Reconcile October payouts</span><span class="c-runlist__meta">Finance agent · paused by Kofi</span><span class="c-runlist__state c-status">Paused</span></a></li>
+              <li><a class="c-runlist__item" href="#run"><span class="c-runlist__title">Summarise the outage thread</span><span class="c-runlist__meta">Analyst · 3 min</span><span class="c-runlist__state c-status c-status--ok">Done</span></a></li>
+            </ul>
+          </nav>
+
+          <!-- The run -->
+          <section class="c-panel c-panel--keep c-agent__run c-run" id="run" aria-labelledby="run-title" data-agent-run>
+            <header class="c-run__head">
+              <div class="c-run__goal">
+                <p class="c-run__facts"><span>Billing agent</span><span aria-hidden="true">·</span><span>asked by Amara Mensah</span></p>
+                <h1 class="c-run__title" id="run-title">Refund customers charged twice by the 31 Oct billing bug, and tell them</h1>
+                <p class="c-run__facts">
+                  <span class="c-status c-status--info" data-agent-state>Ready</span>
+                  <span class="c-run__fact"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-clock"/></svg><span data-agent-elapsed>0:00</span><span class="u-visually-hidden"> elapsed</span></span>
+                  <span class="c-run__fact"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check-circle"/></svg><span data-agent-progress>0 of 6 steps</span></span>
+                  <span class="c-run__fact"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-wallet"/></svg><span data-agent-cost>USD 0.00</span><span class="u-visually-hidden"> model cost</span></span>
+                </p>
+              </div>
+              <div class="c-run__controls">
+                <button class="c-button c-button--sm" type="button" data-agent-pause aria-pressed="false" hidden><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pause"/></svg><span data-agent-pause-label>Pause</span></button>
+                <button class="c-button c-button--sm c-button--danger" type="button" data-agent-stop hidden><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-stop"/></svg>Stop</button>
+                <button class="c-button c-button--sm c-button--primary" type="button" data-agent-start><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-play"/></svg><span data-agent-start-label>Start run</span></button>
+              </div>
+            </header>
+
+            <div class="c-run__scroll">
+              <section class="c-run__section" aria-labelledby="plan-title">
+                <h2 class="c-run__label" id="plan-title">Plan</h2>
+                <ol class="c-plan" data-agent-plan>
+                  <li class="c-plan__step"><span class="c-plan__mark"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg></span><span class="c-plan__text">Find the invoices charged twice</span><span class="c-plan__time">Pending</span></li>
+                  <li class="c-plan__step"><span class="c-plan__mark"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg></span><span class="c-plan__text">Check the refund policy</span><span class="c-plan__time">Pending</span></li>
+                  <li class="c-plan__step"><span class="c-plan__mark"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg></span><span class="c-plan__text">Draft the customer email</span><span class="c-plan__time">Pending</span></li>
+                  <li class="c-plan__step"><span class="c-plan__mark"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg></span><span class="c-plan__text">Refund the duplicate charges</span><span class="c-plan__time">Needs approval</span></li>
+                  <li class="c-plan__step"><span class="c-plan__mark"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg></span><span class="c-plan__text">Email the affected customers</span><span class="c-plan__time">Needs approval</span></li>
+                  <li class="c-plan__step"><span class="c-plan__mark"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg></span><span class="c-plan__text">Report back with the refund ids</span><span class="c-plan__time">Pending</span></li>
+                </ol>
+              </section>
+
+              <section class="c-run__section" aria-labelledby="activity-title">
+                <h2 class="c-run__label" id="activity-title">Activity</h2>
+                <ol class="c-stream" role="log" aria-live="off" aria-labelledby="activity-title" data-agent-stream>
+                  <li class="c-step c-step--message" data-agent-intro>
+                    <span class="c-step__mark"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-sparkle"/></svg></span>
+                    <div class="c-step__body">
+                      <p class="c-step__text">I'll find the double charges, check them against the refund policy and draft an email. Reading is automatic. I will stop and ask you before I refund anyone or send anything.</p>
+                      <p class="c-step__meta">Press <strong>Start run</strong> to watch it work. Nothing here touches real data.</p>
+                    </div>
+                  </li>
+                </ol>
+              </section>
+            </div>
+
+            <form class="c-run__composer" data-agent-steer>
+              <label class="u-visually-hidden" for="agent-steer">Message the agent while it works</label>
+              <input class="c-input" id="agent-steer" name="steer" autocomplete="off" placeholder="Steer the run: add a note, a constraint or a correction">
+              <button class="c-button" type="submit"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-up-right"/></svg>Send</button>
+            </form>
+            <p class="u-visually-hidden" role="status" data-agent-announce></p>
+          </section>
+
+          <!-- Context: where facts came from, what the agent may do, what it costs, what it remembers -->
+          <aside class="c-panel c-panel--keep c-agent__context" aria-label="Run context">
+            <div class="c-detail__section">
+              <h2 class="c-detail__label" id="sources-title">Sources</h2>
+              <ol class="c-list" role="list" aria-labelledby="sources-title">
+                <li class="c-list__item" id="src-1"><span class="c-cite">1</span><span class="c-list__main"><span class="c-list__title u-mono">billing.charges</span><span class="c-list__meta">Query · 214 rows · read 10:02</span></span></li>
+                <li class="c-list__item" id="src-2"><span class="c-cite">2</span><span class="c-list__main"><span class="c-list__title">Refund policy, section 3</span><span class="c-list__meta">policies/refunds.md · rev. 14 Oct</span></span></li>
+                <li class="c-list__item" id="src-3"><span class="c-cite">3</span><span class="c-list__main"><span class="c-list__title">Incident INC-2291</span><span class="c-list__meta">Billing retry bug · 31 Oct 09:12–11:40 UTC</span></span></li>
+              </ol>
+            </div>
+            <div class="c-detail__section">
+              <h2 class="c-detail__label" id="permissions-title">What this agent may do</h2>
+              <dl class="c-kv">
+                <dt class="c-kv__key">Read billing data</dt><dd class="c-kv__value"><span class="c-status c-status--ok">Allowed</span></dd>
+                <dt class="c-kv__key">Read policies</dt><dd class="c-kv__value"><span class="c-status c-status--ok">Allowed</span></dd>
+                <dt class="c-kv__key">Draft emails</dt><dd class="c-kv__value"><span class="c-status c-status--ok">Allowed</span></dd>
+                <dt class="c-kv__key">Issue refunds</dt><dd class="c-kv__value"><span class="c-status c-status--warn">Asks each time</span></dd>
+                <dt class="c-kv__key">Send email</dt><dd class="c-kv__value"><span class="c-status c-status--warn">Asks each time</span></dd>
+                <dt class="c-kv__key">Delete data</dt><dd class="c-kv__value"><span class="c-status c-status--bad">Never</span></dd>
+              </dl>
+            </div>
+            <div class="c-detail__section">
+              <h2 class="c-detail__label">Limits</h2>
+              <div class="c-budget">
+                <div class="c-budget__row">
+                  <p class="c-budget__line"><span class="c-budget__label">Time</span><span class="c-budget__value" data-agent-time-text>0:00 of 15:00</span></p>
+                  <div class="c-progress" role="progressbar" aria-label="Time used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-agent-time-bar></div>
+                </div>
+                <div class="c-budget__row">
+                  <p class="c-budget__line"><span class="c-budget__label">Model cost</span><span class="c-budget__value" data-agent-cost-text>USD 0.00 of 2.00</span></p>
+                  <div class="c-progress" role="progressbar" aria-label="Cost used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-agent-cost-bar></div>
+                </div>
+                <div class="c-budget__row">
+                  <p class="c-budget__line"><span class="c-budget__label">Money moved</span><span class="c-budget__value" data-agent-money-text>USD 0.00 of 10,000.00</span></p>
+                  <div class="c-progress c-progress--warn" role="progressbar" aria-label="Refund limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-agent-money-bar></div>
+                </div>
+              </div>
+            </div>
+            <div class="c-detail__section">
+              <h2 class="c-detail__label" id="memory-title">Remembers</h2>
+              <ul class="c-list" role="list">
+                <li class="c-list__item"><span class="c-list__main"><span class="c-list__title">Finance wants refund ids as CSV</span><span class="c-list__meta">From Kofi Boateng · 12 Sep</span></span></li>
+                <li class="c-list__item"><span class="c-list__main"><span class="c-list__title">Customer emails are signed "The Billing team"</span><span class="c-list__meta">House style</span></span></li>
+              </ul>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -35,5 +35,6 @@
 @import url("components/voice.css");
 @import url("components/workspace.css");
 @import url("components/touch.css");
+@import url("components/agent.css");
 
 @import url("utilities.css");

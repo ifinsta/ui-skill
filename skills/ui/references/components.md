@@ -133,6 +133,10 @@ Ripples (`c-ripple__wave`) are added by `ui.js` inside `data-feel="tonal"`. See 
 
 **Voice assistant** `c-voice` (`--page`, `data-state`, `data-mode`) > `__main` (`__stage` > `__halo` + `canvas.__orb`, `__state` > `__dot` + label + `__timer`, `__caption` > `__interim`, `__controls` > `__mic` + `__side-button`, `__suggestions`, `__type`, `__hint`) and `__side` (`__log` > `__turn--user|--assistant|--action` > `__who` `__text`, `__editor`). `__only-chat` / `__only-dictation` show per mode. See `voice.md`.
 
+## Agents (agent.css)
+
+**Agent runs** `c-agent` > `__runs` (`c-runlist` > `__group`, `__item[aria-current]` > `__title` `__meta` `__state`), `__run` (`c-run` > `__head` > `__goal` `__title` `__facts` `__controls`; `__scroll` > `__section` > `__label`; `__composer`), `__context` (sources with `c-cite`, permissions, `c-budget`, memory). Inside the run: `c-plan` > `__step--done|active|waiting|failed|skipped`; `c-stream` > `c-step--thought|tool|edit|message|steer|gate|error`; `c-approval` (`--approved`, `--rejected`) for gates; `c-diff` for edits. Use for any screen where software acts on someone's behalf. Not for a plain chat: use `c-voice` or a simple log. See `agents.md`.
+
 ## Terminal, diagrams, art, motion, 3D
 
 `c-terminal` (see `terminal.md`), `c-diagram` (see `diagrams.md`), `c-art` and `c-illo` and `c-mark` (see `art.md`), `c-reveal` `c-stagger` `c-tilt` `c-flip` `c-marquee` `c-ease` (see `motion.md`), `c-scene` `c-cube` `c-canvas-stage` (see `3d.md`).
