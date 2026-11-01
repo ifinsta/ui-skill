@@ -199,6 +199,34 @@
     .c-site-header__actions .c-button:not(.c-button--primary) { display: none; }
   }
 
+  /* Quiet header: fewer parts, one action, and the hairline appears only once
+     the page has scrolled. Without script the hairline simply stays. The
+     script (data-ui="header") sets data-scroll="top" | "scrolled". */
+  .c-site-header--quiet { transition: border-color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard); }
+  .c-site-header--quiet[data-scroll="top"] { border-block-end-color: transparent; background-color: transparent; backdrop-filter: none; }
+  .c-site-header--quiet .c-site-header__inner { min-block-size: 3.5rem; }
+  .c-site-header--quiet .c-site-header__nav { gap: var(--space-2); margin-inline: var(--space-4) auto; }
+  .c-site-header--quiet .c-site-header__link {
+    position: relative;
+    padding-inline: var(--space-2);
+    background: none;
+    color: var(--color-fg-muted);
+    font-size: var(--text-sm);
+  }
+  .c-site-header--quiet .c-site-header__link:hover { color: var(--color-fg-default); background: none; }
+  .c-site-header--quiet .c-site-header__link[aria-current="page"] { color: var(--color-fg-default); }
+  /* the current page is marked by a short underline, not only by weight */
+  .c-site-header--quiet .c-site-header__link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: var(--space-2);
+    inset-block-end: calc(-1 * var(--space-2-5));
+    block-size: 2px;
+    border-radius: var(--radius-2xs);
+    background-color: var(--color-bg-accent);
+  }
+  @media (prefers-reduced-motion: reduce) { .c-site-header--quiet { transition: none; } }
+
   /* ---- Public footer ---- */
   .c-site-footer { border-block-start: var(--border-width) solid var(--color-border-default); padding-block: var(--space-12) var(--space-8); color: var(--color-fg-muted); font-size: var(--text-sm); }
   .c-site-footer__grid { display: grid; gap: var(--space-8); grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }
