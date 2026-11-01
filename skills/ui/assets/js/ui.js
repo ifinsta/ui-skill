@@ -14,6 +14,7 @@
      data-ui="toast"            a button that shows data-toast-message
      data-ui="sheet"            a <dialog class="c-dialog c-dialog--sheet"> with resting heights
      data-ui="seed"             an <input type=color> that sets the seed colour
+     data-ui="header"           a .c-site-header--quiet: data-scroll="top" | "scrolled"
      (ripples are automatic inside data-feel="tonal")
      commandfor / command       invoker commands for <dialog> (polyfilled)
    API: window.ui.toast(message, { tone: "ok" | "bad" | "info", timeout: ms }) returns the toast */
@@ -331,6 +332,19 @@
       }
       setTimeout(function () { start = null; }, 0);
     });
+  });
+
+  /* ---- Header: data-scroll="top" until the page scrolls ----------------- */
+  each('[data-ui="header"]', function (header) {
+    var ticking = false;
+    function sync() {
+      ticking = false;
+      header.setAttribute("data-scroll", window.scrollY > 8 ? "scrolled" : "top");
+    }
+    sync();
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(sync); }
+    }, { passive: true });
   });
 
   /* ---- Seed colour: one colour themes the whole kit ------------------- */

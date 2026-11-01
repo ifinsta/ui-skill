@@ -14,7 +14,7 @@
 <body>
   <a class="c-skip-link" href="#main">Skip to content</a>
 
-  <header class="c-site-header">
+  <header class="c-site-header c-site-header--quiet" data-ui="header">
     <div class="o-container c-site-header__inner">
       <a class="c-site-header__brand" href="landing.html">
         <svg class="c-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="32" height="32" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg>
@@ -27,7 +27,7 @@
         <a class="c-site-header__link" href="#faq">Questions</a>
       </nav>
       <div class="o-cluster c-site-header__actions">
-        <a class="c-button" href="signin.html">Sign in</a>
+        <a class="c-button c-button--quiet" href="signin.html">Sign in</a>
         <a class="c-button c-button--primary" href="signin.html">Start free</a>
       </div>
       <details class="c-menu c-site-header__menu" data-ui="menu">
@@ -135,6 +135,67 @@
             <path class="c-illo__tint" d="M80 22 128 38 80 54 32 38z"/><path class="c-illo__accent" d="M80 22 128 38 80 54 32 38z"/>
             <path class="c-illo__faint" d="M60 38h18M70 32l20 6"/><circle class="c-illo__dot" cx="80" cy="38" r="3"/>
           </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="c-band c-band--sunken" id="how" aria-labelledby="how-title">
+      <div class="o-container">
+        <div class="c-band__head">
+          <p class="c-overline">How it works</p>
+          <h2 class="c-band__title" id="how-title">From a link to money in your account</h2>
+        </div>
+        <ol class="c-flow">
+          <li class="c-flow__item">
+            <h3 class="c-flow__title">Share a link</h3>
+            <p class="c-flow__body">Create a payment link or QR code in under a minute.</p>
+            <div class="c-card__preview" aria-hidden="true"><span>halden.example/pay/studio-42</span><span class="c-card__preview-muted">USD 120.00 · 1 item</span></div>
+          </li>
+          <li class="c-flow__item">
+            <h3 class="c-flow__title">They pay their way</h3>
+            <p class="c-flow__body">Card, mobile money or bank transfer, chosen by where they are.</p>
+            <div class="c-card__preview" aria-hidden="true"><span>Mobile money</span><span class="c-card__preview-ok">Approved on their phone</span></div>
+          </li>
+          <li class="c-flow__item">
+            <h3 class="c-flow__title">A receipt is sent</h3>
+            <p class="c-flow__body">Plain language, in their language and currency.</p>
+            <div class="c-card__preview" aria-hidden="true"><span>Receipt sent</span><span class="c-card__preview-muted">Swahili · KES</span></div>
+          </li>
+          <li class="c-flow__item">
+            <h3 class="c-flow__title">Paid out next day</h3>
+            <p class="c-flow__body">Settled to your bank by the next working day.</p>
+            <div class="c-card__preview" aria-hidden="true"><span class="c-card__preview-ok">Payout scheduled</span><span class="c-card__preview-muted">Tomorrow · no minimum</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="c-band" id="switching" aria-labelledby="switching-title">
+      <div class="o-container">
+        <div class="c-band__head">
+          <p class="c-overline">Switching</p>
+          <h2 class="c-band__title" id="switching-title">Coming from somewhere else?</h2>
+          <p class="c-lede">Side-by-side guides for the tools people leave most. Same links, honest pricing.</p>
+        </div>
+        <div class="o-grid">
+          <article class="c-card c-card--compare c-card--link">
+            <p class="c-card__eyebrow">Compare</p>
+            <h3 class="c-card__title"><a href="docs.html">Spreadsheet invoices</a></h3>
+            <p class="c-card__body">Stop chasing transfers by hand and reconciling at month end.</p>
+            <span class="c-card__go">Read the guide <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span>
+          </article>
+          <article class="c-card c-card--compare c-card--link">
+            <p class="c-card__eyebrow">Compare</p>
+            <h3 class="c-card__title"><a href="docs.html">Card-only checkouts</a></h3>
+            <p class="c-card__body">Add mobile money and bank transfer without a second integration.</p>
+            <span class="c-card__go">Read the guide <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span>
+          </article>
+          <article class="c-card c-card--compare c-card--link">
+            <p class="c-card__eyebrow">Compare</p>
+            <h3 class="c-card__title"><a href="docs.html">Marketplace payouts</a></h3>
+            <p class="c-card__body">Pay sellers directly with one API call and a clear ledger.</p>
+            <span class="c-card__go">Read the guide <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></span>
+          </article>
         </div>
       </div>
     </section>
