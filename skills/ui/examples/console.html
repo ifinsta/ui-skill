@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-density="compact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <title>Review queue · Risk operations — compact console example</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="js/console.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to the queue</a>
+  <div class="c-shell">
+    <aside class="c-sidebar" aria-label="Sidebar">
+      <div class="c-sidebar__top">
+        <a class="c-sidebar__brand" href="index.html">
+          <svg class="c-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="32" height="32" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg>
+          <span class="c-sidebar__wordmark">Risk ops</span>
+        </a>
+        <span class="c-env c-env--live">LIVE</span>
+      </div>
+      <nav class="c-sidebar__nav" aria-label="Main">
+        <ul class="c-sidebar__group" role="list">
+          <li><a class="c-sidebar__item" href="console.html" aria-current="page"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield"/></svg><span class="c-sidebar__label">Review queue</span><span class="c-badge c-badge--accent">248</span></a></li>
+          <li><a class="c-sidebar__item" href="#main"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-alert-triangle"/></svg><span class="c-sidebar__label">Disputes</span><span class="c-badge">31</span></a></li>
+          <li><a class="c-sidebar__item" href="#main"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-filter"/></svg><span class="c-sidebar__label">Rules</span></a></li>
+          <li><a class="c-sidebar__item" href="#main"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chart-line"/></svg><span class="c-sidebar__label">Analytics</span></a></li>
+          <li><a class="c-sidebar__item" href="#main"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-list"/></svg><span class="c-sidebar__label">Audit log</span></a></li>
+        </ul>
+        <p class="c-sidebar__group-label">Saved views</p>
+        <ul class="c-sidebar__group" role="list">
+          <li><a class="c-sidebar__item" href="#main"><span class="c-sidebar__label">High risk, cards</span><span class="c-badge">57</span></a></li>
+          <li><a class="c-sidebar__item" href="#main"><span class="c-sidebar__label">Over USD 1,000</span><span class="c-badge">22</span></a></li>
+          <li><a class="c-sidebar__item" href="#main"><span class="c-sidebar__label">Assigned to me</span><span class="c-badge">9</span></a></li>
+        </ul>
+      </nav>
+      <div class="c-sidebar__foot">
+        <details class="c-account c-menu" data-ui="menu">
+          <summary class="c-account__trigger" aria-label="Account, density and appearance">
+            <span class="c-avatar c-avatar--sm">GO</span>
+            <span class="c-account__text"><span class="c-account__name">Grace Otieno</span><span class="c-account__sub">Risk analyst</span></span>
+          </summary>
+          <div class="c-menu__panel">
+            <div class="c-menu__section">
+              <p class="c-menu__label">Density</p>
+              <fieldset class="c-segmented c-segmented--block" data-ui="pref" data-axis="density" hidden>
+                <legend class="u-visually-hidden">Density</legend>
+                <label class="c-segmented__option"><input type="radio" name="density" value="compact" checked><span class="c-segmented__label">Compact</span></label>
+                <label class="c-segmented__option"><input type="radio" name="density" value="default"><span class="c-segmented__label">Default</span></label>
+                <label class="c-segmented__option"><input type="radio" name="density" value="comfortable"><span class="c-segmented__label">Roomy</span></label>
+              </fieldset>
+            </div>
+            <div class="c-menu__section">
+              <p class="c-menu__label">Appearance</p>
+              <fieldset class="c-segmented c-segmented--block" data-ui="theme-picker" hidden>
+                <legend class="u-visually-hidden">Theme</legend>
+                <label class="c-segmented__option"><input type="radio" name="theme" value="auto"><span class="c-segmented__label">Auto</span></label>
+                <label class="c-segmented__option"><input type="radio" name="theme" value="light"><span class="c-segmented__label">Light</span></label>
+                <label class="c-segmented__option"><input type="radio" name="theme" value="dark"><span class="c-segmented__label">Dark</span></label>
+                <label class="c-segmented__option"><input type="radio" name="theme" value="dim"><span class="c-segmented__label">Dim</span></label>
+              </fieldset>
+            </div>
+            <hr class="c-menu__sep">
+            <a class="c-menu__item" href="signin.html"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-logout"/></svg>Sign out</a>
+          </div>
+        </details>
+        <button class="c-sidebar__collapse" type="button" data-ui="sidebar-toggle" aria-label="Collapse sidebar" hidden><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevrons-left"/></svg></button>
+      </div>
+    </aside>
+
+    <main class="c-shell__main" id="main">
+      <div class="c-shell__content c-shell__content--fluid">
+        <header class="c-page-head">
+          <div class="c-page-head__text">
+            <p class="c-page-head__kicker">Risk operations</p>
+            <h1 class="c-page-head__title">Review queue</h1>
+            <p class="c-page-head__aside">Payments held by rules for a human decision. Oldest first; updates live.</p>
+          </div>
+          <div class="c-page-head__actions">
+            <button class="c-button" type="button"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-download"/></svg>Export</button>
+            <button class="c-button c-button--primary" type="button"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg>Release selected</button>
+          </div>
+        </header>
+
+        <section class="c-stats" aria-label="Today">
+          <div class="c-stats__item"><span class="c-stats__label">Held now</span><span class="c-stats__value">248</span><span class="c-stats__foot"><svg class="c-spark" viewBox="0 0 80 24" aria-hidden="true"><polyline class="c-spark__line" points="0,15 10,11 20,15 30,16 40,20 50,18 60,16 70,14 80,9"/></svg>+12 in the last hour</span></div>
+          <div class="c-stats__item"><span class="c-stats__label">Released today</span><span class="c-stats__value">1,906</span><span class="c-stats__foot"><svg class="c-spark" viewBox="0 0 80 24" aria-hidden="true"><polyline class="c-spark__line" points="0,17 10,21 20,21 30,21 40,21 50,16 60,17 70,18 80,14"/></svg>94% within 5 min</span></div>
+          <div class="c-stats__item"><span class="c-stats__label">Declined today</span><span class="c-stats__value">73</span><span class="c-stats__foot"><svg class="c-spark" viewBox="0 0 80 24" aria-hidden="true"><polyline class="c-spark__line" points="0,14 10,10 20,7 30,10 40,10 50,6 60,4 70,3 80,3"/></svg>3.7% of reviewed</span></div>
+          <div class="c-stats__item"><span class="c-stats__label">Median review</span><span class="c-stats__value">1m 42s</span><span class="c-stats__foot"><svg class="c-spark" viewBox="0 0 80 24" aria-hidden="true"><polyline class="c-spark__line" points="0,14 10,15 20,19 30,18 40,16 50,19 60,21 70,21 80,21"/></svg>target 3m</span></div>
+          <div class="c-stats__item"><span class="c-stats__label">False positives</span><span class="c-stats__value">8.1%</span><span class="c-stats__foot"><svg class="c-spark" viewBox="0 0 80 24" aria-hidden="true"><polyline class="c-spark__line" points="0,8 10,9 20,9 30,4 40,3 50,8 60,6 70,8 80,3"/></svg>−0.6 pt this week</span></div>
+          <div class="c-stats__item"><span class="c-stats__label">Exposure held</span><span class="c-stats__value">USD 182,400</span><span class="c-stats__foot"><svg class="c-spark" viewBox="0 0 80 24" aria-hidden="true"><polyline class="c-spark__line" points="0,8 10,12 20,10 30,11 40,16 50,21 60,21 70,16 80,12"/></svg>across 9 currencies</span></div>
+        </section>
+
+        <div class="c-workspace">
+          <section class="c-panel c-panel--keep c-workspace__main" aria-labelledby="queue-title">
+            <div class="c-panel__head">
+              <h2 class="c-panel__title" id="queue-title">Held payments</h2>
+              <span class="c-panel__meta">248 · sorted by time held</span>
+            </div>
+            <div class="c-panel__body c-toolbar" role="toolbar" aria-label="Filters">
+              <label class="c-search"><svg class="c-search__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-search"/></svg><span class="u-visually-hidden">Search payments</span><input class="c-search__input" type="search" name="q" placeholder="Reference, customer, email, amount" data-console-search><kbd class="c-kbd c-search__key">/</kbd></label>
+              <span class="c-toolbar__group">
+                <button class="c-chip" type="button" aria-pressed="true">All <span class="c-badge">248</span></button>
+                <button class="c-chip" type="button" aria-pressed="false">Risk 4+ <span class="c-badge">96</span></button>
+                <button class="c-chip" type="button" aria-pressed="false">Cards</button>
+                <button class="c-chip" type="button" aria-pressed="false">Mobile money</button>
+                <button class="c-chip" type="button" aria-pressed="false">Over 1,000</button>
+              </span>
+              <span class="c-toolbar__spacer"></span>
+              <span class="c-toolbar__group">
+                <button class="c-button c-button--sm c-button--quiet" type="button"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-settings"/></svg>Columns</button>
+                <button class="c-button c-button--sm c-button--icon" type="button" aria-label="Refresh"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-refresh"/></svg></button>
+              </span>
+            </div>
+            <div class="c-bulkbar" data-console-bulk role="region" aria-label="Bulk actions">
+              <span class="c-bulkbar__count" data-console-count>3 selected</span>
+              <button class="c-button c-button--sm" type="button">Assign</button>
+              <button class="c-button c-button--sm c-button--danger" type="button">Decline</button>
+              <button class="c-button c-button--sm c-button--primary" type="button">Release</button>
+            </div>
+            <div class="c-table-wrap c-table-wrap--scroll" tabindex="0" role="region" aria-labelledby="queue-title">
+              <table class="c-table c-table--sticky" data-console-table>
+                <thead><tr><th scope="col" class="c-table__check"><input type="checkbox" aria-label="Select all"></th><th scope="col" aria-sort="descending"><button type="button">Held</button></th><th scope="col">Reference</th><th scope="col">Merchant</th><th scope="col" class="c-table__optional">Customer</th><th scope="col" class="c-table__optional">Method</th><th scope="col" class="c-table__secondary">Ctry</th><th scope="col">Risk</th><th scope="col">Status</th><th scope="col" class="c-table__num">Amount</th></tr></thead>
+                <tbody>
+                <tr aria-selected="true" data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_gKFEBb" checked></td><td class="c-table__muted"><time datetime="2026-11-01T09:57">09:57</time></td><td class="c-table__mono">pay_gKFEBb</td><td>Orchard Lane</td><td class="c-table__muted c-table__optional">Kenji Sato</td><td class="c-table__muted c-table__optional">Mobile money</td><td class="c-table__secondary">NG</td><td><span class="c-score c-score--2" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">2/5</span></td><td><span class="c-status c-status--ok">Released</span></td><td class="c-table__num">NGN 225,000.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_7GSPB8"></td><td class="c-table__muted"><time datetime="2026-11-01T09:54">09:54</time></td><td class="c-table__mono">pay_7GSPB8</td><td>Blockwell</td><td class="c-table__muted c-table__optional">Kenji Sato</td><td class="c-table__muted c-table__optional">Mastercard •••• 8812</td><td class="c-table__secondary">KE</td><td><span class="c-score c-score--4" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">4/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">KES 24,000.00</td></tr>
+                <tr aria-selected="true" data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_F9rXva" checked></td><td class="c-table__muted"><time datetime="2026-11-01T09:51">09:51</time></td><td class="c-table__mono">pay_F9rXva</td><td>Orchard Lane</td><td class="c-table__muted c-table__optional">Wanjiru Mwangi</td><td class="c-table__muted c-table__optional">Mastercard •••• 8812</td><td class="c-table__secondary">NG</td><td><span class="c-score c-score--3" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">3/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">NGN 128,400.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_7n8VAU"></td><td class="c-table__muted"><time datetime="2026-11-01T09:48">09:48</time></td><td class="c-table__mono">pay_7n8VAU</td><td>Kibo Coffee</td><td class="c-table__muted c-table__optional">Ana Costa</td><td class="c-table__muted c-table__optional">Mastercard •••• 8812</td><td class="c-table__secondary">ES</td><td><span class="c-score c-score--5" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">5/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">EUR 86.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_rUdeLQ"></td><td class="c-table__muted"><time datetime="2026-11-01T09:45">09:45</time></td><td class="c-table__mono">pay_rUdeLQ</td><td>Blockwell</td><td class="c-table__muted c-table__optional">Kenji Sato</td><td class="c-table__muted c-table__optional">Amex •••• 1005</td><td class="c-table__secondary">JP</td><td><span class="c-score c-score--3" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">3/5</span></td><td><span class="c-status c-status--info">Review</span></td><td class="c-table__num">JPY 225,000.00</td></tr>
+                <tr aria-selected="true" data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_kmugxX" checked></td><td class="c-table__muted"><time datetime="2026-11-01T09:42">09:42</time></td><td class="c-table__mono">pay_kmugxX</td><td>Lumen & Co</td><td class="c-table__muted c-table__optional">Chen Wei</td><td class="c-table__muted c-table__optional">Visa •••• 4242</td><td class="c-table__secondary">KE</td><td><span class="c-score c-score--1" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">1/5</span></td><td><span class="c-status c-status--info">Review</span></td><td class="c-table__num">KES 99,900.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_TMYd2q"></td><td class="c-table__muted"><time datetime="2026-11-01T09:39">09:39</time></td><td class="c-table__mono">pay_TMYd2q</td><td>Meridian Books</td><td class="c-table__muted c-table__optional">Chen Wei</td><td class="c-table__muted c-table__optional">Visa •••• 4242</td><td class="c-table__secondary">NG</td><td><span class="c-score c-score--4" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">4/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">NGN 480,000.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_yQT3qs"></td><td class="c-table__muted"><time datetime="2026-11-01T09:36">09:36</time></td><td class="c-table__mono">pay_yQT3qs</td><td>Voltline</td><td class="c-table__muted c-table__optional">Jonas Weber</td><td class="c-table__muted c-table__optional">Mastercard •••• 8812</td><td class="c-table__secondary">SE</td><td><span class="c-score c-score--4" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">4/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">SEK 12.50</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_CYxFU2"></td><td class="c-table__muted"><time datetime="2026-11-01T09:33">09:33</time></td><td class="c-table__mono">pay_CYxFU2</td><td>Meridian Books</td><td class="c-table__muted c-table__optional">Amina Kariuki</td><td class="c-table__muted c-table__optional">Mastercard •••• 8812</td><td class="c-table__secondary">IN</td><td><span class="c-score c-score--3" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">3/5</span></td><td><span class="c-status c-status--info">Review</span></td><td class="c-table__num">INR 1,250.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_sw7EUs"></td><td class="c-table__muted"><time datetime="2026-11-01T09:30">09:30</time></td><td class="c-table__mono">pay_sw7EUs</td><td>Voltline</td><td class="c-table__muted c-table__optional">Grace Otieno</td><td class="c-table__muted c-table__optional">Mobile money</td><td class="c-table__secondary">IN</td><td><span class="c-score c-score--4" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">4/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">INR 225,000.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_LXpAZC"></td><td class="c-table__muted"><time datetime="2026-11-01T09:27">09:27</time></td><td class="c-table__mono">pay_LXpAZC</td><td>Halden Studio</td><td class="c-table__muted c-table__optional">Lucía Ortega</td><td class="c-table__muted c-table__optional">Mastercard •••• 8812</td><td class="c-table__secondary">JP</td><td><span class="c-score c-score--3" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">3/5</span></td><td><span class="c-status c-status--info">Review</span></td><td class="c-table__num">JPY 6,400.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_ePdPHD"></td><td class="c-table__muted"><time datetime="2026-11-01T09:24">09:24</time></td><td class="c-table__mono">pay_ePdPHD</td><td>Northfield Ceramics</td><td class="c-table__muted c-table__optional">Amina Kariuki</td><td class="c-table__muted c-table__optional">Mobile money</td><td class="c-table__secondary">IN</td><td><span class="c-score c-score--3" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">3/5</span></td><td><span class="c-status c-status--bad">Declined</span></td><td class="c-table__num">INR 8,600.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_mhqRWC"></td><td class="c-table__muted"><time datetime="2026-11-01T09:21">09:21</time></td><td class="c-table__mono">pay_mhqRWC</td><td>Tidewater Kitchens</td><td class="c-table__muted c-table__optional">Lars Berg</td><td class="c-table__muted c-table__optional">Amex •••• 1005</td><td class="c-table__secondary">ES</td><td><span class="c-score c-score--2" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">2/5</span></td><td><span class="c-status c-status--bad">Declined</span></td><td class="c-table__num">EUR 12.50</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_RechCQ"></td><td class="c-table__muted"><time datetime="2026-11-01T09:18">09:18</time></td><td class="c-table__mono">pay_RechCQ</td><td>Stackhouse</td><td class="c-table__muted c-table__optional">Grace Otieno</td><td class="c-table__muted c-table__optional">SEPA debit</td><td class="c-table__secondary">JP</td><td><span class="c-score c-score--3" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">3/5</span></td><td><span class="c-status c-status--info">Review</span></td><td class="c-table__num">JPY 42,000.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_NCCSSR"></td><td class="c-table__muted"><time datetime="2026-11-01T09:15">09:15</time></td><td class="c-table__mono">pay_NCCSSR</td><td>Orchard Lane</td><td class="c-table__muted c-table__optional">Wanjiru Mwangi</td><td class="c-table__muted c-table__optional">Bank transfer</td><td class="c-table__secondary">NG</td><td><span class="c-score c-score--4" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">4/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">NGN 480,000.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_DWpHpb"></td><td class="c-table__muted"><time datetime="2026-11-01T09:12">09:12</time></td><td class="c-table__mono">pay_DWpHpb</td><td>Northfield Ceramics</td><td class="c-table__muted c-table__optional">Grace Otieno</td><td class="c-table__muted c-table__optional">SEPA debit</td><td class="c-table__secondary">NG</td><td><span class="c-score c-score--3" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">3/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">NGN 128,400.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_LXUvg6"></td><td class="c-table__muted"><time datetime="2026-11-01T09:09">09:09</time></td><td class="c-table__mono">pay_LXUvg6</td><td>Meridian Books</td><td class="c-table__muted c-table__optional">Tomás Silva</td><td class="c-table__muted c-table__optional">Visa •••• 4242</td><td class="c-table__secondary">BR</td><td><span class="c-score c-score--4" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">4/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">BRL 64.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_hE9Ttv"></td><td class="c-table__muted"><time datetime="2026-11-01T09:06">09:06</time></td><td class="c-table__mono">pay_hE9Ttv</td><td>Voltline</td><td class="c-table__muted c-table__optional">Amina Kariuki</td><td class="c-table__muted c-table__optional">Mastercard •••• 8812</td><td class="c-table__secondary">SE</td><td><span class="c-score c-score--3" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">3/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">SEK 2,250.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_Lxtfpg"></td><td class="c-table__muted"><time datetime="2026-11-01T09:03">09:03</time></td><td class="c-table__mono">pay_Lxtfpg</td><td>Stackhouse</td><td class="c-table__muted c-table__optional">Tomás Silva</td><td class="c-table__muted c-table__optional">Amex •••• 1005</td><td class="c-table__secondary">BR</td><td><span class="c-score c-score--2" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">2/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">BRL 12.50</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_sSHb64"></td><td class="c-table__muted"><time datetime="2026-11-01T09:00">09:00</time></td><td class="c-table__mono">pay_sSHb64</td><td>Stackhouse</td><td class="c-table__muted c-table__optional">Wanjiru Mwangi</td><td class="c-table__muted c-table__optional">Visa •••• 4242</td><td class="c-table__secondary">NG</td><td><span class="c-score c-score--3" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">3/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">NGN 1,250.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_X7n45g"></td><td class="c-table__muted"><time datetime="2026-11-01T08:57">08:57</time></td><td class="c-table__mono">pay_X7n45g</td><td>Orchard Lane</td><td class="c-table__muted c-table__optional">Grace Otieno</td><td class="c-table__muted c-table__optional">Visa •••• 4242</td><td class="c-table__secondary">SE</td><td><span class="c-score c-score--3" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">3/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">SEK 64.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_HhnSr4"></td><td class="c-table__muted"><time datetime="2026-11-01T08:54">08:54</time></td><td class="c-table__mono">pay_HhnSr4</td><td>Lumen & Co</td><td class="c-table__muted c-table__optional">Amina Kariuki</td><td class="c-table__muted c-table__optional">Visa •••• 4242</td><td class="c-table__secondary">KE</td><td><span class="c-score c-score--1" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">1/5</span></td><td><span class="c-status c-status--ok">Released</span></td><td class="c-table__num">KES 6,400.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_7EFmfa"></td><td class="c-table__muted"><time datetime="2026-11-01T08:51">08:51</time></td><td class="c-table__mono">pay_7EFmfa</td><td>Voltline</td><td class="c-table__muted c-table__optional">Kenji Sato</td><td class="c-table__muted c-table__optional">Visa •••• 4242</td><td class="c-table__secondary">IN</td><td><span class="c-score c-score--1" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">1/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">INR 128,400.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_EHs6Zj"></td><td class="c-table__muted"><time datetime="2026-11-01T08:48">08:48</time></td><td class="c-table__mono">pay_EHs6Zj</td><td>Stackhouse</td><td class="c-table__muted c-table__optional">Tomás Silva</td><td class="c-table__muted c-table__optional">Mastercard •••• 8812</td><td class="c-table__secondary">BR</td><td><span class="c-score c-score--5" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">5/5</span></td><td><span class="c-status c-status--info">Review</span></td><td class="c-table__num">BRL 86.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_8gdH6n"></td><td class="c-table__muted"><time datetime="2026-11-01T08:45">08:45</time></td><td class="c-table__mono">pay_8gdH6n</td><td>Lumen & Co</td><td class="c-table__muted c-table__optional">Priya Nair</td><td class="c-table__muted c-table__optional">Visa •••• 4242</td><td class="c-table__secondary">GB</td><td><span class="c-score c-score--3" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">3/5</span></td><td><span class="c-status c-status--ok">Released</span></td><td class="c-table__num">GBP 999.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_XSmAyL"></td><td class="c-table__muted"><time datetime="2026-11-01T08:42">08:42</time></td><td class="c-table__mono">pay_XSmAyL</td><td>Northfield Ceramics</td><td class="c-table__muted c-table__optional">Chen Wei</td><td class="c-table__muted c-table__optional">Mastercard •••• 8812</td><td class="c-table__secondary">ES</td><td><span class="c-score c-score--2" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">2/5</span></td><td><span class="c-status c-status--warn">Held</span></td><td class="c-table__num">EUR 4,800.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_gkEkRc"></td><td class="c-table__muted"><time datetime="2026-11-01T08:39">08:39</time></td><td class="c-table__mono">pay_gkEkRc</td><td>Blockwell</td><td class="c-table__muted c-table__optional">Priya Nair</td><td class="c-table__muted c-table__optional">Visa •••• 4242</td><td class="c-table__secondary">JP</td><td><span class="c-score c-score--2" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">2/5</span></td><td><span class="c-status c-status--info">Review</span></td><td class="c-table__num">JPY 6,400.00</td></tr>
+                <tr data-row tabindex="-1"><td class="c-table__check"><input type="checkbox" aria-label="Select pay_sWmf5p"></td><td class="c-table__muted"><time datetime="2026-11-01T08:36">08:36</time></td><td class="c-table__mono">pay_sWmf5p</td><td>Blockwell</td><td class="c-table__muted c-table__optional">Lars Berg</td><td class="c-table__muted c-table__optional">Mastercard •••• 8812</td><td class="c-table__secondary">NG</td><td><span class="c-score c-score--1" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span> <span class="u-mono u-text-xs">1/5</span></td><td><span class="c-status c-status--ok">Released</span></td><td class="c-table__num">NGN 1,250.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="c-panel__foot">
+              <p class="u-text-xs u-muted u-push-end"><kbd class="c-kbd">j</kbd> <kbd class="c-kbd">k</kbd> move · <kbd class="c-kbd">x</kbd> select · <kbd class="c-kbd">/</kbd> search · <kbd class="c-kbd">r</kbd> release · <kbd class="c-kbd">d</kbd> decline</p>
+              <nav class="c-pagination" aria-label="Queue pages"><span>1-28 of 248</span><ul class="c-pagination__pages" role="list"><li><a class="c-pagination__page" href="#main" aria-current="page">1</a></li><li><a class="c-pagination__page" href="#main">2</a></li><li><a class="c-pagination__page" href="#main">3</a></li><li><a class="c-pagination__page" href="#main" aria-label="Next page">›</a></li></ul></nav>
+            </div>
+          </section>
+
+          <aside class="c-panel c-panel--keep c-workspace__detail" aria-labelledby="detail-title">
+            <div class="c-detail__head">
+              <div class="o-cluster o-cluster--between"><h2 class="c-detail__title u-mono" id="detail-title" data-console-ref>pay_gKFEBb</h2><span class="c-status c-status--warn">Held</span></div>
+              <p class="c-money u-text-xl u-semibold" data-console-amount>NGN 225,000.00</p>
+              <p class="u-text-xs u-muted">Orchard Lane · held 09:57 by rule <span class="u-mono">velocity_3x</span></p>
+            </div>
+            <div class="c-detail__section">
+              <p class="c-detail__label">Why it was held</p>
+              <ul class="c-list" role="list">
+                <li class="c-list__item"><span class="c-score c-score--4" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span class="c-list__main"><span class="c-list__title">3 cards in 10 minutes</span><span class="c-list__meta">Same device, new cards</span></span></li>
+                <li class="c-list__item"><span class="c-score c-score--3" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span class="c-list__main"><span class="c-list__title">Billing country differs</span><span class="c-list__meta">IP in NL, card issued in KE</span></span></li>
+                <li class="c-list__item"><span class="c-score c-score--1" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span class="c-list__main"><span class="c-list__title">Customer seen before</span><span class="c-list__meta">14 paid orders since 2024</span></span></li>
+              </ul>
+            </div>
+            <div class="c-detail__section">
+              <p class="c-detail__label">Payment</p>
+              <dl class="c-kv"><dt class="c-kv__key">Customer</dt><dd class="c-kv__value">Kenji Sato</dd><dt class="c-kv__key">Method</dt><dd class="c-kv__value">Mobile money</dd><dt class="c-kv__key">Device</dt><dd class="c-kv__value u-mono">dv_91fa…c2</dd><dt class="c-kv__key">3-D Secure</dt><dd class="c-kv__value">Passed</dd></dl>
+            </div>
+            <div class="c-detail__section">
+              <p class="c-detail__label">Timeline</p>
+              <ol class="c-timeline">
+                <li class="c-timeline__item c-timeline__item--accent"><span class="c-timeline__dot"></span><div><p class="c-timeline__title">Held by rule</p><p class="c-timeline__meta">09:57 · velocity_3x</p></div></li>
+                <li class="c-timeline__item c-timeline__item--ok"><span class="c-timeline__dot"></span><div><p class="c-timeline__title">Authorized by the bank</p><p class="c-timeline__meta">09:57 · 302 ms</p></div></li>
+              </ol>
+            </div>
+            <div class="c-panel__foot">
+              <button class="c-button c-button--sm c-button--danger" type="button">Decline</button>
+              <button class="c-button c-button--sm" type="button">Ask for documents</button>
+              <button class="c-button c-button--sm c-button--primary" type="button">Release</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

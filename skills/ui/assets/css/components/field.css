@@ -7,10 +7,10 @@
              with aria-describedby. Errors say what to do next. Inputs keep
              a 3:1 edge (--color-border-strong).                      */
 @layer components {
-  .c-field { display: flex; flex-direction: column; gap: var(--space-1-5); min-inline-size: 0; }
-  .c-field__label { font-size: var(--text-md); font-weight: var(--weight-medium); color: var(--color-fg-default); }
+  .c-field { display: flex; flex-direction: column; gap: calc(var(--density-gap-sm) / 2); min-inline-size: 0; }
+  .c-field__label { font-size: var(--density-text); font-weight: var(--weight-medium); color: var(--color-fg-default); }
   .c-field__optional { font-weight: var(--weight-regular); color: var(--color-fg-muted); }
-  .c-field__hint { font-size: var(--text-sm); color: var(--color-fg-muted); }
+  .c-field__hint { font-size: var(--density-text-sm); color: var(--color-fg-muted); }
   .c-field__error {
     display: flex;
     gap: var(--space-1-5);
@@ -26,7 +26,7 @@
     --field-border: var(--color-border-strong);
     inline-size: 100%;
     min-block-size: var(--density-control);
-    padding-inline: var(--space-3);
+    padding-inline: max(var(--space-2), calc(var(--density-control) * 0.3));
     border: var(--border-width) solid var(--field-border);
     border-radius: var(--radius-sm);
     background-color: var(--color-bg-surface);
@@ -165,7 +165,7 @@
   .c-fieldset__legend { font-size: var(--text-md); font-weight: var(--weight-medium); margin-block-end: var(--space-1); }
 
   /* Form layout: two columns that collapse with the container. */
-  .c-form-grid { --form-col-min: 14rem; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(var(--form-col-min), 100%), 1fr)); }
+  .c-form-grid { --form-col-min: 14rem; display: grid; gap: var(--density-gap-sm) var(--density-pad); grid-template-columns: repeat(auto-fit, minmax(min(var(--form-col-min), 100%), 1fr)); }
   .c-form-grid--tight { --form-col-min: 8rem; }
   .c-form-grid__full { grid-column: 1 / -1; }
 }

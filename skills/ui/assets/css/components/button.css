@@ -9,7 +9,7 @@
 @layer components {
   .c-button {
     --button-h: var(--density-control);
-    --button-px: var(--space-4);
+    --button-px: max(var(--space-2-5), calc(var(--density-control) * 0.42));
     --button-bg: var(--color-bg-surface);
     --button-fg: var(--color-fg-default);
     --button-border: var(--color-border-strong);
@@ -19,7 +19,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-2);
+    gap: var(--space-1-5);
     min-block-size: var(--button-h);
     min-inline-size: var(--button-h);
     padding-inline: var(--button-px);
@@ -27,7 +27,7 @@
     border-radius: var(--radius-sm);
     background-color: var(--button-bg);
     color: var(--button-fg);
-    font-size: var(--text-md);
+    font-size: var(--density-text);
     font-weight: var(--weight-medium);
     line-height: 1.2;
     text-decoration: none;
@@ -75,7 +75,7 @@
   .c-button--block { display: flex; inline-size: 100%; }
   .c-button--icon { --button-px: 0; }
 
-  .c-button__icon { inline-size: var(--size-icon); block-size: var(--size-icon); flex-shrink: 0; }
+  .c-button__icon { inline-size: calc(var(--density-icon) + 2px); block-size: calc(var(--density-icon) + 2px); flex-shrink: 0; }
   .c-button__label { overflow: hidden; text-overflow: ellipsis; }
 
   /* Toggle */

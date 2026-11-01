@@ -36,6 +36,7 @@
   .u-text-sm { font-size: var(--text-sm); }
   .u-text-md { font-size: var(--text-md); }
   .u-text-lg { font-size: var(--text-lg); }
+  .u-text-xl { font-size: var(--text-xl); }
   .u-medium { font-weight: var(--weight-medium); }
   .u-semibold { font-weight: var(--weight-semibold); }
 

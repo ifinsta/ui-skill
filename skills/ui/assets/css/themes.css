@@ -146,30 +146,67 @@
   }
 
   /* ---- Densities --------------------------------------------------------- */
-  /* Default is the dense app scale (14 px text, 36 px controls).
-     comfortable = public pages: 16 px text, 44 px controls, rounder cards.
-     compact     = data-heavy tools: 13 px text, 32 px controls.          */
+  /* Density is a platform decision, not a page decoration:
+       compact      data-dense tools: consoles, admin, trading, monitoring,
+                    logs, back office. 13 px text, 28 px controls, 28 px rows.
+       (default)    everyday apps: 14 px text, 36 px controls, 44 px rows.
+       comfortable  public, transactional and reading pages: 16 px, 44 px.
+     Every component reads these tokens, so one attribute re-flows a whole
+     screen (or one panel). See references/density.md. */
   :root {
     --density-text: var(--text-md);
+    --density-text-sm: var(--text-sm);
     --density-leading: var(--leading-normal);
     --density-control-base: var(--size-control);
     --density-control-min: 0px;
     --density-pad: var(--space-4);
     --density-row: var(--space-3);
+    --density-gap: var(--space-6);        /* between sections */
+    --density-gap-sm: var(--space-3);     /* between items in a group */
+    --density-title: var(--text-2xl);     /* page title */
+    --density-figure: var(--text-xl);     /* stat values */
+    --density-item: 2rem;                 /* nav items, menu items */
+    --density-tab: 2.5rem;
+    --density-chip: 1.75rem;
+    --density-icon: var(--size-icon-sm);
+    --density-sidebar: var(--size-sidebar);
+    --density-hero: var(--text-4xl);
   }
   [data-density="comfortable"] {
     --density-text: var(--text-base);
+    --density-text-sm: var(--text-md);
     --density-leading: var(--leading-relaxed);
     --density-control-base: var(--size-control-lg);
     --density-pad: var(--space-6);
     --density-row: var(--space-4);
+    --density-gap: var(--space-10);
+    --density-gap-sm: var(--space-4);
+    --density-title: var(--text-3xl);
+    --density-figure: var(--text-2xl);
+    --density-item: 2.5rem;
+    --density-tab: 3rem;
+    --density-chip: 2rem;
+    --density-icon: var(--size-icon);
+    --density-sidebar: 15rem;
+    --density-hero: var(--text-4xl);
   }
   [data-density="compact"] {
     --density-text: var(--text-sm);
+    --density-text-sm: var(--text-xs);
     --density-leading: var(--leading-snug);
-    --density-control-base: var(--size-control-sm);
+    --density-control-base: var(--size-control-xs);
     --density-pad: var(--space-3);
-    --density-row: var(--space-2);
+    --density-row: var(--space-1);       /* 28 px table rows */
+    --density-gap: var(--space-4);
+    --density-gap-sm: var(--space-2);
+    --density-title: var(--text-lg);
+    --density-figure: var(--text-lg);
+    --density-item: 1.75rem;
+    --density-tab: 2rem;
+    --density-chip: 1.5rem;
+    --density-icon: 0.875rem;
+    --density-sidebar: 12rem;
+    --density-hero: var(--text-2xl);
   }
   /* Touch: never smaller than 44 px, whatever the density. */
   @media (pointer: coarse) {

@@ -89,10 +89,21 @@ WebGL2 fall back to the 2D point portrait in `assistant.js`.
   natural hairline, eyebrows, lash lines, skin and lip tone, a resting smile.
   The photo itself is not shipped.
 
+### Hair
+About 16,000 short coily strands (6 points each) grow from the scalp, combed
+out from a crown whorl, shorter and sparser at an irregular, soft hairline,
+so the outline is hair rather than a cap edge. Strands are lit as fibres
+(Kajiya-Kay: diffuse and a sheen along the strand). Brows are 1,100 short
+matte strands lying along the skin, pointing outward.
+
 ### Rendering
+- A shadow map from the key light: the nose shades the cheek, brows shade the
+  eyes, lips shade the teeth. Skin gets wrap lighting (soft scatter); the far
+  side recedes in tone; a closer camera gives real perspective, and the head
+  rests in a slight three-quarter turn and forward tilt.
 - A hidden depth pass of the mesh gives true occlusion: teeth vanish behind
   closed lips, eyes sit under the lids, the back of the head hides itself.
-- About 42,000 dots are Poisson-disk samples spread by surface area (denser in
+- About 42,000 skin dots are Poisson-disk samples spread by surface area (denser in
   hair, brows and the central face), so there are no rows, spirals or moiré.
   Each dot is bound to its triangle and follows the rig.
 - One light model for every theme: a key light, fill, rim, specular and baked

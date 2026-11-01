@@ -211,6 +211,7 @@
     --radius-round: 999px;   /* avatars, switches, dots — never buttons */
 
     /* ---- Sizing ----------------------------------------------------------- */
+    --size-control-xs: 1.75rem; /* 28 — compact density */
     --size-control-sm: 2rem;    /* 32 */
     --size-control: 2.25rem;    /* 36 — dense apps */
     --size-control-lg: 2.75rem; /* 44 — public forms, touch */

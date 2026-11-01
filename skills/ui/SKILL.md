@@ -1,6 +1,6 @@
 ---
 name: ui
-description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, twelve worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "voice", "voice assistant", "speech", "dictation", "conversational", "illustration", "empty state", "looks dull", "polish".
+description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, thirteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "illustration", "empty state", "looks dull", "polish".
 ---
 
 # UI: one system for every surface
@@ -15,6 +15,7 @@ little JavaScript: **no third-party code, fonts, CDNs or build step.**
 
 | You are making | Read first | Then look at |
 |---|---|---|
+| A console, admin, back office, trading, monitoring or any data-dense tool | `references/density.md` | `examples/console.html` |
 | An app screen, dashboard, settings, table | `references/components.md`, `references/ux-patterns.md` | `examples/dashboard.html` |
 | A checkout, payment, sign-in or any single-task flow | `references/ux-patterns.md` (transactional) | `examples/checkout.html`, `examples/signin.html` |
 | A marketing or landing page | `references/ux-patterns.md` (marketing), `references/art.md` | `examples/landing.html` |
@@ -34,6 +35,10 @@ Always finish with `references/review.md`: render, look, run the gates.
 
 ## How to work
 
+0. **Choose the density for the platform** (`references/density.md`):
+   compact for data-dense tools, default for everyday apps, comfortable for
+   public and transactional pages. Set `data-density` once and let people
+   change it.
 1. **Find what exists.** If the project already has tokens or a stylesheet,
    follow them and bring them up to these rules; do not fork a second system.
    If it has nothing, vendor `assets/` into the project (see
@@ -98,7 +103,13 @@ Always finish with `references/review.md`: render, look, run the gates.
 14. **Art is decoration**: tinted by `--color-art`, `aria-hidden`, off in
     contrast mode, never behind text that needs it. Illustrations are inline SVG
     with `c-illo__*` classes so they follow the theme.
-15. **BEM, layered, dependency-free.** `c-block__element--modifier`, `o-` for
+15. **Density matches the platform.** Data-dense tools are compact by default:
+    13 px text, 28 px controls and rows, tight gaps, 15+ rows and the selected
+    record on one screen, priority columns that step aside instead of
+    clipping data, keyboard-first. Density comes from `--density-*` tokens,
+    never from hard-coded smaller sizes, and never below 24 px targets or
+    4.5:1 text.
+16. **BEM, layered, dependency-free.** `c-block__element--modifier`, `o-` for
     layout, `u-` for utilities, `is-`/`has-` for rare states (prefer ARIA
     attributes), `data-ui` for script hooks. Cascade layers set precedence, so
     `!important` and specificity battles are unnecessary. No third-party
@@ -115,6 +126,7 @@ assets/
   css/reset.css base.css objects.css utilities.css
   css/components/*.css  button field surface table feedback navigation overlay
                         data content marketing terminal diagram art motion voice
+                        workspace (dense tools: toolbar, search, score, bulk bar)
   js/theme.js           no-flash theme loader (blocking, in <head>)
   js/ui.js              enhancements: theme picker, tabs, menus, dialogs,
                         toasts, copy, sidebar, tilt, flip (data-ui hooks)
@@ -122,7 +134,7 @@ assets/
   art/patterns/*.svg    generated masks: contours rosette arcs waves
                         constellation horizon (scripts/art.py)
   art/illustrations/    empty search success offline not-found locked layers
-examples/               twelve pages: one per use case (serve, do not open as file)
+examples/               thirteen pages: one per use case (serve, do not open as file)
 scripts/
   check.py              the gate: CSS + HTML + contrast
   contrast.py           WCAG + APCA, every theme x brand, or two colours ad hoc

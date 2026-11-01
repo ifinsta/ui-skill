@@ -109,6 +109,16 @@ anatomy, variants and states.
 **Band** `c-band` (`--tight` `--sunken` `--surface`) > `__head` (`--center`) `__title`. **Masthead** `c-masthead` > `__inner` (`__eyebrow` `__title` `__lede` `__actions` `__media`). **Feature** `c-feature`. **Pricing** `c-pricing` (cards inside, `c-card--featured`), `__price` `__amount` `__period` `__list`. **Logo cloud** `c-logo-cloud` in a `c-marquee`. **CTA** `c-cta`.
 **Transactional** `c-page-center` > `c-sheet` > `__section` (`__hero`) `__foot`; `c-who` (who is asking), `c-amount`, `c-receipt` (`__key` `__value` `__total`).
 
+## Dense tools (workspace.css)
+
+**Toolbar** `c-toolbar` > `__group` `__sep` `__spacer`: one dense row of search, filters and actions.
+**Search** `c-search` > `__icon` + `input.__input` + `kbd.__key`: search with its shortcut.
+**Score** `c-score--1..5` (five spans): risk, health or confidence; always print the number beside it.
+**Bulk bar** `c-bulkbar` > `__count` + actions: shows when rows are selected.
+**Workspace** `c-workspace` > `__main` + `__detail`: the list beside the selected record; stacks under 72rem.
+**Detail** `c-detail__head`, `__title`, `__section`, `__label`.
+**Tables** add `c-table-wrap--scroll` for a scrolling body with a sticky head, `c-table__check` for selection, `c-table__optional` / `__secondary` for priority columns. See `density.md`.
+
 ## Voice
 
 **Voice assistant** `c-voice` (`--page`, `data-state`, `data-mode`) > `__main` (`__stage` > `__halo` + `canvas.__orb`, `__state` > `__dot` + label + `__timer`, `__caption` > `__interim`, `__controls` > `__mic` + `__side-button`, `__suggestions`, `__type`, `__hint`) and `__side` (`__log` > `__turn--user|--assistant|--action` > `__who` `__text`, `__editor`). `__only-chat` / `__only-dictation` show per mode. See `voice.md`.
