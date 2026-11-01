@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <title>Diagrams — themeable inline SVG examples</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to content</a>
+  <header class="c-site-header">
+    <div class="o-container c-site-header__inner">
+      <a class="c-site-header__brand" href="index.html"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-left"/></svg>Examples</a>
+      <span class="u-push-end"></span>
+      <fieldset class="c-segmented" data-ui="theme-picker" hidden>
+        <legend class="u-visually-hidden">Theme</legend>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="auto"><span class="c-segmented__label">Auto</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="light"><span class="c-segmented__label">Light</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="dark"><span class="c-segmented__label">Dark</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="contrast"><span class="c-segmented__label">Contrast</span></label>
+      </fieldset>
+    </div>
+  </header>
+
+  <main id="main" class="o-container c-band c-band--tight o-stack o-stack--xl">
+    <div class="c-page-head">
+      <div class="c-page-head__text">
+        <p class="c-page-head__kicker">Diagramming</p>
+        <h1 class="c-page-head__title">Diagrams that explain, in every theme</h1>
+        <p class="c-page-head__aside">Hand-placed inline SVG on an 8 px grid. Real text, one accent for the path that matters, a text alternative for each, and nothing to download.</p>
+      </div>
+    </div>
+
+    <!-- ===================================================== Architecture -->
+    <figure class="c-diagram">
+      <div class="c-diagram__frame c-diagram__frame--grid" tabindex="0" role="region" aria-label="Architecture diagram, scrollable">
+        <svg class="c-diagram__svg" width="920" viewBox="0 0 920 340" role="img" aria-labelledby="arch-t arch-d">
+          <title id="arch-t">Payment platform architecture</title>
+          <desc id="arch-d">The browser loads static files from the CDN and sends API calls to the gateway. The gateway forwards payments to the Payments service, which asks the card network to authorize, writes to the Ledger, and publishes events to a queue. The Ledger stores entries in Postgres. A Notifier reads the queue and sends receipts.</desc>
+          <defs>
+            <marker id="ah-arch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="c-diagram__arrowhead" d="M0 1 10 5 0 9z"/></marker>
+            <marker id="ah-arch-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="c-diagram__arrowhead c-diagram__arrowhead--accent" d="M0 1 10 5 0 9z"/></marker>
+          </defs>
+          <!-- groups -->
+          <rect class="c-diagram__group" x="184" y="48" width="160" height="272" rx="12"/>
+          <text class="c-diagram__group-label" x="200" y="68">Edge</text>
+          <rect class="c-diagram__group" x="376" y="48" width="200" height="272" rx="12"/>
+          <text class="c-diagram__group-label" x="392" y="68">Core services</text>
+          <rect class="c-diagram__group" x="608" y="48" width="160" height="272" rx="12"/>
+          <text class="c-diagram__group-label" x="624" y="68">Data</text>
+          <!-- edges (drawn first so nodes sit on top) -->
+          <path class="c-diagram__edge c-diagram__edge--dashed" d="M152 176H168V116H200" marker-end="url(#ah-arch)"/>
+          <path class="c-diagram__edge c-diagram__edge--accent" d="M152 176H168V236H200" marker-end="url(#ah-arch-a)"/>
+          <path class="c-diagram__edge c-diagram__edge--accent" d="M328 236H352V100H400" marker-end="url(#ah-arch-a)"/>
+          <path class="c-diagram__edge c-diagram__edge--accent c-diagram__edge--flow" d="M520 72V24H848V148" marker-end="url(#ah-arch-a)"/>
+          <text class="c-diagram__label c-diagram__label--edge" x="664" y="24" text-anchor="middle">authorize</text>
+          <path class="c-diagram__edge" d="M476 128V152" marker-end="url(#ah-arch)"/>
+          <path class="c-diagram__edge" d="M552 112H624" marker-end="url(#ah-arch)"/>
+          <path class="c-diagram__edge" d="M552 192H588V236H624" marker-end="url(#ah-arch)"/>
+          <path class="c-diagram__edge c-diagram__edge--dashed" d="M752 116H776V308H476V288" marker-end="url(#ah-arch)"/>
+          <text class="c-diagram__label c-diagram__label--edge" x="676" y="308" text-anchor="middle">events</text>
+          <!-- nodes -->
+          <rect class="c-diagram__node" x="24" y="148" width="128" height="56" rx="8"/>
+          <text class="c-diagram__label" x="88" y="170" text-anchor="middle">Browser</text>
+          <text class="c-diagram__label c-diagram__label--sm" x="88" y="188" text-anchor="middle">checkout page</text>
+          <rect class="c-diagram__node c-diagram__node--muted" x="200" y="88" width="128" height="56" rx="8"/>
+          <text class="c-diagram__label" x="264" y="110" text-anchor="middle">CDN</text>
+          <text class="c-diagram__label c-diagram__label--sm" x="264" y="128" text-anchor="middle">static, cached</text>
+          <rect class="c-diagram__node" x="200" y="208" width="128" height="56" rx="8"/>
+          <text class="c-diagram__label" x="264" y="230" text-anchor="middle">API gateway</text>
+          <text class="c-diagram__label c-diagram__label--sm" x="264" y="248" text-anchor="middle">auth, rate limit</text>
+          <rect class="c-diagram__node c-diagram__node--accent" x="400" y="72" width="152" height="56" rx="8"/>
+          <text class="c-diagram__label c-diagram__label--accent" x="476" y="94" text-anchor="middle">Payments</text>
+          <text class="c-diagram__label c-diagram__label--sm" x="476" y="112" text-anchor="middle">idempotent writes</text>
+          <rect class="c-diagram__node" x="400" y="152" width="152" height="56" rx="8"/>
+          <text class="c-diagram__label" x="476" y="174" text-anchor="middle">Ledger</text>
+          <text class="c-diagram__label c-diagram__label--sm" x="476" y="192" text-anchor="middle">double entry</text>
+          <rect class="c-diagram__node" x="400" y="232" width="152" height="56" rx="8"/>
+          <text class="c-diagram__label" x="476" y="254" text-anchor="middle">Notifier</text>
+          <text class="c-diagram__label c-diagram__label--sm" x="476" y="272" text-anchor="middle">email, webhooks</text>
+          <rect class="c-diagram__node" x="624" y="88" width="128" height="56" rx="8"/>
+          <text class="c-diagram__label" x="688" y="110" text-anchor="middle">Queue</text>
+          <text class="c-diagram__label c-diagram__label--sm c-diagram__label--mono" x="688" y="128" text-anchor="middle">payment.*</text>
+          <rect class="c-diagram__node" x="624" y="208" width="128" height="56" rx="8"/>
+          <text class="c-diagram__label" x="688" y="230" text-anchor="middle">Postgres</text>
+          <text class="c-diagram__label c-diagram__label--sm" x="688" y="248" text-anchor="middle">primary + replica</text>
+          <rect class="c-diagram__node c-diagram__node--ghost" x="792" y="148" width="112" height="56" rx="8"/>
+          <text class="c-diagram__label" x="848" y="170" text-anchor="middle">Card network</text>
+          <text class="c-diagram__label c-diagram__label--sm" x="848" y="188" text-anchor="middle">external</text>
+        </svg>
+      </div>
+      <figcaption class="c-diagram__caption"><strong>Architecture.</strong> Groups are boundaries (dashed), the accent path is the money path, dashed edges are asynchronous or cached. The moving dashes on <em>authorize</em> stop when motion is reduced.</figcaption>
+    </figure>
+
+    <div class="o-stack o-stack--xl">
+      <!-- ===================================================== Flowchart -->
+      <figure class="c-diagram">
+        <div class="c-diagram__frame" tabindex="0" role="region" aria-label="Flowchart, scrollable">
+          <svg class="c-diagram__svg" width="832" viewBox="0 0 832 304" role="img" aria-labelledby="flow-t flow-d">
+            <title id="flow-t">Card payment decision flow</title>
+            <desc id="flow-d">After submit the card is validated. If the bank requires 3-D Secure, the customer completes a bank challenge first. Then the payment is authorized. If approved it is paid; if not it is declined and the customer can retry with another method.</desc>
+            <defs>
+              <marker id="ah-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="c-diagram__arrowhead" d="M0 1 10 5 0 9z"/></marker>
+            </defs>
+            <path class="c-diagram__edge" d="M112 132H144" marker-end="url(#ah-flow)"/>
+            <path class="c-diagram__edge" d="M264 132H292" marker-end="url(#ah-flow)"/>
+            <path class="c-diagram__edge" d="M380 132H420" marker-end="url(#ah-flow)"/>
+            <text class="c-diagram__label c-diagram__label--edge" x="400" y="120" text-anchor="middle">no</text>
+            <path class="c-diagram__edge" d="M336 176V216" marker-end="url(#ah-flow)"/>
+            <text class="c-diagram__label c-diagram__label--edge" x="352" y="196">yes</text>
+            <path class="c-diagram__edge" d="M396 240H480V156" marker-end="url(#ah-flow)"/>
+            <path class="c-diagram__edge" d="M540 132H568" marker-end="url(#ah-flow)"/>
+            <path class="c-diagram__edge" d="M656 132H696" marker-end="url(#ah-flow)"/>
+            <text class="c-diagram__label c-diagram__label--edge" x="676" y="120" text-anchor="middle">yes</text>
+            <path class="c-diagram__edge" d="M612 176V216" marker-end="url(#ah-flow)"/>
+            <text class="c-diagram__label c-diagram__label--edge" x="628" y="196">no</text>
+            <path class="c-diagram__edge c-diagram__edge--dashed" d="M612 264V288H204V156" marker-end="url(#ah-flow)"/>
+            <text class="c-diagram__label c-diagram__label--edge" x="408" y="288" text-anchor="middle">try another method</text>
+            <rect class="c-diagram__node c-diagram__node--solid" x="16" y="112" width="96" height="40" rx="20"/>
+            <text class="c-diagram__label c-diagram__label--on-accent" x="64" y="132" text-anchor="middle">Submit</text>
+            <rect class="c-diagram__node" x="144" y="108" width="120" height="48" rx="8"/>
+            <text class="c-diagram__label" x="204" y="132" text-anchor="middle">Validate card</text>
+            <path class="c-diagram__node" d="M336 88 380 132 336 176 292 132z"/>
+            <text class="c-diagram__label" x="336" y="132" text-anchor="middle">3DS?</text>
+            <rect class="c-diagram__node c-diagram__node--accent" x="420" y="108" width="120" height="48" rx="8"/>
+            <text class="c-diagram__label c-diagram__label--accent" x="480" y="132" text-anchor="middle">Authorize</text>
+            <path class="c-diagram__node" d="M612 88 656 132 612 176 568 132z"/>
+            <text class="c-diagram__label" x="612" y="132" text-anchor="middle">OK?</text>
+            <rect class="c-diagram__node c-diagram__node--ok" x="696" y="108" width="120" height="48" rx="8"/>
+            <text class="c-diagram__label" x="756" y="132" text-anchor="middle">Paid</text>
+            <rect class="c-diagram__node" x="276" y="216" width="120" height="48" rx="8"/>
+            <text class="c-diagram__label" x="336" y="240" text-anchor="middle">Bank challenge</text>
+            <rect class="c-diagram__node c-diagram__node--bad" x="552" y="216" width="120" height="48" rx="8"/>
+            <text class="c-diagram__label" x="612" y="240" text-anchor="middle">Declined</text>
+          </svg>
+        </div>
+        <figcaption class="c-diagram__caption"><strong>Flowchart.</strong> Pill for start, rectangle for a step, diamond for a decision. Every branch is labelled; outcomes carry status colour <em>and</em> a word.</figcaption>
+      </figure>
+
+      <!-- ===================================================== Sequence -->
+      <figure class="c-diagram">
+        <div class="c-diagram__frame" tabindex="0" role="region" aria-label="Sequence diagram, scrollable">
+          <svg class="c-diagram__svg" width="760" viewBox="0 0 760 336" role="img" aria-labelledby="seq-t seq-d">
+            <title id="seq-t">Payment request sequence</title>
+            <desc id="seq-d">1. The customer pays on the checkout. 2. The checkout posts the payment to the API with an idempotency key. 3. The API asks the bank to authorize. 4. The bank approves. 5. The API answers paid. 6. The checkout shows the receipt.</desc>
+            <defs>
+              <marker id="ah-seq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="c-diagram__arrowhead" d="M0 1 10 5 0 9z"/></marker>
+              <marker id="ah-seq-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="c-diagram__arrowhead c-diagram__arrowhead--accent" d="M0 1 10 5 0 9z"/></marker>
+            </defs>
+            <path class="c-diagram__lifeline" d="M100 56V320M290 56V320M480 56V320M670 56V320"/>
+            <rect class="c-diagram__activation" x="474" y="128" width="12" height="120"/>
+            <rect class="c-diagram__node" x="40" y="16" width="120" height="40" rx="8"/><text class="c-diagram__label" x="100" y="36" text-anchor="middle">Customer</text>
+            <rect class="c-diagram__node" x="230" y="16" width="120" height="40" rx="8"/><text class="c-diagram__label" x="290" y="36" text-anchor="middle">Checkout</text>
+            <rect class="c-diagram__node c-diagram__node--accent" x="420" y="16" width="120" height="40" rx="8"/><text class="c-diagram__label c-diagram__label--accent" x="480" y="36" text-anchor="middle">API</text>
+            <rect class="c-diagram__node c-diagram__node--ghost" x="610" y="16" width="120" height="40" rx="8"/><text class="c-diagram__label" x="670" y="36" text-anchor="middle">Bank</text>
+
+            <path class="c-diagram__edge" d="M100 88H286" marker-end="url(#ah-seq)"/><text class="c-diagram__label c-diagram__label--sm" x="196" y="78" text-anchor="middle">Pay USD 64.00</text>
+            <path class="c-diagram__edge c-diagram__edge--accent" d="M290 128H470" marker-end="url(#ah-seq-a)"/><text class="c-diagram__label c-diagram__label--sm c-diagram__label--mono" x="380" y="118" text-anchor="middle">POST /payments</text>
+            <path class="c-diagram__edge c-diagram__edge--accent" d="M486 168H666" marker-end="url(#ah-seq-a)"/><text class="c-diagram__label c-diagram__label--sm" x="576" y="158" text-anchor="middle">authorize</text>
+            <path class="c-diagram__edge c-diagram__edge--dashed" d="M670 208H490" marker-end="url(#ah-seq)"/><text class="c-diagram__label c-diagram__label--sm" x="576" y="198" text-anchor="middle">approved</text>
+            <path class="c-diagram__edge c-diagram__edge--dashed" d="M474 248H294" marker-end="url(#ah-seq)"/><text class="c-diagram__label c-diagram__label--sm c-diagram__label--mono" x="380" y="238" text-anchor="middle">200 paid</text>
+            <path class="c-diagram__edge c-diagram__edge--dashed" d="M290 288H104" marker-end="url(#ah-seq)"/><text class="c-diagram__label c-diagram__label--sm" x="196" y="278" text-anchor="middle">Receipt</text>
+
+            <g aria-hidden="true">
+              <circle class="c-diagram__step" cx="116" cy="88" r="8"/><text class="c-diagram__step-text" x="116" y="88">1</text>
+              <circle class="c-diagram__step" cx="306" cy="128" r="8"/><text class="c-diagram__step-text" x="306" y="128">2</text>
+              <circle class="c-diagram__step" cx="502" cy="168" r="8"/><text class="c-diagram__step-text" x="502" y="168">3</text>
+              <circle class="c-diagram__step" cx="654" cy="208" r="8"/><text class="c-diagram__step-text" x="654" y="208">4</text>
+              <circle class="c-diagram__step" cx="458" cy="248" r="8"/><text class="c-diagram__step-text" x="458" y="248">5</text>
+              <circle class="c-diagram__step" cx="274" cy="288" r="8"/><text class="c-diagram__step-text" x="274" y="288">6</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="c-diagram__caption"><strong>Sequence.</strong> Solid arrows are calls, dashed are replies. Numbered steps match the text alternative so a screen reader user follows the same story.</figcaption>
+      </figure>
+    </div>
+
+    <div class="o-stack o-stack--xl">
+      <!-- ===================================================== State machine -->
+      <figure class="c-diagram">
+        <div class="c-diagram__frame" tabindex="0" role="region" aria-label="State machine, scrollable">
+          <svg class="c-diagram__svg" width="784" viewBox="0 0 784 200" role="img" aria-labelledby="sm-t sm-d">
+            <title id="sm-t">Payment states</title>
+            <desc id="sm-d">A payment starts as created, then processing. Processing may need customer action and return to processing. It ends as succeeded or failed. A succeeded payment can be refunded.</desc>
+            <defs>
+              <marker id="ah-sm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="c-diagram__arrowhead" d="M0 1 10 5 0 9z"/></marker>
+            </defs>
+            <path class="c-diagram__edge" d="M30 110H56" marker-end="url(#ah-sm)"/>
+            <path class="c-diagram__edge" d="M168 110H232" marker-end="url(#ah-sm)"/>
+            <path class="c-diagram__edge" d="M280 86V52" marker-end="url(#ah-sm)"/>
+            <path class="c-diagram__edge c-diagram__edge--dashed" d="M312 52V86" marker-end="url(#ah-sm)"/>
+            <path class="c-diagram__edge" d="M360 102H400V64H440" marker-end="url(#ah-sm)"/>
+            <path class="c-diagram__edge" d="M360 118H400V156H440" marker-end="url(#ah-sm)"/>
+            <path class="c-diagram__edge" d="M560 64H640" marker-end="url(#ah-sm)"/>
+            <circle class="c-diagram__step" cx="24" cy="110" r="6"/>
+            <rect class="c-diagram__node" x="56" y="86" width="112" height="48" rx="24"/><text class="c-diagram__label c-diagram__label--mono" x="112" y="110" text-anchor="middle">created</text>
+            <rect class="c-diagram__node c-diagram__node--accent" x="232" y="86" width="128" height="48" rx="24"/><text class="c-diagram__label c-diagram__label--mono c-diagram__label--accent" x="296" y="110" text-anchor="middle">processing</text>
+            <rect class="c-diagram__node c-diagram__node--warn" x="232" y="8" width="128" height="44" rx="22"/><text class="c-diagram__label c-diagram__label--mono" x="296" y="30" text-anchor="middle">requires_action</text>
+            <rect class="c-diagram__node c-diagram__node--ok" x="440" y="40" width="120" height="48" rx="24"/><text class="c-diagram__label c-diagram__label--mono" x="500" y="64" text-anchor="middle">succeeded</text>
+            <rect class="c-diagram__node c-diagram__node--bad" x="440" y="132" width="120" height="48" rx="24"/><text class="c-diagram__label c-diagram__label--mono" x="500" y="156" text-anchor="middle">failed</text>
+            <rect class="c-diagram__node c-diagram__node--muted" x="640" y="40" width="120" height="48" rx="24"/><text class="c-diagram__label c-diagram__label--mono" x="700" y="64" text-anchor="middle">refunded</text>
+          </svg>
+        </div>
+        <figcaption class="c-diagram__caption"><strong>State machine.</strong> States are pills named exactly as the API names them; terminal states use status tints.</figcaption>
+      </figure>
+
+      <!-- ===================================================== Timeline -->
+      <figure class="c-diagram">
+        <div class="c-diagram__frame" tabindex="0" role="region" aria-label="Roadmap, scrollable">
+          <svg class="c-diagram__svg" width="784" viewBox="0 0 784 200" role="img" aria-labelledby="tl-t tl-d">
+            <title id="tl-t">2027 roadmap</title>
+            <desc id="tl-d">Quarter 1, shipped: passkeys. Quarter 2, in progress: payouts API. Quarter 3, planned: multi-currency wallets. Quarter 4, exploring: offline card reader.</desc>
+            <path class="c-diagram__edge" d="M24 100H760"/>
+            <path class="c-diagram__edge c-diagram__edge--accent" d="M24 100H320"/>
+            <g>
+              <circle class="c-diagram__node c-diagram__node--ok" cx="112" cy="100" r="8"/>
+              <text class="c-diagram__label c-diagram__label--sm" x="112" y="72" text-anchor="middle">Q1 · shipped</text>
+              <text class="c-diagram__label" x="112" y="132" text-anchor="middle">Passkeys</text>
+            </g>
+            <g>
+              <circle class="c-diagram__node c-diagram__node--solid" cx="296" cy="100" r="8"/>
+              <text class="c-diagram__label c-diagram__label--sm" x="296" y="72" text-anchor="middle">Q2 · in progress</text>
+              <text class="c-diagram__label c-diagram__label--accent" x="296" y="132" text-anchor="middle">Payouts API</text>
+            </g>
+            <g>
+              <circle class="c-diagram__node" cx="480" cy="100" r="8"/>
+              <text class="c-diagram__label c-diagram__label--sm" x="480" y="72" text-anchor="middle">Q3 · planned</text>
+              <text class="c-diagram__label" x="480" y="132" text-anchor="middle">Multi-currency wallets</text>
+            </g>
+            <g>
+              <circle class="c-diagram__node c-diagram__node--ghost" cx="664" cy="100" r="8"/>
+              <text class="c-diagram__label c-diagram__label--sm" x="664" y="72" text-anchor="middle">Q4 · exploring</text>
+              <text class="c-diagram__label c-diagram__label--muted" x="664" y="132" text-anchor="middle">Offline card reader</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="c-diagram__caption"><strong>Timeline.</strong> Progress is shown by fill <em>and</em> by words (shipped, planned), never by colour alone.</figcaption>
+      </figure>
+    </div>
+
+    <!-- ===================================================== Text diagram -->
+    <section class="o-stack" aria-labelledby="ascii-title">
+      <h2 id="ascii-title">Text diagrams for READMEs, commits and terminals</h2>
+      <p class="u-muted u-measure">Where SVG cannot go, draw with box characters on a monospace grid. Keep it under 80 columns and give it a one-line summary first.</p>
+      <div class="c-code">
+        <div class="c-code__bar"><span>text · 72 columns</span></div>
+        <pre class="c-code__pre" tabindex="0" aria-label="Text diagram: browser to gateway to payments, which calls the card network and writes the ledger"><code>Browser ──▶ Gateway ──▶ Payments ──▶ Card network
+                          │
+                          ├──▶ Ledger ──▶ Postgres
+                          └──▶ Queue  ──▶ Notifier ──▶ email, webhooks</code></pre>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

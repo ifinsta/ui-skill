@@ -79,3 +79,47 @@
   /* Small frames: keep vector art at its native scale so hairlines stay 1 px. */
   .c-example-art > .c-art:not(.c-art--lattice):not(.c-art--grid) { -webkit-mask-size: 1600px 900px, 100% 100%; mask-size: 1600px 900px, 100% 100%; }
 }
+
+@layer overrides {
+  /* ---- Motion page ---- */
+  .c-ease--standard { --ease-fn: var(--ease-standard); }
+  .c-ease--enter { --ease-fn: var(--ease-enter); }
+  .c-ease--exit { --ease-fn: var(--ease-exit); }
+  .c-ease--spring { --ease-fn: var(--ease-spring); }
+  .c-ease--linear { --ease-fn: var(--ease-linear); }
+  .c-ease__name { display: flex; justify-content: space-between; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-fg-muted); }
+
+  .c-duration { display: grid; grid-template-columns: 9rem 1fr 4rem; gap: var(--space-3); align-items: center; font-size: var(--text-sm); }
+  .c-duration__bar { block-size: 0.5rem; border-radius: var(--radius-2xs); background-color: var(--color-bg-accent); }
+  .c-duration__bar--fast { inline-size: 10%; } .c-duration__bar--base { inline-size: 16.6%; }
+  .c-duration__bar--slow { inline-size: 26.6%; } .c-duration__bar--slower { inline-size: 40%; }
+  .c-duration__bar--story { inline-size: 100%; }
+
+  /* Motion graphic: a payment travels a path, lands, and is confirmed. */
+  .c-mograph { --loop: 4.8s; }
+  .c-mograph__track { fill: none; stroke: var(--color-border-strong); stroke-width: 2; stroke-dasharray: 4 6; }
+  .c-mograph__trail { fill: none; stroke: var(--color-bg-accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 560; stroke-dashoffset: 560; animation: c-mg-trail var(--loop) var(--ease-standard) infinite; }
+  .c-mograph__puck { fill: var(--color-bg-accent); offset-path: path("M60 150 C 180 40, 300 260, 420 150 S 600 60, 640 150"); offset-rotate: 0deg; animation: c-mg-puck var(--loop) var(--ease-standard) infinite; }
+  .c-mograph__ring { fill: var(--color-bg-ok); stroke: var(--color-fg-ok); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: c-mg-ring var(--loop) var(--ease-spring) infinite; }
+  .c-mograph__check { fill: none; stroke: var(--color-fg-ok); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: c-mg-check var(--loop) var(--ease-enter) infinite; }
+  .c-mograph__origin { fill: var(--color-bg-selected); stroke: var(--color-bg-accent); stroke-width: 2; }
+  .c-mograph__label { fill: var(--color-fg-muted); font-size: 13px; font-family: var(--font-sans); }
+  .c-mograph[data-paused="true"] * { animation-play-state: paused; }
+  @keyframes c-mg-trail { 0% { stroke-dashoffset: 560; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes c-mg-puck { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 55% { offset-distance: 100%; opacity: 1; } 62%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes c-mg-ring { 0%, 55% { scale: 0.4; opacity: 0; } 65%, 90% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
+  @keyframes c-mg-check { 0%, 62% { stroke-dashoffset: 40; } 78%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .c-mograph * { animation: none; }
+    .c-mograph__trail, .c-mograph__check { stroke-dashoffset: 0; }
+    .c-mograph__puck { offset-distance: 100%; opacity: 0; }
+  }
+  :root[data-motion="reduce"] .c-mograph * { animation: none; }
+  :root[data-motion="reduce"] .c-mograph__trail, :root[data-motion="reduce"] .c-mograph__check { stroke-dashoffset: 0; }
+
+  .c-vt { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: var(--space-2); list-style: none; padding: 0; }
+  .c-vt__item { display: grid; place-items: center; block-size: 3.5rem; border: var(--border-width) solid var(--color-border-default); border-radius: var(--radius-md); background-color: var(--color-bg-surface); font-family: var(--font-mono); font-size: var(--text-sm); }
+  .c-vt__item--a { view-transition-name: vt-a; } .c-vt__item--b { view-transition-name: vt-b; } .c-vt__item--c { view-transition-name: vt-c; }
+  .c-vt__item--d { view-transition-name: vt-d; } .c-vt__item--e { view-transition-name: vt-e; } .c-vt__item--f { view-transition-name: vt-f; }
+  .c-vt__item--a { background-color: var(--color-bg-selected); color: var(--color-fg-accent); }
+}

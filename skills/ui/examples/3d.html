@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <title>3D — CSS 3D and dependency-free WebGL</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="js/scene.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to content</a>
+  <header class="c-site-header">
+    <div class="o-container c-site-header__inner">
+      <a class="c-site-header__brand" href="index.html"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-left"/></svg>Examples</a>
+      <span class="u-push-end"></span>
+      <fieldset class="c-segmented" data-ui="theme-picker" hidden>
+        <legend class="u-visually-hidden">Theme</legend>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="auto"><span class="c-segmented__label">Auto</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="light"><span class="c-segmented__label">Light</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="dark"><span class="c-segmented__label">Dark</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="dim"><span class="c-segmented__label">Dim</span></label>
+      </fieldset>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="c-masthead" aria-labelledby="title">
+      <div class="c-art c-art--horizon" aria-hidden="true"></div>
+      <div class="o-container c-masthead__inner">
+        <p class="c-overline">3D experiences</p>
+        <h1 class="c-masthead__title" id="title">Depth that earns its <em>frame budget</em></h1>
+        <p class="c-masthead__lede">CSS 3D for interface depth, WebGL for real scenes. Both read the theme, respect reduced motion, work with a keyboard and stop drawing when nobody is looking.</p>
+      </div>
+    </section>
+
+    <div class="o-container o-stack o-stack--xl c-band c-band--tight">
+      <section class="o-stack" aria-labelledby="webgl-title">
+        <div class="o-cluster o-cluster--between">
+          <div class="o-stack o-stack--2xs"><h2 id="webgl-title">WebGL scene, no library</h2><p class="u-muted">About 200 lines: a torus knot lit by the accent and data-viz tokens.</p></div>
+          <button class="c-button c-button--sm" type="button" data-scene-pause aria-controls="scene-1" aria-pressed="false"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pause"/></svg><span class="c-button__label">Pause</span></button>
+        </div>
+        <div class="c-canvas-stage" id="scene-1" data-scene tabindex="0" role="img" aria-label="A glossy knot of tube that slowly turns. Drag or use the arrow keys to rotate it, plus and minus to zoom." aria-describedby="scene-help">
+          <canvas></canvas>
+          <p class="c-canvas-stage__fallback" hidden>This browser cannot draw WebGL. The scene is a turning knot of tube in the accent colour; nothing on this page depends on it.</p>
+          <div class="c-canvas-stage__hud"><span class="c-status c-status--info">Interactive</span><span class="u-text-xs u-muted" id="scene-help">Drag, or focus and press <kbd class="c-kbd">←</kbd> <kbd class="c-kbd">→</kbd> <kbd class="c-kbd">+</kbd> <kbd class="c-kbd">−</kbd></span></div>
+        </div>
+      </section>
+
+      <div class="o-grid o-grid--gap-lg">
+        <section class="o-stack" aria-labelledby="tilt-title">
+          <h2 id="tilt-title" class="u-text-lg">Tilt</h2>
+          <div class="c-card c-tilt" data-ui="tilt">
+            <span class="c-card__icon c-tilt__float"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-card"/></svg></span>
+            <p class="c-card__title c-tilt__float">Halden Card</p>
+            <p class="c-money u-text-lg">•••• 4021</p>
+            <p class="c-card__body">Follows the pointer with a soft light. Ignored on touch and with reduced motion.</p>
+            <span class="c-tilt__shine" aria-hidden="true"></span>
+          </div>
+        </section>
+
+        <section class="o-stack" aria-labelledby="flip-title">
+          <h2 id="flip-title" class="u-text-lg">Flip</h2>
+          <div class="c-flip">
+            <div class="c-flip__inner">
+              <div class="c-card c-flip__face c-flip__face--front">
+                <p class="c-card__title">Growth plan</p>
+                <p class="c-card__body">2.4% + 0.25 per payment.</p>
+                <div class="c-card__foot"><button class="c-button c-button--sm" type="button" data-ui="flip">See what is included</button></div>
+              </div>
+              <div class="c-card c-flip__face c-flip__face--back">
+                <p class="c-card__title">Included</p>
+                <p class="c-card__body">API, webhooks, team roles and same-day payouts.</p>
+                <div class="c-card__foot"><button class="c-button c-button--sm" type="button" data-ui="flip">Back</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="o-stack" aria-labelledby="cube-title">
+          <h2 id="cube-title" class="u-text-lg">CSS cube</h2>
+          <div class="c-demo-canvas o-center">
+            <div class="c-scene" aria-hidden="true">
+              <div class="c-cube c-cube--spin">
+                <div class="c-cube__face c-cube__face--front">tokens</div>
+                <div class="c-cube__face c-cube__face--back">themes</div>
+                <div class="c-cube__face c-cube__face--right">a11y</div>
+                <div class="c-cube__face c-cube__face--left">motion</div>
+                <div class="c-cube__face c-cube__face--top">BEM</div>
+                <div class="c-cube__face c-cube__face--bottom">art</div>
+              </div>
+            </div>
+          </div>
+          <p class="u-text-sm u-muted">Six faces, one custom property for size, tinted by tokens. Stops spinning when motion is reduced.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

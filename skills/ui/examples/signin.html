@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <title>Sign in · Halden — sign-in example</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to sign in</a>
+  <div class="c-page-center">
+    <div class="c-art c-art--contours c-art--desktop" aria-hidden="true"></div>
+    <a class="c-site-header__brand" href="index.html">
+      <svg class="c-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="32" height="32" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg>
+      Halden
+    </a>
+
+    <main class="c-sheet" id="main" aria-labelledby="signin-title">
+      <div class="c-sheet__section">
+        <div class="o-stack o-stack--2xs">
+          <h1 class="u-text-lg" id="signin-title">Sign in to Halden</h1>
+          <p class="u-muted">Welcome back. Use a passkey or your email.</p>
+        </div>
+
+        <button class="c-button c-button--lg c-button--block" type="button"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-lock"/></svg>Sign in with a passkey</button>
+
+        <p class="c-divider">or</p>
+
+        <div class="c-alert c-alert--bad" role="alert" id="signin-error">
+          <svg class="c-alert__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-alert-circle"/></svg>
+          <p class="c-alert__title">That email and password do not match</p>
+          <p class="c-alert__body">Check for typing mistakes, or reset your password. After 5 tries we pause sign-in for 15 minutes.</p>
+        </div>
+
+        <form class="o-stack" action="dashboard.html" method="get">
+          <div class="c-field">
+            <label class="c-field__label" for="si-email">Email</label>
+            <input class="c-input" id="si-email" name="email" type="email" autocomplete="username webauthn" value="amina@halden.studio" required>
+          </div>
+          <div class="c-field">
+            <div class="o-cluster o-cluster--between"><label class="c-field__label" for="si-pass">Password</label><a class="u-text-sm" href="#main">Forgot password?</a></div>
+            <input class="c-input" id="si-pass" name="password" type="password" autocomplete="current-password" aria-invalid="true" aria-describedby="signin-error" required>
+          </div>
+          <label class="c-check"><input type="checkbox" name="remember"><span class="c-check__text">Keep me signed in on this device</span></label>
+          <button class="c-button c-button--primary c-button--lg c-button--block" type="submit">Sign in</button>
+        </form>
+      </div>
+      <footer class="c-sheet__foot">New here? <a href="landing.html">Create an account</a></footer>
+    </main>
+  </div>
+</body>
+</html>

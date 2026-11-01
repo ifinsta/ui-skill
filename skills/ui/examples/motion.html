@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <title>Motion — durations, easing, choreography and motion graphics</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="js/demos.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to content</a>
+  <header class="c-site-header">
+    <div class="o-container c-site-header__inner">
+      <a class="c-site-header__brand" href="index.html"><svg class="c-sidebar__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-left"/></svg>Examples</a>
+      <span class="u-push-end"></span>
+      <fieldset class="c-segmented" data-ui="pref" data-axis="motion" hidden>
+        <legend class="u-visually-hidden">Motion</legend>
+        <label class="c-segmented__option"><input type="radio" name="motion" value="auto" checked><span class="c-segmented__label">System motion</span></label>
+        <label class="c-segmented__option"><input type="radio" name="motion" value="reduce"><span class="c-segmented__label">Reduce</span></label>
+        <label class="c-segmented__option"><input type="radio" name="motion" value="full"><span class="c-segmented__label">Full</span></label>
+      </fieldset>
+    </div>
+  </header>
+
+  <main id="main" class="o-container c-band c-band--tight o-stack o-stack--xl">
+    <div class="c-page-head">
+      <div class="c-page-head__text">
+        <p class="c-page-head__kicker">Motion</p>
+        <h1 class="c-page-head__title">Motion that explains, never decorates</h1>
+        <p class="c-page-head__aside">Every value is a token. Switch to <strong>Reduce</strong> above: durations collapse, travel disappears, loops stop, and every page still makes sense.</p>
+      </div>
+    </div>
+
+    <div class="o-grid o-grid--lg o-grid--gap-lg">
+      <section class="c-panel c-panel--keep" aria-labelledby="dur-title">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="dur-title">Durations</h2><span class="c-panel__meta">Small things fast, big things slower</span></div>
+        <div class="c-panel__body o-stack o-stack--sm">
+          <div class="c-duration"><code>--duration-fast</code><span class="c-duration__bar c-duration__bar--fast"></span><span class="u-mono u-muted">120ms</span></div>
+          <div class="c-duration"><code>--duration-base</code><span class="c-duration__bar c-duration__bar--base"></span><span class="u-mono u-muted">200ms</span></div>
+          <div class="c-duration"><code>--duration-slow</code><span class="c-duration__bar c-duration__bar--slow"></span><span class="u-mono u-muted">320ms</span></div>
+          <div class="c-duration"><code>--duration-slower</code><span class="c-duration__bar c-duration__bar--slower"></span><span class="u-mono u-muted">480ms</span></div>
+          <div class="c-duration"><code>--duration-story</code><span class="c-duration__bar c-duration__bar--story"></span><span class="u-mono u-muted">1200ms</span></div>
+          <p class="u-text-sm u-muted">Hover and press: fast. Menus and toggles: base. Dialogs and panels: slow. Page changes: slower. Story is for motion graphics only.</p>
+        </div>
+      </section>
+
+      <section class="c-panel c-panel--keep" aria-labelledby="ease-title">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="ease-title">Easing</h2><button class="c-button c-button--sm" type="button" data-demo="ease" aria-controls="ease-tracks" aria-pressed="false"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-play"/></svg>Run</button></div>
+        <div class="c-panel__body o-stack o-stack--sm" id="ease-tracks">
+          <div class="c-ease c-ease--standard"><span class="c-ease__name"><span>--ease-standard</span><span>most UI</span></span><div class="c-ease__track"><span class="c-ease__puck"></span></div></div>
+          <div class="c-ease c-ease--enter"><span class="c-ease__name"><span>--ease-enter</span><span>arrive, decelerate</span></span><div class="c-ease__track"><span class="c-ease__puck"></span></div></div>
+          <div class="c-ease c-ease--exit"><span class="c-ease__name"><span>--ease-exit</span><span>leave, accelerate</span></span><div class="c-ease__track"><span class="c-ease__puck"></span></div></div>
+          <div class="c-ease c-ease--spring"><span class="c-ease__name"><span>--ease-spring</span><span>toggles, playful</span></span><div class="c-ease__track"><span class="c-ease__puck"></span></div></div>
+          <div class="c-ease c-ease--linear"><span class="c-ease__name"><span>--ease-linear</span><span>progress, loops only</span></span><div class="c-ease__track"><span class="c-ease__puck"></span></div></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="c-panel c-panel--keep" aria-labelledby="mg-title">
+      <div class="c-panel__head">
+        <h2 class="c-panel__title" id="mg-title">Motion graphic: a payment, start to finish</h2>
+        <button class="c-button c-button--sm" type="button" data-demo="pause" aria-controls="mograph" aria-pressed="false"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-pause"/></svg><span class="c-button__label">Pause</span></button>
+      </div>
+      <div class="c-panel__body">
+        <figure class="c-mograph" id="mograph">
+          <svg class="c-diagram__svg" width="700" viewBox="0 0 700 300" role="img" aria-labelledby="mg-t">
+            <title id="mg-t">A payment leaves the customer, travels to the merchant and is confirmed with a check mark.</title>
+            <path class="c-mograph__track" d="M60 150 C 180 40, 300 260, 420 150 S 600 60, 640 150"/>
+            <path class="c-mograph__trail" d="M60 150 C 180 40, 300 260, 420 150 S 600 60, 640 150"/>
+            <circle class="c-mograph__origin" cx="60" cy="150" r="18"/>
+            <circle class="c-mograph__puck" r="9"/>
+            <circle class="c-mograph__ring" cx="640" cy="150" r="30"/>
+            <path class="c-mograph__check" d="M626 151 l10 10 l19 -21"/>
+            <text class="c-mograph__label" x="60" y="200" text-anchor="middle">Customer</text>
+            <text class="c-mograph__label" x="640" y="210" text-anchor="middle">Merchant</text>
+          </svg>
+        </figure>
+        <p class="u-text-sm u-muted">Built from SVG paths, CSS <code>offset-path</code> and the motion tokens: no library, no video. It loops for longer than five seconds, so it has a pause button (WCAG 2.2.2), and it rests on its final frame when motion is reduced.</p>
+      </div>
+    </section>
+
+    <div class="o-grid o-grid--lg o-grid--gap-lg">
+      <section class="c-panel c-panel--keep" aria-labelledby="stagger-title">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="stagger-title">Choreography: stagger</h2><button class="c-button c-button--sm" type="button" data-demo="replay" aria-controls="stagger-list"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-refresh"/></svg>Replay</button></div>
+        <ul class="c-list c-stagger" id="stagger-list" role="list">
+          <li class="c-list__item"><span class="c-avatar c-avatar--sm">AK</span><span class="c-list__main"><span class="c-list__title">Amina Kariuki</span><span class="c-list__meta">Owner</span></span></li>
+          <li class="c-list__item"><span class="c-avatar c-avatar--sm">JW</span><span class="c-list__main"><span class="c-list__title">Jonas Weber</span><span class="c-list__meta">Developer</span></span></li>
+          <li class="c-list__item"><span class="c-avatar c-avatar--sm">LO</span><span class="c-list__main"><span class="c-list__title">Lucía Ortega</span><span class="c-list__meta">Finance</span></span></li>
+          <li class="c-list__item"><span class="c-avatar c-avatar--sm">KS</span><span class="c-list__main"><span class="c-list__title">Kenji Sato</span><span class="c-list__meta">Support</span></span></li>
+        </ul>
+      </section>
+
+      <section class="c-panel c-panel--keep" aria-labelledby="vt-title">
+        <div class="c-panel__head"><h2 class="c-panel__title" id="vt-title">View transitions</h2><button class="c-button c-button--sm" type="button" data-demo="shuffle" aria-controls="vt-list">Shuffle</button></div>
+        <div class="c-panel__body o-stack">
+          <ul class="c-vt" id="vt-list" role="list">
+            <li class="c-vt__item c-vt__item--a">A</li><li class="c-vt__item c-vt__item--b">B</li><li class="c-vt__item c-vt__item--c">C</li>
+            <li class="c-vt__item c-vt__item--d">D</li><li class="c-vt__item c-vt__item--e">E</li><li class="c-vt__item c-vt__item--f">F</li>
+          </ul>
+          <p class="u-text-sm u-muted">The browser animates from the old layout to the new one. Theme changes in the pickers use the same API; links between these pages cross-fade.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="o-stack o-stack--lg" aria-labelledby="scroll-title">
+      <div class="o-stack o-stack--xs"><h2 id="scroll-title">Scroll-driven reveal</h2><p class="u-muted u-measure">Pure CSS <code>animation-timeline: view()</code>. Content is fully visible in browsers without it and when motion is reduced.</p></div>
+      <ul class="o-grid" role="list">
+        <li class="c-card c-reveal"><span class="c-card__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-zap"/></svg></span><h3 class="c-card__title">Purposeful</h3><p class="c-card__body">Motion shows where something came from or went. If it explains nothing, remove it.</p></li>
+        <li class="c-card c-reveal"><span class="c-card__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-clock"/></svg></span><h3 class="c-card__title">Quick</h3><p class="c-card__body">Nobody waits for an animation. Under 300 ms for anything a person triggers.</p></li>
+        <li class="c-card c-reveal"><span class="c-card__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-accessibility"/></svg></span><h3 class="c-card__title">Optional</h3><p class="c-card__body">Reduced motion keeps every state change, swaps travel for a fade, and stops loops.</p></li>
+        <li class="c-card c-reveal"><span class="c-card__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-cube"/></svg></span><h3 class="c-card__title">Cheap</h3><p class="c-card__body">Animate transform and opacity only. Nothing that triggers layout on every frame.</p></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

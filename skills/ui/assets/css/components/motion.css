@@ -26,8 +26,11 @@
   }
   @keyframes c-reveal { from { opacity: 0; translate: 0 calc(var(--motion-distance) * 3); scale: 0.98; } }
 
-  /* ---- Stagger children on enter (set --i on each child) ---- */
+  /* ---- Stagger children on enter (index from position; no inline styles) ---- */
   .c-stagger > * { animation: c-rise var(--duration-slow) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+  .c-stagger > :nth-child(2) { --i: 1; } .c-stagger > :nth-child(3) { --i: 2; } .c-stagger > :nth-child(4) { --i: 3; }
+  .c-stagger > :nth-child(5) { --i: 4; } .c-stagger > :nth-child(6) { --i: 5; } .c-stagger > :nth-child(7) { --i: 6; }
+  .c-stagger > :nth-child(8) { --i: 7; } .c-stagger > :nth-child(n + 9) { --i: 8; } /* cap: long lists must not wait */
   @keyframes c-rise { from { opacity: 0; translate: 0 var(--motion-distance); } }
 
   /* ---- Tilt: pointer-driven 3D card (ui.js writes --rx/--ry/--mx/--my) ---- */
@@ -67,7 +70,7 @@
   }
 
   /* ---- CSS 3D scene and cube ---- */
-  .c-scene { --scene-size: 10rem; perspective: 800px; perspective-origin: 50% 40%; inline-size: var(--scene-size); block-size: var(--scene-size); }
+  .c-scene { --scene-size: 10rem; margin-inline: auto; perspective: 800px; perspective-origin: 50% 40%; inline-size: var(--scene-size); block-size: var(--scene-size); }
   .c-cube {
     --cube-size: var(--scene-size);
     --cube-rx: -22deg;

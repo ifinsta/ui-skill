@@ -181,10 +181,10 @@
   .c-site-header__link { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--color-fg-soft); text-decoration: none; font-size: var(--text-md); }
   .c-site-header__link:hover { color: var(--color-fg-default); background-color: var(--color-bg-hover); }
   .c-site-header__link[aria-current="page"] { color: var(--color-fg-default); font-weight: var(--weight-medium); }
-  .c-site-header__menu { display: none; }
+  .c-site-header .c-site-header__menu { display: none; } /* scoped: outranks .c-menu */
   @media (max-width: 47.99rem) {
     .c-site-header__nav { display: none; }
-    .c-site-header__menu { display: block; margin-inline-start: auto; }
+    .c-site-header .c-site-header__menu { display: block; margin-inline-start: auto; }
     .c-site-header__actions .c-button:not(.c-button--primary) { display: none; }
   }
 
