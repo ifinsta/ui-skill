@@ -1,0 +1,15 @@
+name: design gates
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: CSS architecture, HTML accessibility and contrast
+        run: python3 skills/ui/scripts/check.py
+      - name: Bundle builds
+        run: python3 skills/ui/scripts/bundle.py --out dist/ui.css --minify
+      - name: Reference CLI runs
+        run: |
+          python3 skills/ui/examples/cli/demo.py list --json > /dev/null
+          NO_COLOR=1 python3 skills/ui/examples/cli/demo.py status || test $? -eq 1

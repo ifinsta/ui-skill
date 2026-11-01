@@ -1,0 +1,6 @@
+{
+  "name": "ui-skill",
+  "version": "1.0.0",
+  "description": "Design skill for web, UI/UX, diagrams, terminal, motion and 3D: a zero-dependency BEM kit with light, dark, dim and high-contrast themes, original art, worked examples and accessibility/contrast gates.",
+  "keywords": ["design", "ui", "ux", "css", "accessibility", "themes", "dark-mode", "diagrams", "terminal", "motion", "3d", "webgl"]
+}

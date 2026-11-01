@@ -1,0 +1,11 @@
+{
+  "name": "ui-skill",
+  "owner": { "name": "UI Skill maintainers" },
+  "plugins": [
+    {
+      "name": "ui-skill",
+      "source": "./",
+      "description": "Design skill for web, UI/UX, diagrams, terminal, motion and 3D with a zero-dependency themeable kit and quality gates."
+    }
+  ]
+}
