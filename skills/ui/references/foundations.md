@@ -85,7 +85,8 @@ you can extend them without breaking them.
 A 4 px grid: `--space-1` = 4 px up to `--space-24` = 96 px. Rules of thumb:
 
 - Inside a control: 8-16 px. Between related items: 8-12. Between groups: 24-32.
-  Between sections: `--space-section` (fluid 48-112).
+  Between sections: `--space-section` (fluid 48-112). From the header to the
+  first content: `--space-lead` (fluid 32-56); a hero never sits behind a moat.
 - **Proximity groups**: space inside a group is always smaller than space
   between groups.
 - Page gutters are fluid (`--space-gutter`, 16-32 px). A section never adds its

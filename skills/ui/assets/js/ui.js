@@ -346,5 +346,5 @@
     });
   });
 
-  window.ui = { toast: toast, motionReduced: motionReduced };
+  window.ui = Object.assign(window.ui || {}, { toast: toast, motionReduced: motionReduced }); /* keep what other kit scripts added (orb.js) */
 })();

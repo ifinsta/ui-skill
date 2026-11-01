@@ -210,6 +210,7 @@
     --space-24: 6rem;      /* 96 */
     --space-gutter: clamp(1rem, 0.6rem + 1.8vw, 2rem); /* page side padding */
     --space-section: clamp(3rem, 2rem + 5vw, 7rem);   /* marketing sections */
+    --space-lead: clamp(2rem, 1.25rem + 2.5vw, 3.5rem); /* from the header to the first content: 32-56 px */
 
     /* ---- Shape ------------------------------------------------------------ */
     --border-width: 1px;     /* every edge is a hairline */
