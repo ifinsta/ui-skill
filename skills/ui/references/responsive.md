@@ -37,6 +37,8 @@ Breakpoints are in `rem` so they scale with the user's font size. Prefer
 - **The app sidebar becomes a slim head** (brand, environment, account) over a
   horizontally scrolling tab strip. No hamburger needed for 4-7 destinations.
 - **Public headers** collapse links into a `<details>` menu (works without JS).
+  They collapse earlier, below 60rem, because a brand, four or five links and
+  two buttons need that much room; a header label never wraps.
 - **Dialogs become bottom sheets**, full width, actions full width.
 - **Primary action within thumb reach**: at the end of the form, full width.
 - **Art is off** in app shells (`.c-art--desktop`); a masthead can keep it.
