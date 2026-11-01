@@ -1,6 +1,6 @@
 ---
 name: ui
-description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, fourteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "mobile", "app", "touch", "bottom sheet", "seed colour", "dynamic colour", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "illustration", "empty state", "looks dull", "polish".
+description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, agentic platforms (agent runs, tool calls, approvals), motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, fifteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "mobile", "app", "touch", "bottom sheet", "seed colour", "dynamic colour", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "agent", "agentic", "AI agent", "tool calls", "approval", "human in the loop", "illustration", "empty state", "looks dull", "polish".
 ---
 
 # UI: one system for every surface
@@ -26,6 +26,7 @@ little JavaScript: **no third-party code, fonts, CDNs or build step.**
 | CLI output, a TUI, terminal styling | `references/terminal.md` | `examples/terminal.html`, `examples/cli/demo.py` |
 | Animation, transitions, motion graphics | `references/motion.md` | `examples/motion.html` |
 | 3D, WebGL, depth effects | `references/3d.md` | `examples/3d.html`, `examples/js/scene.js` |
+| An agentic platform: agent runs, tool calls, approvals, steering | `references/agents.md` | `examples/agent.html`, `examples/js/agent.js` |
 | A voice assistant, dictation, conversational UI, a talking head | `references/voice.md` | `examples/assistant.html`, `examples/js/assistant.js`, `examples/js/head.js` |
 | Illustrations, page art, icons | `references/art.md` | `assets/art/`, `assets/icons/sprite.svg` |
 | Tokens, themes, dark mode, brands | `references/theming.md`, `references/foundations.md` | `examples/index.html#themes` |
@@ -134,6 +135,7 @@ assets/
                         data content marketing terminal diagram art motion voice
                         workspace (dense tools: toolbar, search, score, bulk bar)
                         touch (app bar, large title, grouped lists, tab bar, fab, sheets, ripple)
+                        agent (agent runs: run list, plan, activity, approval gates, diffs, citations)
   js/theme.js           no-flash theme loader (blocking, in <head>)
   js/ui.js              enhancements: theme picker, tabs, menus, dialogs,
                         toasts, copy, sidebar, tilt, flip (data-ui hooks)
@@ -141,7 +143,7 @@ assets/
   art/patterns/*.svg    generated masks: contours rosette arcs waves
                         constellation horizon (scripts/art.py)
   art/illustrations/    empty search success offline not-found locked layers
-examples/               fourteen pages: one per use case (serve, do not open as file)
+examples/               fifteen pages: one per use case (serve, do not open as file)
 scripts/
   check.py              the gate: CSS + HTML + contrast
   contrast.py           WCAG + APCA, every theme x brand, or two colours ad hoc

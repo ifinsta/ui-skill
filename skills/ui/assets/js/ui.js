@@ -16,7 +16,7 @@
      data-ui="seed"             an <input type=color> that sets the seed colour
      (ripples are automatic inside data-feel="tonal")
      commandfor / command       invoker commands for <dialog> (polyfilled)
-   API: window.ui.toast(message, { tone: "ok" | "bad" | "info", timeout: ms }) */
+   API: window.ui.toast(message, { tone: "ok" | "bad" | "info", timeout: ms }) returns the toast */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -193,6 +193,7 @@
       el.addEventListener("animationend", function () { el.remove(); }, { once: true });
       setTimeout(function () { el.remove(); }, 600);
     }, ms);
+    return el; /* remove it to dismiss early */
   }
   each('[data-ui="toast"]', function (btn) {
     btn.addEventListener("click", function () {

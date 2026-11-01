@@ -4,12 +4,12 @@ A dedicated design skill for building interfaces that are **powerful,
 accessible, responsive, themeable, compact where density matters, and
 maintainable**, across every surface:
 web apps and dashboards, checkouts and sign-in, marketing and docs sites,
-diagrams and charts, terminal and CLI output, voice assistants and dictation,
+diagrams and charts, terminal and CLI output, voice assistants and dictation, agentic platforms,
 motion graphics and 3D.
 
 It ships as an agent skill (`skills/ui/SKILL.md`) with everything it needs:
 deep reference guides, a zero-dependency CSS kit, original icons and generative
-art, fourteen worked examples, and gates that keep the rules honest.
+art, fifteen worked examples, and gates that keep the rules honest.
 
 > No third-party code, fonts, CDNs or build step. Plain HTML, CSS, SVG and a
 > little JavaScript, under a strict `default-src 'self'` Content Security Policy.
@@ -34,17 +34,18 @@ skills/ui/
     density.md             compact design for consoles, admin and other data-dense tools
     feel.md                seed colour, surface levels, glass and tonal feels, mobile patterns
     voice.md               voice assistants: turn-taking, captions, barge-in, dictation
+    agents.md              agentic platforms: runs, plans, tool calls, approval gates, steering
     art.md                 page art, illustrations, icons, marks
     review.md              render, look, interact, run the gates
   assets/
-    css/                   the kit: tokens, themes, reset, base, objects, 17 component files, utilities
+    css/                   the kit: tokens, themes, reset, base, objects, 18 component files, utilities
     js/theme.js            no-flash theme loader
     js/ui.js               progressive enhancement (tabs, menus, dialogs, toasts, copy, tilt…)
     icons/sprite.svg       88 original line icons
     art/                   generated patterns, spot illustrations, a sample mark
   examples/                index (style guide), dashboard, checkout, signin, landing,
                            docs, diagrams, terminal, motion, 3d, states, assistant, console,
-                           mobile,
+                           mobile, agent,
                            cli/demo.py
   scripts/                 check.py, contrast.py, shots.py, art.py, bundle.py, new_component.py
 ```
