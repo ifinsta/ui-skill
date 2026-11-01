@@ -89,7 +89,11 @@
      shape). It mirrors your voice while you dictate or talk and lip-syncs
      the assistant's own replies.
      =================================================================== */
-  const portrait = (function () {
+  // Realistic WebGL2 head when available; the 2D point portrait otherwise.
+  const head3d = (window.UIHead && window.UIHead.supported)
+    ? window.UIHead.create(els.canvas, { host: root, reduced, onTap: () => toggleListening() })
+    : null;
+  const portrait = head3d ? null : (function () {
     const canvas = els.canvas;
     const ctx = canvas.getContext("2d");
     const EYE_A = 0.30, EYE_B = 0.17, MOUTH_B = -0.47, MOUTH_W = 0.17, JAW_DROP = 0.075;
@@ -436,9 +440,9 @@
     S.mouthOpen += (openTarget - S.mouthOpen) * (openTarget > S.mouthOpen ? 0.5 : 0.22);
     S.mouthWide += (wideTarget - S.mouthWide) * 0.2;
     root.style.setProperty("--voice-level", Math.max(S.level, S.speakEnv * 0.6).toFixed(3));
-    portrait.draw(t);
+    const headBusy = head3d ? head3d.frame(t, { state: S.state, level: S.level, bands: S.bands }) : (portrait.draw(t), false);
     updateTimer();
-    const busy = S.state !== "idle" || S.level > 0.01 || S.speakEnv > 0.01 || S.think > 0.01 || S.mouthOpen > 0.01 || S.wordPulse > 0.02 || S.timerEnd;
+    const busy = headBusy || S.state !== "idle" || S.level > 0.01 || S.speakEnv > 0.01 || S.think > 0.01 || S.mouthOpen > 0.01 || S.wordPulse > 0.02 || S.timerEnd;
     idleFrames = busy ? 0 : idleFrames + 1;
     const keepGoing = !reduced() || busy || idleFrames < 2;
     if (keepGoing && visible) raf = requestAnimationFrame(tick);
@@ -446,9 +450,9 @@
   let visible = true;
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible) wake(); }).observe(els.canvas);
   document.addEventListener("visibilitychange", wake);
-  new ResizeObserver(() => { portrait.resize(); wake(); }).observe(els.canvas);
-  new MutationObserver(() => { portrait.theme(); wake(); }).observe(html, { attributes: true, attributeFilter: ["data-theme", "data-brand", "data-motion"] });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { portrait.theme(); wake(); });
+  new ResizeObserver(() => { (head3d || portrait).resize(); wake(); }).observe(els.canvas);
+  new MutationObserver(() => { (head3d || portrait).theme(); wake(); }).observe(html, { attributes: true, attributeFilter: ["data-theme", "data-brand", "data-motion"] });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { (head3d || portrait).theme(); wake(); });
 
   /* ===================================================================
      Microphone analysis
@@ -544,12 +548,14 @@
     setState("speaking");
     const words = text.split(/\s+/);
     const body = addTurn("assistant", "");
+    const sync = head3d ? head3d.speak(text) : null;
     let shown = 0;
     function reveal(n) {
       if (token !== speakToken) return;
       n = Math.min(words.length, n);
       if (n <= shown) return;
       shown = n;
+      if (sync) sync.word(n - 1);              // re-anchor the lips on every word
       const partial = words.slice(0, n).join(" ");
       body.textContent = partial;
       caption(partial, "", "assistant");
@@ -594,6 +600,7 @@
   function stopSpeaking() {
     speakToken++;
     if (canSpeak) speechSynthesis.cancel();
+    if (head3d) head3d.quiet();
     if (S.state === "speaking") setState("idle");
   }
   let voices = [];
@@ -633,6 +640,7 @@
     rec.continuous = S.mode === "dictation";
     rec.maxAlternatives = 1;
     let finalChunk = "";
+    let heard = "", mirrored = 0;
     rec.onresult = (e) => {
       let interim = "";
       let fresh = "";
@@ -642,8 +650,13 @@
         else interim += r[0].transcript;
       }
       if (interim) S.wordPulse = Math.max(S.wordPulse, 0.6);
+      // mouth the person's words as they are recognised (gated by their voice)
+      heard += fresh;
+      const all = (heard + " " + interim).trim().split(/\s+/).filter(Boolean);
+      if (head3d && all.length > mirrored) head3d.mirror(all.slice(mirrored));
+      mirrored = all.length;
       if (S.mode === "dictation") {
-        if (fresh) dictate(fresh);
+        if (fresh) dictate(fresh, true);
         caption("", interim.trim(), "user");
       } else {
         finalChunk += fresh;
@@ -687,7 +700,7 @@
      Dictation
      =================================================================== */
   const chunks = [];
-  function dictate(raw) {
+  function dictate(raw, fromVoice) {
     let text = " " + raw.trim().toLowerCase() + " ";
     if (/\b(stop dictation|stop listening)\b/.test(text)) { stopListening(); return; }
     if (/\b(scratch that|delete that|undo that)\b/.test(text)) {
@@ -711,13 +724,15 @@
     const chunk = glue + text + (/\n$/.test(text) ? "" : " ");
     chunks.push(chunk);
     els.editor.value = before + chunk;
-    mouthWords(text.split(/\s+/).length);
+    if (!fromVoice) mouthWords(text);
     els.editor.scrollTop = els.editor.scrollHeight;
   }
 
   // Mouth the words that were just dictated: one pulse per word.
-  function mouthWords(n) {
-    for (let i = 0; i < Math.min(n, 40); i++) setTimeout(() => { S.wordPulse = 1; wake(); }, i * 230);
+  function mouthWords(text) {
+    const words = text.split(/\s+/).filter(Boolean);
+    if (head3d) { head3d.mirror(words, { gated: false }); wake(); return; }
+    for (let i = 0; i < Math.min(words.length, 40); i++) setTimeout(() => { S.wordPulse = 1; wake(); }, i * 230);
   }
 
   /* ===================================================================
@@ -814,6 +829,7 @@
     const step = setInterval(() => {
       i++;
       if (i <= words.length) caption(words.slice(0, Math.max(0, i - 1)).join(" "), words[i - 1], "user");
+      if (head3d && i <= words.length) head3d.mirror([words[i - 1]]);
       if (i > words.length) {
         clearInterval(step);
         stopDemo();
@@ -897,7 +913,7 @@
   });
 
   if (!SR) notice("Live transcription isn't available in this browser. The portrait still follows your microphone, and you can type or try the demo.");
-  portrait.resize();
+  (head3d || portrait).resize();
   setState("idle");
   // Show the loop on arrival for a few seconds if asked (?demo=1), e.g. for screenshots.
   if (/[?&]demo=1\b/.test(location.search)) runDemo("What can you do");
