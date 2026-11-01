@@ -136,17 +136,22 @@
   .c-voice__mic:hover { background-color: var(--color-bg-accent-hover); }
   .c-voice__mic:active { transform: scale(0.96); }
   .c-voice__mic > svg { inline-size: 1.75rem; block-size: 1.75rem; }
+  /* Voice halo: a soft disc behind the button that swells with your voice.
+     It stays inside the margin the mic reserves, so it never covers the
+     buttons beside it. */
+  .c-voice__mic { isolation: isolate; margin-inline: var(--space-3); }
   .c-voice__mic::before {
     content: "";
     position: absolute;
-    inset: -6px;
-    border: 2px solid var(--color-bg-accent);
+    inset: 0;
+    z-index: -1;
     border-radius: inherit;
+    background-color: var(--color-bg-accent);
     opacity: 0;
     scale: 1;
     transition: opacity var(--duration-fast) linear, scale var(--duration-fast) linear;
   }
-  .c-voice__mic[aria-pressed="true"]::before { opacity: calc(0.35 + var(--voice-level) * 0.65); scale: calc(1 + var(--voice-level) * 0.35); }
+  .c-voice__mic[aria-pressed="true"]::before { opacity: calc(0.16 + var(--voice-level) * 0.2); scale: calc(1.12 + var(--voice-level) * 0.2); }
   .c-voice__mic .c-voice__mic-on { display: none; }
   .c-voice__mic[aria-pressed="true"] .c-voice__mic-on { display: block; }
   .c-voice__mic[aria-pressed="true"] .c-voice__mic-off { display: none; }

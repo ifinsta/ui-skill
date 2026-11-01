@@ -85,16 +85,34 @@ WebGL2 fall back to the 2D point portrait in `assistant.js`.
 - **True openings**: the eyes and mouth are holes in the mesh. Behind them sit
   eyeballs (sclera, iris with radial texture, pupil, limbal ring, a sharp
   catchlight), upper and lower teeth, a tongue and a dark mouth cavity.
-- **Likeness** from the reference photo: proportions, close-cropped hair with a
+- **Likeness** from the reference photo: proportions, medium-length side-parted hair with a
   natural hairline, eyebrows, lash lines, skin and lip tone, a resting smile.
   The photo itself is not shipped.
 
 ### Hair
-About 16,000 short coily strands (6 points each) grow from the scalp, combed
-out from a crown whorl, shorter and sparser at an irregular, soft hairline,
-so the outline is hair rather than a cap edge. Strands are lit as fibres
-(Kajiya-Kay: diffuse and a sheen along the strand). Brows are 1,100 short
-matte strands lying along the skin, pointing outward.
+Medium-length hair with a side parting and natural volume. About 2,300 guide
+strands are grown step by step from the scalp: each lifts off the skin at the
+root (volume), is combed away from the parting (across the forehead on the
+full side, down toward the ear on the other), then falls with gravity. Every
+step is pushed back outside the skull, so no strand passes through the head,
+and strands stop above the eyes and the jaw. Each guide leads a lock of seven
+child strands that follow it with a tapering offset and a slight wave, so the
+hair falls in clumps instead of as a uniform sheet. Along the parting the
+scalp shows as skin. Strands are lit as fibres (Kajiya-Kay: diffuse and a
+restrained sheen along the strand, so lit hair never reads as bare scalp on a
+light theme). Brows are 1,100 short matte strands lying along the skin,
+pointing outward.
+
+### Entrance: gathering from dust
+On load the head forms out of drifting dust over about 3 s. Every dot starts
+in a wide, slowly swirling cloud and waits for a moment that grows from the
+face outward, then curls in and settles on its place with an ease-out. The
+dust is faint and small and gains tone and size as it lands; the mouth's
+inside waits until the surface has formed, and the occlusion pass switches on
+only once there is a surface to hide behind. It all runs in the vertex shader
+(a hash of the vertex id gives each dot its own path), so it costs nothing
+after the intro. **Reduced motion**: the head appears formed, with no
+gathering.
 
 ### Eyes
 About 300 eyelashes (110 upper and 40 lower per eye, 3 to 5 tapering dots
