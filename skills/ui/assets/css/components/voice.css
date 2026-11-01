@@ -1,7 +1,7 @@
-/* c-voice — a voice assistant surface: a reactive orb, live captions, a mic
+/* c-voice — a voice assistant surface: a reactive dotted portrait, live captions, a mic
    button, a transcript and a dictation editor.
    Anatomy   .c-voice[data-state][data-mode]
-               > .c-voice__stage > canvas.c-voice__orb + .c-voice__halo
+               > .c-voice__stage > canvas.c-voice__portrait + .c-voice__halo
                > .c-voice__state (dot + label, role=status)
                > .c-voice__caption (> .c-voice__interim)
                > .c-voice__controls > .c-voice__mic + .c-voice__side-button
@@ -10,15 +10,15 @@
              .c-voice__editor (dictation)
    States    data-state = idle | listening | thinking | speaking | error
              data-mode  = chat | dictation
-             The orb's audio level is written to --voice-level (0..1) via CSSOM.
+             The portrait's audio level is written to --voice-level (0..1) via CSSOM.
    Rules     Every state is shown in words (the state pill), not only by the
-             orb. Captions are always on. The mic is a round control by
+             portrait. Captions are always on. The mic is a round control by
              convention (like a switch knob): the one round button allowed.
              Recording is marked with a red dot, the universal sign.        */
 @layer components {
   .c-voice {
     --voice-level: 0;
-    --voice-orb: min(30rem, 78vw);
+    --voice-stage: min(28rem, 80vw);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -41,27 +41,26 @@
     .c-voice__side { position: static; }
   }
 
-  /* ---- Stage and orb ---- */
+  /* ---- Stage and portrait ---- */
   .c-voice__stage {
     position: relative;
     display: grid;
     place-items: center;
-    inline-size: var(--voice-orb);
-    aspect-ratio: 1;
+    inline-size: var(--voice-stage);
+    aspect-ratio: 4 / 5;
     isolation: isolate;
   }
-  .c-voice__orb { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; touch-action: none; cursor: pointer; }
+  .c-voice__portrait { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; touch-action: none; cursor: pointer; }
   .c-voice__halo {
     position: absolute;
-    inset: 6%;
+    inset: 0;
     z-index: -1;
-    border-radius: var(--radius-round);
-    background: radial-gradient(circle at 50% 45%, var(--color-bg-accent-wash) 0%, transparent 68%);
+    background: radial-gradient(ellipse 60% 52% at 50% 38%, var(--color-bg-accent-wash) 0%, transparent 70%);
     opacity: calc(0.55 + var(--voice-level) * 0.45);
     scale: calc(1 + var(--voice-level) * 0.06);
     transition: opacity var(--duration-fast) linear, scale var(--duration-fast) linear;
   }
-  .c-voice[data-state="listening"] .c-voice__halo { background: radial-gradient(circle at 50% 45%, var(--color-bg-selected) 0%, transparent 70%); }
+  .c-voice[data-state="listening"] .c-voice__halo { background: radial-gradient(ellipse 60% 52% at 50% 38%, var(--color-bg-selected) 0%, transparent 72%); }
 
   /* ---- State pill ---- */
   .c-voice__state {

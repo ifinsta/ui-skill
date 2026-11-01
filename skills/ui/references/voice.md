@@ -13,17 +13,17 @@ idle ──tap/Space──▶ listening ──silence/stop──▶ thinking ─
   └──── Esc / "stop" ◀──┴────────────────────────────────────────┘
 ```
 
-Every state is shown three ways: the **orb** (motion), the **state pill**
+Every state is shown three ways: the **portrait** (motion), the **state pill**
 (words, `role="status"`), and the **mic button** (`aria-pressed`, label changes
-between "Start listening" and "Stop listening"). Never rely on the orb alone.
+between "Start listening" and "Stop listening"). Never rely on the portrait alone.
 
-| State | Orb | Pill | Sound/voice |
+| State | Portrait | Pill | Sound/voice |
 |---|---|---|---|
-| idle | slow rotation, breathing | Ready | — |
-| listening | tints to accent, ripples by frequency band with your voice | red dot + Listening | — |
-| thinking | swirl and twinkle | blue dot + Thinking | — (keep it under 1.5 s or say "One moment") |
-| speaking | pulses with each word | accent dot + Speaking | the reply, captioned word by word |
-| error | still | amber dot + what's wrong | — |
+| idle | slow head sway, blinks, eyes and head follow the pointer | Ready | — |
+| listening | leans in, tints to accent, the surface shivers with your voice by frequency band | red dot + Listening | — |
+| thinking | looks up and aside, a band of light sweeps down the face | blue dot + Thinking | — (keep it under 1.5 s or say "One moment") |
+| speaking | the jaw moves with each syllable and word | accent dot + Speaking | the reply, captioned word by word |
+| error | at rest | amber dot + what's wrong | — |
 
 ## Rules
 
@@ -33,7 +33,7 @@ between "Start listening" and "Stop listening"). Never rely on the orb alone.
 2. **Barge-in**: when the person starts talking, the assistant stops at once.
    `Esc` and "stop" always work.
 3. **Push to talk is explicit.** Listening starts only on a clear action (mic
-   button, tap the orb, `Space`) and ends on silence, a second press or `Esc`.
+   button, tap the face, `Space`) and ends on silence, a second press or `Esc`.
    Never listen silently in the background. Recording shows the universal red dot.
 4. **Every voice action has a non-voice path**: typed input does exactly the
    same thing; suggestion chips teach the vocabulary; the demo button shows the
@@ -66,25 +66,34 @@ between "Start listening" and "Stop listening"). Never rely on the orb alone.
 - Editing: "scratch that" removes the last phrase. "Stop dictation" ends.
 - Copy and clear buttons next to the editor; typing into the same editor works.
 
-## The orb
+## The portrait
 
-A dotted globe (Fibonacci sphere, ~3600 points, procedural land) on a 2D canvas,
-round dots batched into alpha buckets (about 20 fills per frame). Dots carry
-meaning only through motion and tint; the state is always also in words.
+A head, neck and shoulders sculpted from several thousand dots on a 2D canvas, drawn
+like an engraving. Dots carry meaning only through motion and tone; the state
+is always also in words.
 
-- **Listening**: displacement per latitude band follows 8 log-spaced frequency
-  bands from an `AnalyserNode` (80 Hz to 4.2 kHz), so low and high voices ripple
-  different parts of the globe. The mic ring scales with `--voice-level`.
-- **Speaking**: a syllable-rate envelope (~5 Hz) plus a pulse on every spoken
-  word boundary.
-- **Thinking**: a fast latitudinal swirl with twinkle.
-- **Theme**: ink, faint and accent colours read from tokens, re-read on theme
-  and brand changes.
-- **Power**: renders only while visible; sleeps when idle under reduced motion;
-  DPR capped at 2.
-- **Reduced motion**: no rotation, displacement at 30%, state still clear from
-  tint, ring and words.
-- **Direct manipulation**: drag to turn it; a tap toggles listening.
+- **Sculpture**: an ellipsoid head shaped by Gaussian bumps in yaw/pitch space
+  (brow, eye sockets and eyeballs, nose bridge and tip, cheekbones, lips, chin,
+  ears), with a narrowing jaw and a fuller cranium. Neck and shoulders are a
+  surface of revolution. Dots sit on curved rows, offset every other row.
+- **Halftone light**: each frame every surface normal is rotated with the head
+  and lit by one fixed light from the upper left. In light themes shadow grows
+  the dot; in dark themes light does, so the face always reads naturally.
+  Eyes (iris and pupil) and the mouth line are drawn as extra ink.
+- **Life**: blinks every 2.5 to 6 s; eyes and head follow the pointer; a slow
+  idle sway; drag to turn the head; tap to talk. The neck turns about half as
+  much as the head and the shoulders barely move.
+- **Listening**: leans in, tints to the accent with your level, and the face
+  shivers along its normals by 8 frequency bands from an `AnalyserNode`.
+- **Speaking**: the jaw opens from the mouth line with a syllable-rate envelope
+  plus a pulse on every spoken word boundary; the mouth darkens as it opens.
+- **Thinking**: looks up and aside, tilts, and a band of light sweeps down.
+- **Theme**: ink and accent colours read from tokens, re-read on theme and
+  brand changes.
+- **Power**: draws round dots batched into 12 tone buckets (12 fills a frame);
+  renders only while visible; DPR capped at 2.
+- **Reduced motion**: no sway or blinking, jaw and shiver at 30%; the state is
+  still clear from tint, ring and words.
 
 ## Browser APIs and their limits
 
@@ -99,7 +108,7 @@ same states, keep the loop and the rules.
 
 ## Checklist
 
-- [ ] State shown in words, not only by the orb; mic button has `aria-pressed` and a changing label.
+- [ ] State shown in words, not only by the portrait; mic button has `aria-pressed` and a changing label.
 - [ ] Captions and transcript always on; typing does everything voice does.
 - [ ] Barge-in, `Esc` and "stop" interrupt immediately.
 - [ ] Mic is released when listening ends; privacy note visible.
