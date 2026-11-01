@@ -47,9 +47,9 @@
   // skull depth behind, and front flatness exponent.
   const PROFILE = [
     [1.00, 0.00, 0.00, 0.00, 0.50], [0.97, 0.30, 0.28, 0.34, 0.50], [0.90, 0.50, 0.50, 0.60, 0.48],
-    [0.78, 0.64, 0.66, 0.80, 0.45], [0.60, 0.72, 0.76, 0.93, 0.40], [0.40, 0.75, 0.80, 0.99, 0.36],
-    [0.20, 0.755, 0.81, 1.00, 0.33], [0.05, 0.75, 0.79, 0.98, 0.32], [-0.10, 0.745, 0.79, 0.94, 0.33],
-    [-0.25, 0.73, 0.80, 0.88, 0.36], [-0.45, 0.68, 0.80, 0.74, 0.42], [-0.62, 0.60, 0.79, 0.56, 0.48],
+    [0.78, 0.64, 0.66, 0.80, 0.45], [0.60, 0.72, 0.76, 0.93, 0.44], [0.40, 0.75, 0.80, 0.99, 0.42],
+    [0.20, 0.755, 0.81, 1.00, 0.40], [0.05, 0.75, 0.79, 0.98, 0.40], [-0.10, 0.745, 0.79, 0.94, 0.41],
+    [-0.25, 0.73, 0.80, 0.88, 0.44], [-0.45, 0.68, 0.80, 0.74, 0.50], [-0.62, 0.60, 0.79, 0.56, 0.55],
     [-0.78, 0.53, 0.77, 0.38, 0.55], [-0.90, 0.41, 0.74, 0.24, 0.62], [-0.98, 0.27, 0.64, 0.14, 0.70],
     [-1.03, 0.12, 0.45, 0.06, 0.80], [-1.06, 0.00, 0.25, 0.00, 0.90],
   ];
@@ -105,24 +105,35 @@
     // eyes: socket, then lids that hug the eyeball (the max makes the lid crease)
     for (const s of [-1, 1]) {
       const dx = x - s * EYE.x, dy = y - EYE.y;
-      z -= 0.11 * gauss(dx, dy + 0.005, 0.16, 0.105);
-      z += 0.04 * gauss(dx, y - 0.13, 0.19, 0.055);                       // brow ridge
+      z -= 0.13 * gauss(dx, dy + 0.005, 0.16, 0.105);
+      z += 0.05 * gauss(dx, y - 0.13, 0.19, 0.055);                       // brow ridge
       const lid = eyeballZ(dx, dy) + 0.012;
       if (lid > 0) z = Math.max(z, lid);
       z += 0.012 * gauss(dx, dy + 0.05, 0.09, 0.025);                      // lower lid fullness
     }
     z += 0.02 * gauss(x, y - 0.1, 0.07, 0.06);                            // glabella
     // nose
-    const nh = lin(NOSE_H, y), nw = lin(NOSE_W, y), u = x / nw;
-    if (nh > 0 && Math.abs(u) < 1) z += nh * Math.pow(1 - u * u, 1.3);
-    z += 0.025 * gauss(x, y + 0.30, 0.05, 0.045);                         // tip
-    for (const s of [-1, 1]) {
-      z += 0.065 * gauss(x - s * 0.105, y + 0.385, 0.05, 0.04);           // alae
-      const e = Math.hypot((x - s * 0.105) / 0.06, (y + 0.385) / 0.05);
-      if (y > -0.43) z -= 0.014 * Math.exp(-(((e - 1.05) / 0.18) ** 2));   // alar crease
-      z -= 0.03 * gauss(x - s * 0.05, y + 0.42, 0.022, 0.012);            // nostrils
+    // Nose: one smooth form. A bell across (no width cut-off, so no edge line),
+    // a soft shoulder that flows into the cheeks and the inner eye corners,
+    // a rounded tip, alae that melt into the face, a crease only above and
+    // behind each ala, and shallow nostrils.
+    const nh = lin(NOSE_H, y), nw = lin(NOSE_W, y);
+    if (nh > 0) {
+      const u = x / (nw * 0.82);
+      z += nh * Math.exp(-u * u * 1.6);                                    // the bridge and dorsum
+      z += nh * 0.22 * Math.exp(-((x / (nw * 2.1)) ** 2));                 // sidewalls blend into the cheeks
     }
-    z -= 0.01 * gauss(x, y + 0.44, 0.05, 0.02);                           // subnasale
+    z += 0.006 * gauss(Math.abs(x) - 0.13, y - 0.0, 0.05, 0.12);           // soft fill beside the bridge (no hard nasofacial angle)
+    z += 0.024 * gauss(x, y + 0.30, 0.055, 0.05);                          // tip
+    for (const s of [-1, 1]) {
+      const ax2 = x - s * 0.1, ay2 = y + 0.385;
+      z += 0.05 * gauss(ax2, ay2, 0.058, 0.046);                           // alae
+      const e = Math.hypot(ax2 / 0.065, ay2 / 0.052);
+      const behind = sm(-0.2, 0.6, (ax2 * s) / 0.065 + ay2 / 0.052);       // only the upper-outer arc
+      z -= 0.007 * Math.exp(-(((e - 1.1) / 0.28) ** 2)) * behind;         // alar crease, soft
+      z -= 0.014 * gauss(x - s * 0.05, y + 0.425, 0.026, 0.014);           // nostrils
+    }
+    z -= 0.005 * gauss(x, y + 0.445, 0.06, 0.025);                         // subnasale, gentle
     // philtrum
     const top = yU(0);
     if (y < -0.44 && y > top) z += (0.006 * gauss(ax - 0.035, 0, 0.012, 1) - 0.004 * gauss(x, 0, 0.012, 1)) * sm(-0.44, -0.5, y);
@@ -142,11 +153,12 @@
     }
     z -= 0.012 * gauss(ax - 0.285, y - yL(0.285), 0.025, 0.025);            // mouth corners
     z += 0.035 * gauss(x, y + 0.90, 0.13, 0.07);                             // chin
-    z += 0.03 * gauss(ax - 0.46, y + 0.12, 0.15, 0.1);                       // cheekbones
-    z += 0.022 * gauss(ax - 0.36, y + 0.38, 0.12, 0.12);                     // cheeks
+    z += 0.045 * gauss(ax - 0.46, y + 0.12, 0.15, 0.1);                      // cheekbones
+    z += 0.03 * gauss(ax - 0.36, y + 0.38, 0.12, 0.12);                      // cheeks
+    z -= 0.018 * gauss(ax - 0.56, y + 0.5, 0.08, 0.16);                      // the plane under the cheekbone turns in
     if (y < -0.36 && y > -0.75) {                                            // nasolabial folds
       const fx = 0.14 + 0.55 * (-0.40 - y), d = ax - fx, env = sm(-0.36, -0.42, y) * sm(-0.75, -0.68, y);
-      z += env * (-0.012 * Math.exp(-((d / 0.014) ** 2)) + 0.01 * Math.exp(-(((d - 0.03) / 0.025) ** 2)));
+      z += env * (-0.008 * Math.exp(-((d / 0.016) ** 2)) + 0.006 * Math.exp(-(((d - 0.03) / 0.028) ** 2)));
     }
     z -= 0.02 * gauss(ax - 0.62, y - 0.3, 0.12, 0.15);                      // temples
     return z;
@@ -301,6 +313,25 @@
     const nVert = P.length / 3;
     const pos32 = new Float32Array(P);
     const nor32 = new Float32Array(nVert * 3);
+    // Smooth the skin normals over the grid so light flows across the face
+    // instead of banding along mesh columns.
+    for (let pass = 0; pass < 2; pass++) {
+      const S2 = new Float32Array(N);
+      for (let j = 1; j < NR - 1; j++) {
+        for (let i = 0; i < NC; i++) {
+          const k = idx(i, j);
+          if (hole[k]) continue;
+          let sx = N[k * 3] * 2, sy = N[k * 3 + 1] * 2, sz = N[k * 3 + 2] * 2;
+          for (const q of [idx(i - 1, j), idx(i + 1, j), idx(i, j - 1), idx(i, j + 1)]) {
+            if (lipSide[q] && lipSide[k] && lipSide[q] !== lipSide[k]) continue;   // keep the lip line crisp
+            sx += N[q * 3]; sy += N[q * 3 + 1]; sz += N[q * 3 + 2];
+          }
+          const l = Math.hypot(sx, sy, sz) || 1;
+          S2[k * 3] = sx / l; S2[k * 3 + 1] = sy / l; S2[k * 3 + 2] = sz / l;
+        }
+      }
+      N.set(S2);
+    }
     nor32.set(N, 0);
     nor32.set(earN, earStart * 3);
     const ao = new Float32Array(nVert);
@@ -312,8 +343,11 @@
     const hairM = new Float32Array(nVert), browM = new Float32Array(nVert), lashM = new Float32Array(nVert), mat = new Uint8Array(nVert);
     for (let k = 0; k < nSkin; k++) {
       const x = pos32[k * 3], y = pos32[k * 3 + 1], th = TH[k], ax = Math.abs(x);
-      const hl = hairline(th) + 0.012 * Math.sin(th * 23) + 0.008 * Math.sin(th * 57);
-      hairM[k] = sm(hl - 0.012, hl + 0.022, y);
+      // an irregular, soft hairline: low-frequency waves plus fine jitter, wider at the temples
+      const temple = Math.exp(-(((Math.abs(th) - 1.15) / 0.25) ** 2));
+      const hl = hairline(th) + 0.014 * Math.sin(th * 23) + 0.01 * Math.sin(th * 57 + 1.3) + 0.03 * temple * Math.sin(y * 40 + th * 9);
+      const soft = 0.02 + 0.05 * temple;
+      hairM[k] = sm(hl - soft, hl + soft * 1.4, y);
       if (Math.cos(th) > 0.3) {
         const e = eyeShape(x, y);
         // eyebrows: a tapered arc above each eye
@@ -330,10 +364,10 @@
         if (ax < LIP.w + 0.02 && y < yU(x) + 0.004 && y > yD(x) - 0.004) { albedo[k] = 0.33; mat[k] = 1; }
         // nostrils, mouth seam, inner eye corners darken
         const nos = Math.max(gauss(x - 0.05, y + 0.42, 0.024, 0.014), gauss(x + 0.05, y + 0.42, 0.024, 0.014));
-        ao[k] *= 1 - 0.75 * nos;
+        ao[k] *= 1 - 0.35 * nos;
         if (ax < LIP.w) ao[k] *= 1 - 0.45 * Math.exp(-(((y - yL(x)) / 0.008) ** 2));
         ao[k] *= 1 - 0.3 * gauss(ax - 0.17, y - 0.0, 0.03, 0.03);
-        ao[k] *= 1 - 0.25 * gauss(x, y + 0.44, 0.06, 0.02);
+        ao[k] *= 1 - 0.1 * gauss(x, y + 0.445, 0.07, 0.03);
         ao[k] *= 1 - 0.2 * gauss(x, y - (yD(0) - 0.05), 0.12, 0.02);
       }
       ao[k] *= 1 - 0.35 * sm(-0.86, -1.04, y);                                 // under the jaw
@@ -387,7 +421,7 @@
   function buildDots(M, rigSet) {
     const T = M.tris, P = M.pos, nT = T.length / 3;
     const weightOf = (v) => {
-      let w = 1 + 0.8 * M.hairM[v] + 0.7 * M.browM[v] + 0.6 * M.lashM[v] + (M.mat[v] === 1 ? 0.3 : 0);
+      let w = 1 - 0.35 * M.hairM[v] + 0.7 * M.browM[v] + 0.6 * M.lashM[v] + (M.mat[v] === 1 ? 0.3 : 0);
       const x = P[v * 3], y = P[v * 3 + 1], z = P[v * 3 + 2];
       if (z < -0.25) w *= 0.3;                                                // the back is rarely seen
       if (Math.abs(x) < 0.45 && y > -0.95 && y < 0.25 && z > 0.4) w *= 1.25;  // detail where faces are read
@@ -567,6 +601,14 @@
     rx(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); },
     ry(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]); },
     rz(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); },
+    ortho(l, r, b, t, n, f) { return new Float32Array([2 / (r - l), 0, 0, 0, 0, 2 / (t - b), 0, 0, 0, 0, -2 / (f - n), 0, -(r + l) / (r - l), -(t + b) / (t - b), -(f + n) / (f - n), 1]); },
+    lookAt(e, c, u) {
+      let z = [e[0] - c[0], e[1] - c[1], e[2] - c[2]]; const zl = Math.hypot(...z); z = z.map((v) => v / zl);
+      let x = [u[1] * z[2] - u[2] * z[1], u[2] * z[0] - u[0] * z[2], u[0] * z[1] - u[1] * z[0]]; const xl = Math.hypot(...x); x = x.map((v) => v / xl);
+      const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+      const d = (a) => a[0] * e[0] + a[1] * e[1] + a[2] * e[2];
+      return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -d(x), -d(y), -d(z), 1]);
+    },
     mat3(m) { return new Float32Array([m[0], m[1], m[2], m[4], m[5], m[6], m[8], m[9], m[10]]); },
   };
 
@@ -584,7 +626,19 @@
     uniform mat3 uGaze; uniform vec3 uEyeL; uniform vec3 uEyeR;
     uniform float uJaw; uniform vec2 uHinge; uniform float uTeeth; uniform float uTongueUp; uniform float uTongueOut;
     uniform vec3 uKey; uniform vec3 uFill; uniform float uDarkInk; uniform float uSize; uniform float uFocal; uniform float uExposure;
+    uniform mat4 uLightVP; uniform mediump sampler2DShadow uShadow; uniform float uShadowTexel;
     out float vTone;
+    float shadowAt(vec4 world) {
+      vec4 ls = uLightVP * world; vec3 sc = ls.xyz / ls.w * 0.5 + 0.5;
+      if (sc.x < 0.0 || sc.x > 1.0 || sc.y < 0.0 || sc.y > 1.0) return 1.0;
+      // soft penumbra: 12 taps on two rings (about 4 texels wide)
+      float o = uShadowTexel, z = sc.z - 0.0025, s = 0.0;
+      for (int i = 0; i < 12; i++) {
+        float a = float(i) * 2.399, r = (i < 6 ? 1.6 : 3.4) * o;
+        s += texture(uShadow, vec3(sc.xy + vec2(cos(a), sin(a)) * r, z));
+      }
+      return s / 12.0;
+    }
     vec3 jawRot(vec3 p) {
       float c = cos(uJaw), s = sin(uJaw);
       vec2 q = p.yz - uHinge;
@@ -609,15 +663,30 @@
       if (aMat > 0.5 && aMat < 1.5) { shin = 40.0; ks = 0.18; }   // lips
       if (aMat > 2.5 && aMat < 3.5) { shin = 30.0; ks = 0.25; alb *= uTeeth; sizeMul = 0.7; }   // teeth: only seen once the lips part
       if (aMat > 3.5) { ks = 0.02; }                               // hair and cavity
-      vec3 N = normalize(uNorm * n);
-      float diff = max(dot(N, uKey), 0.0), fill = max(dot(N, uFill), 0.0);
-      vec3 H = normalize(uKey + vec3(0.0, 0.0, 1.0));
-      float spec = pow(max(dot(N, H), 0.0), shin) * ks;
-      float rim = pow(1.0 - max(N.z, 0.0), 3.0);
-      float light = alb * (0.17 + 0.92 * diff + 0.24 * fill + 0.08 * rim) + spec;
-      float tone = uDarkInk > 0.5 ? clamp((1.0 - light) * 1.3, 0.0, 1.0) : clamp(light * uExposure, 0.0, 1.0);
-      tone = pow(tone, 0.9);
       vec4 world = uModel * vec4(p, 1.0);
+      float sh = shadowAt(world);
+      vec3 N = normalize(uNorm * n);
+      vec3 H = normalize(uKey + vec3(0.0, 0.0, 1.0));
+      float light;
+      if (aMat > 6.5) {                                          // hair strand: Kajiya-Kay, n is the tangent
+        float tl = dot(N, uKey), th = dot(N, H);
+        float diffH = sqrt(max(0.0, 1.0 - tl * tl)), specH = pow(sqrt(max(0.0, 1.0 - th * th)), 60.0) * mix(0.38, 0.06, aLocal.y);
+        light = alb * (0.14 + 0.85 * diffH * (0.35 + 0.65 * sh)) + specH * sh;
+        sizeMul = mix(0.82, 0.5, aLocal.y) * (1.0 - 0.4 * aLocal.x);   // strands taper to the tip; brows finer
+        N = vec3(0.0, 0.0, 1.0);
+      } else {
+        float skin = aMat < 1.5 ? 1.0 : 0.0;
+        float d = dot(N, uKey);
+        float diff = mix(max(d, 0.0), max((d + 0.45) / 1.45, 0.0), skin);  // wrap light: skin scatters
+        float fill = max(dot(N, uFill), 0.0);
+        float spec = pow(max(dot(N, H), 0.0), shin) * ks;
+        float rim = pow(1.0 - max(N.z, 0.0), 3.0);
+        float bounce = max(-N.y, 0.0) * 0.12 + max(N.z, 0.0) * 0.06;     // light bounced from below and the room
+        float lit = mix(0.45, 1.0, sh);                                  // shadows keep detail: skin passes light
+        light = alb * (0.1 + 0.95 * diff * lit + 0.16 * fill + bounce + 0.05 * rim) + spec * sh;
+      }
+      float tone = uDarkInk > 0.5 ? clamp((1.0 - light) * 1.12, 0.0, 1.0) : clamp(light * uExposure, 0.0, 1.0);
+      tone = pow(tone, 0.9) * mix(0.7, 1.0, smoothstep(-0.7, 0.55, world.z));   // the far side recedes
       vec4 clip = uViewProj * world;
       gl_Position = clip;
       gl_PointSize = max(0.0, uSize * sizeMul * (0.35 + 1.0 * tone) * uFocal / clip.w);
@@ -665,8 +734,8 @@
       const s1 = (arr) => arr[a] * b0 + arr[b] * b1 + arr[d] * b2;
       const hair = s1(model.hairM), brow = s1(model.browM), lash = s1(model.lashM), ao = s1(model.ao);
       let alb = s1(model.albedo) * ao, mat = model.mat[a] === 1 && model.mat[b] === 1 ? 1 : 0, off = 0;
-      if (hair > 0.5) { alb = (0.1 + 0.16 * rnd()) * ao; mat = 4; off = 0.006 + 0.016 * rnd(); }
-      if (brow > 0.45) { alb = 0.1 + 0.12 * rnd(); mat = 4; off = 0.004 + 0.006 * rnd(); }
+      if (hair > 0.5) { alb = 0.12 * ao; mat = 4; }                         // scalp, mostly hidden by strands
+      if (brow > 0.45) { alb *= 0.85; }                                     // the brow is drawn by its strands, not painted on the skin
       if (lash > 0.3) { alb = Math.min(alb, 0.06 + 0.3 * (1 - lash)); mat = 4; off = 0.004; }
       const nx = at(model.nor, 0), ny = at(model.nor, 1), nz = at(model.nor, 2);
       pushDot(at(model.pos, 0) + nx * off, at(model.pos, 1) + ny * off, at(model.pos, 2) + nz * off, nx, ny, nz, alb, 0, mat, 0, 0, 0);
@@ -706,6 +775,73 @@
       if (z > 0.6) continue;
       pushDot(x, y, z, -x, LIP.y - y, 0.6 - z, 0.03, y < LIP.y - 0.03 ? 4 : 6, 5, 0, 0, 0);
     }
+    // hair: short coily strands grown from the scalp, combed out from the crown whorl
+    (function strands() {
+      const P = model.pos, Nn = model.nor, HM = model.hairM, BM = model.browM, nT = T.length / 3;
+      const grow = (mask, minM, count, make) => {
+        const cdf = [], ids = [];
+        let acc = 0;
+        for (let t = 0; t < nT; t++) {
+          const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2];
+          if (a >= model.nSkin) continue;
+          const m = (mask[a] + mask[b] + mask[c]) / 3;
+          if (m < minM) continue;
+          const u = [P[b * 3] - P[a * 3], P[b * 3 + 1] - P[a * 3 + 1], P[b * 3 + 2] - P[a * 3 + 2]];
+          const v = [P[c * 3] - P[a * 3], P[c * 3 + 1] - P[a * 3 + 1], P[c * 3 + 2] - P[a * 3 + 2]];
+          acc += 0.5 * Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) * m;
+          cdf.push(acc); ids.push(t);
+        }
+        for (let n = 0; n < count; n++) {
+          const r = rnd() * acc;
+          let lo = 0, hi = cdf.length - 1;
+          while (lo < hi) { const mid = (lo + hi) >> 1; if (cdf[mid] < r) lo = mid + 1; else hi = mid; }
+          const t = ids[lo];
+          let b1 = rnd(), b2 = rnd();
+          if (b1 + b2 > 1) { b1 = 1 - b1; b2 = 1 - b2; }
+          const b0 = 1 - b1 - b2, a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2];
+          const at = (arr, i) => arr[a * 3 + i] * b0 + arr[b * 3 + i] * b1 + arr[c * 3 + i] * b2;
+          const p0 = [at(P, 0), at(P, 1), at(P, 2)];
+          let n0 = [at(Nn, 0), at(Nn, 1), at(Nn, 2)];
+          const nl = Math.hypot(...n0); n0 = n0.map((v) => v / nl);
+          make(p0, n0, mask[a] * b0 + mask[b] * b1 + mask[c] * b2);
+        }
+      };
+      const norm = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
+      const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const WHORL = [0.06, 0.93, -0.4];
+      grow(HM, 0.45, 16000, (p0, n0, m) => {
+        const edge = sm(0.45, 0.85, m);                                  // softer and shorter at the hairline
+        let f = [p0[0] - WHORL[0], p0[1] - WHORL[1], p0[2] - WHORL[2]];
+        const dn = f[0] * n0[0] + f[1] * n0[1] + f[2] * n0[2];
+        f = norm([f[0] - n0[0] * dn, f[1] - n0[1] * dn, f[2] - n0[2] * dn]);
+        const b1 = norm(cross(n0, f));
+        const L = (0.035 + 0.04 * rnd()) * (0.4 + 0.6 * edge);
+        const lift = 0.5 + 0.35 * edge, lean = 0.75 - 0.35 * edge;
+        const curl = 0.004 + 0.005 * rnd(), turns = 1.1 + 1.4 * rnd(), ph = rnd() * Math.PI * 2;
+        const alb = rnd() < 0.08 ? 0.16 : 0.05 + 0.07 * rnd();
+        const PTS = 6;
+        for (let i = 0; i < PTS; i++) {
+          const k = i / (PTS - 1), ang = ph + k * turns * Math.PI * 2, cr = curl * sm(0, 0.35, k);
+          const ax = [n0[0] * lift + f[0] * lean, n0[1] * lift + f[1] * lean, n0[2] * lift + f[2] * lean];
+          const pos = [0, 1, 2].map((j) => p0[j] + ax[j] * L * k + (Math.cos(ang) * b1[j] + Math.sin(ang) * f[j]) * cr + n0[j] * 0.002);
+          const tan = norm([0, 1, 2].map((j) => ax[j] * L + (-Math.sin(ang) * b1[j] + Math.cos(ang) * f[j]) * cr * turns * 6.28));
+          pushDot(pos[0], pos[1], pos[2], tan[0], tan[1], tan[2], alb, 0, 7, k, 0, 0);
+        }
+      });
+      // brows: short strands lying along the skin, pointing outward and slightly up
+      grow(BM, 0.35, 900, (p0, n0) => {
+        const side = p0[0] >= 0 ? 1 : -1;
+        let f = [side, 0.25 + 0.2 * (rnd() - 0.5), 0];
+        const dn = f[0] * n0[0] + f[1] * n0[1] + f[2] * n0[2];
+        f = norm([f[0] - n0[0] * dn, f[1] - n0[1] * dn, f[2] - n0[2] * dn]);
+        const L = 0.016 + 0.014 * rnd(), alb = 0.14 + 0.12 * rnd();      // feathered, not painted
+        for (let i = 0; i < 4; i++) {
+          const k = i / 3;
+          const pos = [0, 1, 2].map((j) => p0[j] + (f[j] * 0.92 + n0[j] * 0.2) * L * k + n0[j] * 0.002);
+          pushDot(pos[0], pos[1], pos[2], f[0], f[1], f[2], alb, 0, 7, k * 0.6, 1, 0);   // aLocal.y = 1: brow, matte
+        }
+      });
+    })();
     const nDots = parts.length / 12;
     const A = new Float32Array(parts);
 
@@ -734,6 +870,23 @@
     const attr = (name, size, offset) => { const l = gl.getAttribLocation(pDots, name); if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 48, offset * 4); };
     attr("aPos", 3, 0); attr("aNor", 3, 3); attr("aAlb", 1, 6); attr("aPart", 1, 7); attr("aMat", 1, 8); attr("aLocal", 3, 9);
     gl.bindVertexArray(null);
+    // shadow map: the head's depth as seen from the key light
+    const SHADOW = 1024;
+    const shadowTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SHADOW, SHADOW);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+    const shadowFbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadowTex, 0);
+    gl.drawBuffers([gl.NONE]);
+    gl.readBuffer(gl.NONE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
     // --- colours ---
     let ink = [0, 0, 0], darkInk = true;
@@ -915,8 +1068,8 @@
       head.nodV += -head.nod * 0.012 - head.nodV * 0.12; head.nod += head.nodV * dt;
       const idleYaw = still ? 0 : 0.03 * Math.sin(t * 0.00031) + 0.015 * Math.sin(t * 0.00071);
       const idlePitch = still ? 0 : 0.02 * Math.sin(t * 0.00023 + 1);
-      head.yaw += ((dragYaw + gaze.x * 0.28 + idleYaw) - head.yaw) * 0.04;
-      head.pitch += ((dragPitch - gaze.y * 0.15 + idlePitch + head.nod - 0.02) - head.pitch) * 0.06;
+      head.yaw += ((0.13 + dragYaw + gaze.x * 0.28 + idleYaw) - head.yaw) * 0.04;   // rest in a slight three-quarter turn
+      head.pitch += ((dragPitch - gaze.y * 0.15 + idlePitch + head.nod + 0.06) - head.pitch) * 0.06;   // a slight forward tilt shows the hair
       head.roll += (((state === "thinking" ? 0.06 : state === "listening" ? 0.035 : 0) + (still ? 0 : 0.012 * Math.sin(t * 0.00027))) - head.roll) * 0.03;
 
       // ---- rig and buffers ----
@@ -927,10 +1080,7 @@
       }
 
       // ---- draw ----
-      gl.viewport(0, 0, w, h);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      const fov = 0.42, camZ = 6.3;
+      const fov = 0.62, camZ = 4.4;                                       // closer, with real perspective
       const proj = M4.persp(fov, w / h, 0.5, 20);
       const view = M4.trans(0, -0.02, -camZ);
       const pivot = [0, -0.45, -0.1];
@@ -940,9 +1090,28 @@
       mdl = M4.mul(mdl, M4.rz(head.roll));
       mdl = M4.mul(mdl, M4.trans(-pivot[0], -pivot[1], -pivot[2]));
       const vp = M4.mul(proj, view), mvp = M4.mul(vp, mdl);
+      const key = [-0.66, 0.5, 0.56], kl = Math.hypot(...key), keyN = key.map((v) => v / kl);
+      const lightVP = M4.mul(M4.ortho(-1.4, 1.4, -1.4, 1.4, 1.0, 8.0), M4.lookAt(keyN.map((v) => v * 4.2), [0, -0.1, 0], [0, 1, 0]));
 
       gl.enable(gl.DEPTH_TEST);
       gl.depthFunc(gl.LEQUAL);
+      // 0. shadow pass from the key light
+      gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
+      gl.viewport(0, 0, SHADOW, SHADOW);
+      gl.depthMask(true);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(pDepth);
+      gl.uniformMatrix4fv(U(pDepth, "uMVP"), false, M4.mul(lightVP, mdl));
+      gl.enable(gl.POLYGON_OFFSET_FILL);
+      gl.polygonOffset(1.5, 3.0);
+      gl.bindVertexArray(vaoMesh);
+      gl.drawElements(gl.TRIANGLES, model.tris.length, gl.UNSIGNED_INT, 0);
+      gl.disable(gl.POLYGON_OFFSET_FILL);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(0, 0, 0, 0);
+      gl.colorMask(true, true, true, true);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       // 1. hidden depth pass: the surface hides what is behind it
       gl.useProgram(pDepth);
       gl.uniformMatrix4fv(U(pDepth, "uMVP"), false, mvp);
@@ -972,12 +1141,17 @@
       gl.uniform2f(U(pDots, "uHinge"), HINGE.y, HINGE.z);
       gl.uniform1f(U(pDots, "uTongueUp"), ch[6]);
       gl.uniform1f(U(pDots, "uTongueOut"), ch[7]);
-      const key = [-0.5, 0.42, 0.75], kl = Math.hypot(...key), fill = [0.55, -0.15, 0.6], fl = Math.hypot(...fill);
-      gl.uniform3f(U(pDots, "uKey"), key[0] / kl, key[1] / kl, key[2] / kl);
+      const fill = [0.55, -0.15, 0.6], fl = Math.hypot(...fill);
+      gl.uniform3f(U(pDots, "uKey"), keyN[0], keyN[1], keyN[2]);
+      gl.uniformMatrix4fv(U(pDots, "uLightVP"), false, lightVP);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+      gl.uniform1i(U(pDots, "uShadow"), 0);
+      gl.uniform1f(U(pDots, "uShadowTexel"), 1 / SHADOW);
       gl.uniform3f(U(pDots, "uFill"), fill[0] / fl, fill[1] / fl, fill[2] / fl);
       gl.uniform1f(U(pDots, "uDarkInk"), darkInk ? 1 : 0);
       gl.uniform1f(U(pDots, "uExposure"), 1.75);
-      gl.uniform1f(U(pDots, "uSize"), 0.0088);
+      gl.uniform1f(U(pDots, "uSize"), 0.0082);
       gl.uniform1f(U(pDots, "uFocal"), (h / 2) / Math.tan(fov / 2));
       gl.uniform3f(U(pDots, "uInk"), ink[0], ink[1], ink[2]);
       gl.bindVertexArray(vaoDots);

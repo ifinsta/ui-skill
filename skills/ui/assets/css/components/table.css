@@ -64,5 +64,11 @@
     background-color: var(--color-bg-surface);
   }
 
+  .c-table-wrap--scroll { max-block-size: min(70dvh, 46rem); overflow: auto; }
+  /* Priority columns: secondary data steps aside before primary data is cut off.
+     Mark cells with __optional (first to go) or __secondary (next). */
+  .c-table-wrap { container-type: inline-size; }
+  @container (max-width: 60rem) { .c-table .c-table__optional { display: none; } }
+  @container (max-width: 44rem) { .c-table .c-table__secondary { display: none; } }
   .c-table caption { caption-side: bottom; padding: var(--space-3) var(--table-px); color: var(--color-fg-muted); font-size: var(--text-sm); text-align: start; }
 }
