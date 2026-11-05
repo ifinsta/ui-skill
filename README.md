@@ -56,7 +56,7 @@ python3 -m unittest discover -s skills/ui/human/tests -v
 
 ```
 skills/ui/
-  SKILL.md                 the skill: when to use it, the workflow, the 18 rules
+  SKILL.md                 the skill: when to use it, the workflow, the 19 rules
   references/              the guides
     foundations.md         colour, type, space, shape, depth, icons, layout
     architecture.md        layers (ITCSS), BEM naming, token tiers, adding components

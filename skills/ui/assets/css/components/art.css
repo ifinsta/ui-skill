@@ -4,7 +4,7 @@
           every theme recolours it, and contrast mode turns it off.
           Pattern files are same-origin SVG masks: crisp at any size,
           no CSP exception, no image per theme.
-   Use    <div class="c-art c-art--contours c-art--fade-top" aria-hidden="true"></div>
+   Use    <div class="c-art c-art--contours c-art--fade-center" aria-hidden="true"></div>
           inside any element with .c-art-host (or position + isolation). */
 @layer components {
   .c-art-host { position: relative; isolation: isolate; }
