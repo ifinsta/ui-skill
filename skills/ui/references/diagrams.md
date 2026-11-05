@@ -110,7 +110,8 @@ place inline SVG: it is themeable, accessible and dependency-free.
 ### Rules
 - Start bar axes at zero. Line axes may start elsewhere if labelled.
 - 3-5 gridlines, hairline `--color-border-default`, no chart border, no 3D, no
-  shadows, no gradients except a 12% area fill.
+  shadows or gradients, including area fills. Use a solid low-chroma
+  tint for an area fill when it helps comprehension.
 - Series colours `--color-viz-1..6` in order; at most 4-5 series; label lines
   directly at their end when possible instead of a legend.
 - Highlight the latest or most important value with a point and a label.

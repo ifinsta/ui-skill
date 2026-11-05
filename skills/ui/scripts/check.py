@@ -21,6 +21,8 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+from gradient_gate import GRADIENT
+
 HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent
 TOKEN_FILES = {"tokens.css", "themes.css"}
@@ -33,6 +35,7 @@ CSS
   css/no-id          no #id selectors (specificity creep)
   css/layer          every stylesheet wraps its rules in @layer
   css/color-literal  no hex/rgb/hsl/oklch/named colours outside tokens.css and themes.css
+  css/no-gradient   no gradients anywhere: backgrounds, masks, paint, charts or decorative effects
   css/radius         border-radius uses var(--radius-*), 0, 50% or inherit
   css/shadow         no blurred box-shadow except var(--shadow-overlay) and var(--focus-halo)
   css/z-index        z-index uses var(--z-*) or -1/0/1
@@ -99,6 +102,10 @@ def check_css(files, rep: Report):
         raw = f.read_text(encoding="utf-8")
         name = f.name
         text = strip_comments_keep_lines(raw)
+        for match in GRADIENT.finditer(text):
+            line = text.count("\n", 0, match.start()) + 1
+            rep.error(f"{f}:{line}", "css/no-gradient",
+                      "gradients are prohibited; use solid tokens, photography or flat vector geometry")
         is_entry = "@import" in text and "{" not in text.split("@import")[0] and text.count("{") == 0
         if not is_entry and "@layer" not in text:
             rep.error(f, "css/layer", "rules are not inside an @layer block")

@@ -15,6 +15,15 @@ A design without meaningful context must be revised even if the technical
 checks are green. For human images, check honesty, provenance, permission,
 alt text and dignity; a smiling face is not proof of empathy.
 
+## Flat-design quality gate
+
+Run `scripts/gradient_gate.py` before rendering. Reject CSS gradients,
+SVG paint gradients, Canvas colour ramps and alpha-gradient masks.
+Then visually inspect the final poster, Android mockup, image, or PDF:
+gradients baked into raster images or flattened graphics will not be
+caught by the source scanner. Replace them with solid blocks, crisp
+geometry, genuine photography, typography and clean whitespace.
+
 ## 1. Render everything
 
 ```bash
@@ -81,6 +90,8 @@ python3 scripts/check.py --css static/css --html templates/   # your project
 python3 scripts/check.py --rules               # what is enforced
 python3 scripts/contrast.py --table            # every resolved colour per theme
 python3 scripts/human_check.py --root . --check-examples   # human design briefs, example coverage
+python3 scripts/gradient_gate.py                          # CSS/JS/SVG/HTML no-gradients gate
+python3 -m unittest discover -s tests -p 'test_gradient_gate.py' -v
 python3 -m unittest discover -s human/tests -v             # human gate regression tests
 ```
 
@@ -127,3 +138,5 @@ objective measurement of emotion.
 - [ ] Human brief exists for this design and `human_check.py` passes.
 - [ ] Copy, imagery, risks and recovery were reviewed with real context.
 - [ ] Human sign-off and evidence recorded for release; no invented research.
+- [ ] No gradients in design source or baked into the final visual proof.
+- [ ] `gradient_gate.py` reports zero violations.

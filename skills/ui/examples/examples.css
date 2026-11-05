@@ -32,7 +32,13 @@
   .c-swatch--warn .c-swatch__chip { background-color: var(--color-fg-warn); }
   .c-swatch--bad .c-swatch__chip { background-color: var(--color-fg-bad); }
   .c-swatch--info .c-swatch__chip { background-color: var(--color-fg-info); }
-  .c-swatch--viz .c-swatch__chip { background: linear-gradient(90deg, var(--color-viz-1) 0 16.6%, var(--color-viz-2) 0 33.3%, var(--color-viz-3) 0 50%, var(--color-viz-4) 0 66.6%, var(--color-viz-5) 0 83.3%, var(--color-viz-6) 0); }
+  .c-swatch--viz .c-swatch__chip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .c-swatch--viz .c-swatch__chip > span:nth-child(1) { background-color: var(--color-viz-1); }
+  .c-swatch--viz .c-swatch__chip > span:nth-child(2) { background-color: var(--color-viz-2); }
+  .c-swatch--viz .c-swatch__chip > span:nth-child(3) { background-color: var(--color-viz-3); }
+  .c-swatch--viz .c-swatch__chip > span:nth-child(4) { background-color: var(--color-viz-4); }
+  .c-swatch--viz .c-swatch__chip > span:nth-child(5) { background-color: var(--color-viz-5); }
+  .c-swatch--viz .c-swatch__chip > span:nth-child(6) { background-color: var(--color-viz-6); }
 
   /* Type specimen */
   .c-specimen { display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-2) var(--space-4); align-items: baseline; }

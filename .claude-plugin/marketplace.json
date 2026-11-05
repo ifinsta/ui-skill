@@ -7,7 +7,7 @@
     {
       "name": "ui-skill",
       "source": "./",
-      "description": "Human-first design across web, mobile, apps, editorial and print; authentic imagery, emotionally intelligent content, human-review contracts, accessibility and production gates."
+      "description": "Human-first design across web, mobile, apps, editorial and print; authentic imagery, emotionally intelligent content, human-review contracts, accessibility and production gates. Gradient-free visual discipline enforced by CSS, SVG and JS checks."
     }
   ]
 }

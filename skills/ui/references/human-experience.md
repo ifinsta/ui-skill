@@ -39,6 +39,15 @@ content/risk decisions and asset provenance exist; (b) use a human reviewer
 to test whether the work *actually* communicates the intended emotion and
 supports the intended outcome. A green CLI cannot certify empathy or taste.
 
+## Emotional expression without colour ramps
+
+Human-centred design relies on actual context, respectful language,
+honest outcomes, authentic images, confident typography and
+purposeful solid colour. Gradient glows cannot substitute for
+meaning or trust. Follow `flat-visual-design.md` and
+`scripts/gradient_gate.py` for the mandatory flat-colour standard.
+A human reviewer also inspects image and print proofs.
+
 ## Evaluate the actual moments
 
 | Moment | Person's question | What the design must do |

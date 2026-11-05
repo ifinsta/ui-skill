@@ -43,17 +43,8 @@
     will-change: transform;
   }
   .c-tilt.is-tilting { transition-duration: var(--duration-fast); }
-  .c-tilt__shine {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(circle at var(--mx) var(--my), color-mix(in srgb, var(--color-bg-surface) 45%, transparent), transparent 55%);
-    mix-blend-mode: soft-light;
-    opacity: 0;
-    transition: opacity var(--duration-base) var(--ease-standard);
-  }
-  .c-tilt.is-tilting .c-tilt__shine { opacity: 1; }
+  /* A 3D tilt communicates depth without simulated lighting or gradients. */
+  .c-tilt__shine { display: none; }
   .c-tilt__float { transform: translateZ(40px); }
 
   /* ---- Flip card: a real button flips; both faces stay in the a11y tree
@@ -108,9 +99,7 @@
     position: relative;
     border: var(--border-width) solid var(--color-border-default);
     border-radius: var(--radius-md);
-    background:
-      radial-gradient(80% 80% at 50% 30%, var(--color-bg-accent-wash), transparent 70%),
-      var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     overflow: hidden;
     aspect-ratio: 16 / 10;
     touch-action: none;
@@ -122,7 +111,7 @@
   .c-canvas-stage__fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space-6); text-align: center; color: var(--color-fg-muted); }
 
   /* ---- Marquee (logo cloud). Pauses on hover/focus; stops when reduced. ---- */
-  .c-marquee { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); } /* literal: mask */
+  .c-marquee { overflow: hidden; }
   .c-marquee__track { display: flex; gap: var(--space-12); inline-size: max-content; animation: c-marquee 36s linear infinite; }
   .c-marquee:hover .c-marquee__track, .c-marquee:focus-within .c-marquee__track { animation-play-state: paused; }
   @keyframes c-marquee { to { translate: -50% 0; } }

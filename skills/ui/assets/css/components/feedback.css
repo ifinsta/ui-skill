@@ -191,11 +191,9 @@
     block-size: var(--skeleton-h, 0.875rem);
     inline-size: var(--skeleton-w, 100%);
     border-radius: var(--radius-xs);
-    /* Tinted from ink, so it reads as a soft shape on any surface in any theme. */
-    background:
-      linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-fg-default) 6%, transparent), transparent) 0 0 / 40% 100% no-repeat,
-      color-mix(in srgb, var(--color-fg-default) 8%, transparent);
-    animation: c-shimmer 1.6s linear infinite;
+    /* A solid, gently pulsing surface. No moving colour bands. */
+    background-color: color-mix(in srgb, var(--color-fg-default) 8%, transparent);
+    animation: c-pulse 1.6s ease-in-out infinite;
   }
   .c-skeleton--short { --skeleton-w: 60%; }
   .c-skeleton--circle { --skeleton-h: 2.25rem; --skeleton-w: 2.25rem; border-radius: var(--radius-round); }
@@ -217,7 +215,6 @@
 
   @keyframes c-pulse { 50% { opacity: 0.35; } }
   @keyframes c-indeterminate { from { translate: -100% 0; } to { translate: 300% 0; } }
-  @keyframes c-shimmer { from { background-position: -40% 0, 0 0; } to { background-position: 140% 0, 0 0; } }
   @keyframes c-toast-in { from { opacity: 0; translate: 0 var(--motion-distance); scale: 0.98; } }
   @keyframes c-toast-out { to { opacity: 0; translate: 0 calc(var(--motion-distance) / 2); } }
   @media (prefers-reduced-motion: reduce) {

@@ -7,6 +7,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: CSS architecture, HTML accessibility and contrast
         run: python3 skills/ui/scripts/check.py
+      - name: Reject gradients in shipped design sources
+        run: python3 skills/ui/scripts/gradient_gate.py --json dist/no-gradients-report.json
+      - name: No-gradients regression tests
+        run: python3 -m unittest discover -s skills/ui/tests -p 'test_gradient_gate.py' -v
       - name: Human-experience briefs cover all examples
         run: python3 skills/ui/scripts/human_check.py --root skills/ui --check-examples --json dist/human-experience.json
       - name: Human gate regression suite

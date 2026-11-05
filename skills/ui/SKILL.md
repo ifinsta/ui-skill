@@ -1,6 +1,6 @@
 ---
 name: ui
-description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, agentic platforms (agent runs, tool calls, approvals), motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art, print media, editorial layouts, brochures, newsletters, stationery, packaging planning, prepress validation, human-centred design, human photography, emotional design, trustworthy content, and compassionate interface language. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, fifteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "mobile", "app", "touch", "bottom sheet", "seed colour", "dynamic colour", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "agent", "agentic", "AI agent", "tool calls", "approval", "human in the loop", "illustration", "empty state", "looks dull", "polish", "human feel", "human-centred", "human-centered", "authentic", "emotion", "empathetic", "storytelling", "photography", "editorial voice", "trustworthy".
+description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, agentic platforms (agent runs, tool calls, approvals), motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art, print media, editorial layouts, brochures, newsletters, stationery, packaging planning, prepress validation, human-centred design, human photography, emotional design, trustworthy content, and compassionate interface language, flat visual design, no gradients, and expressive solid-colour composition. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, fifteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "mobile", "app", "touch", "bottom sheet", "seed colour", "dynamic colour", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "agent", "agentic", "AI agent", "tool calls", "approval", "human in the loop", "illustration", "empty state", "looks dull", "polish", "human feel", "human-centred", "human-centered", "authentic", "emotion", "empathetic", "storytelling", "photography", "editorial voice", "trustworthy".
 ---
 
 # UI: one system for every surface
@@ -10,6 +10,20 @@ legible, accessible, themeable and maintainable**, on the web, in diagrams, in t
 It carries its own kit (`assets/`), worked examples (`examples/`), deep guides
 (`references/`) and gates (`scripts/`). Everything is plain HTML, CSS, SVG and a
 little JavaScript: **no third-party code, fonts, CDNs or build step.**
+
+## Non-negotiable visual direction: absolutely no gradients
+
+The visual identity uses **solid brand colours**, intentional hierarchy,
+authentic photography where relevant, bold typography, crisp vector
+shapes and deliberate whitespace. Never add linear, radial, conic,
+repeating, Canvas or SVG colour gradients anywhere in mobile, web,
+diagrams, charts, animation, editorials, print, packaging or posters.
+This includes gradient-based masks, shimmer bands and monochrome fades.
+Do not quietly reintroduce them as "depth", "shine", "lighting", "premium"
+or "polish". Run `scripts/gradient_gate.py` and follow
+`references/flat-visual-design.md`. This is a **hard gate**, not a
+stylistic suggestion. Natural light variation in photography is
+not a constructed gradient; artificial image overlays remain prohibited.
 
 ## Non-negotiable foundation: the human experience
 
@@ -78,7 +92,10 @@ and human-context gates, and obtain human review before release.
 7. **Run the gates.** `python3 scripts/check.py` (CSS architecture, HTML
    accessibility, the class contract, contrast in every theme x brand). It must
    pass. Then tab through the page.
-8. **Run the human design gate** on the completed brief:
+8. **Enforce the flat-colour gate.** Run
+   `python3 scripts/gradient_gate.py`. Check all print/mobile proofs
+   visually for gradient effects baked into images or PDFs.
+9. **Run the human design gate** on the completed brief:
    `python3 scripts/human_check.py --catalog human/designs.json --root . --check-examples`
    for this kit, or pass your own catalogue and root. Review the emotional
    arc, content and image rights against the actual experience with a real
@@ -97,9 +114,10 @@ and human-context gates, and obtain human review before release.
    edges, focus rings and chart marks) in every theme and brand.
 3. **Hairlines, not heavy lines.** Every edge is 1 px. Cards use
    `--color-border-default`; controls use `--color-border-strong` (3:1).
-4. **Flat in-flow surfaces.** Depth comes from white-on-grey and hairlines.
-   Only floating layers (menus, dialogs, toasts) cast the one overlay shadow;
-   focus uses the halo. No decorative shadows, glows or gradients on cards.
+4. **Flat surfaces, everywhere.** Depth comes from hierarchy, solid
+   colour fields, typography, clean boundaries and whitespace. Only
+   floating layers (menus, dialogs, toasts) use the overlay shadow;
+   focus keeps its halo. No decorative colour transitions anywhere.
 5. **One grouped surface per section, hairline rows inside, never a card in a
    card.** Several figures share one stat strip. On phones, panels dissolve
    into one continuous surface.
@@ -153,6 +171,13 @@ and human-context gates, and obtain human review before release.
     documentary people imagery only when it adds meaning, with permission and
     provenance. Never simulate trust with fake people or promises. A structural
     brief gate is required; a human reviewer owns final emotional assessment.
+19. **Strict no-gradient rule.** No gradient function in CSS, SVG,
+    JS/Canvas, photo overlays, print artwork, charts, masks, shimmers,
+    lighting or illustrations. A source violation fails CI; an authored
+    gradient baked into raster art fails the manual design review.
+    Replace with authentic photography, solid brand blocks, flat
+    vectors, discrete data colours or typography. See
+    `references/flat-visual-design.md`.
 
 Screen rules about interactive accents, density and SVG pattern art do not
 override human-centred expression in intentional editorial or print work.
@@ -186,6 +211,7 @@ human/
   review-rubric.md      six-dimension human review and approval gate
 scripts/
   human_check.py        structural human-context/rights/review evidence gate
+  gradient_gate.py       rejects gradients in shipped CSS/JS/SVG/HTML
   check.py              the gate: CSS + HTML + contrast
   contrast.py           WCAG + APCA, every theme x brand, or two colours ad hoc
   shots.py              render pages x themes x widths with headless Chrome
