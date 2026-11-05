@@ -1,0 +1,159 @@
+/* Print is a separate surface. Native mm geometry, shared semantic intent.
+   The print package deliberately does not inherit UI app @media print rules. */
+@page print-a4 { size: 216mm 303mm; margin: 0; }
+@page print-a5 { size: 154mm 216mm; margin: 0; }
+@page print-a3 { size: 303mm 426mm; margin: 0; }
+@page print-letter { size: 221.9mm 285.4mm; margin: 0; }
+@page print-card { size: 96mm 56mm; margin: 0; }
+@page print-certificate { size: 303mm 216mm; margin: 0; }
+@page print-ticket { size: 156mm 76mm; margin: 0; }
+@page print-receipt { size: 80mm 200mm; margin: 0; }
+
+:root {
+  color-scheme: light;
+  --print-brand: #1A56DB;
+  --print-ink: #16243a;
+  --print-muted: #56667e;
+  --print-paper: #fff;
+  --print-pale: #eef3ff;
+  --print-line: #cbd8eb;
+  --print-dark: #103477;
+  font-family: Arial, Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+html { margin: 0; padding: 0; }
+body { margin: 0; color: var(--print-ink); background: #edf0f5; }
+a { color: inherit; }
+.c-print-skip {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+.c-print-skip:focus {
+  position: static; width: auto; height: auto; margin: 0; padding: 8px;
+  clip: auto; display: block; color: var(--print-ink); background: var(--print-paper);
+}
+.c-print-sheet {
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
+  width: 216mm;
+  height: 303mm;
+  overflow: hidden;
+  background: var(--print-paper);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  break-after: page;
+}
+.c-print-sheet--a4 { page: print-a4; width: 216mm; height: 303mm; }
+.c-print-sheet--a5 { page: print-a5; width: 154mm; height: 216mm; }
+.c-print-sheet--a3-poster { page: print-a3; width: 303mm; height: 426mm; }
+.c-print-sheet--us-letter { page: print-letter; width: 221.9mm; height: 285.4mm; }
+.c-print-sheet--business-card { page: print-card; width: 96mm; height: 56mm; }
+.c-print-sheet--certificate { page: print-certificate; width: 303mm; height: 216mm; }
+.c-print-sheet--ticket { page: print-ticket; width: 156mm; height: 76mm; }
+.c-print-sheet--receipt-80 { page: print-receipt; width: 80mm; height: 200mm; }
+.c-print-sheet:last-child { break-after: auto; }
+.c-print-sheet__bleed {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--print-pale);
+}
+.c-print-sheet__trim {
+  position: relative;
+  width: calc(100% - 6mm);
+  height: calc(100% - 6mm);
+  margin: 3mm;
+  padding: 12mm;
+  display: flex;
+  flex-direction: column;
+}
+.c-print-sheet--a5 .c-print-sheet__trim { padding: 10mm; }
+.c-print-sheet--a3-poster .c-print-sheet__trim { padding: 16mm; }
+.c-print-sheet--business-card .c-print-sheet__trim,
+.c-print-sheet--ticket .c-print-sheet__trim { padding: 4mm; }
+.c-print-sheet--receipt-80 .c-print-sheet__trim {
+  width: 100%; height: 100%; margin: 0; padding: 3mm;
+}
+.c-print-sheet--certificate .c-print-sheet__trim { padding: 14mm; }
+.c-print-brand {
+  font-size: 17pt;
+  font-weight: 700;
+  color: var(--print-brand);
+  letter-spacing: -.03em;
+}
+.c-print-brand--small { font-size: 11pt; }
+.c-print-kicker {
+  font-size: 8pt; letter-spacing: .16em; text-transform: uppercase;
+  font-weight: 700; color: var(--print-brand);
+}
+.c-print-title {
+  font-size: 30pt; line-height: 1.08; font-weight: 700;
+  letter-spacing: -.035em; margin: 0;
+}
+.c-print-title--large { font-size: 42pt; }
+.c-print-title--small { font-size: 20pt; }
+.c-print-lede {
+  font-size: 12pt; line-height: 1.5;
+  max-width: 54ch; margin: 0; color: var(--print-muted);
+}
+.c-print-body { font-size: 10pt; line-height: 1.55; margin: 0; }
+.c-print-body + .c-print-body { margin-top: 5mm; }
+.c-print-rule { border: 0; border-top: .3mm solid var(--print-line); margin: 6mm 0; }
+.c-print-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8mm; }
+.c-print-meta__item { font-size: 8pt; color: var(--print-muted); }
+.c-print-spacer { flex: 1; }
+.c-print-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: .3mm solid var(--print-line);
+  padding-top: 3mm; color: var(--print-muted); font-size: 8pt;
+}
+.c-print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
+.c-print-grid--three { grid-template-columns: repeat(3,1fr); gap: 5mm; }
+.c-print-panel { border-top: 1.3mm solid var(--print-brand); padding-top: 4mm; }
+.c-print-panel__title { margin: 0 0 3mm; font-size: 15pt; line-height: 1.2; }
+.c-print-panel__body { margin: 0; font-size: 9.5pt; line-height: 1.55; }
+.c-print-stat { border-top: .3mm solid var(--print-line); padding-top: 4mm; }
+.c-print-stat__value { display: block; font-size: 27pt; font-weight: 700; color: var(--print-dark); }
+.c-print-stat__label { font-size: 8.5pt; color: var(--print-muted); }
+.c-print-feature {
+  padding: 8mm;
+  background: var(--print-pale);
+  border-left: 1.5mm solid var(--print-brand);
+}
+.c-print-feature__quote { font-size: 17pt; line-height: 1.3; margin: 0 0 4mm; }
+.c-print-feature__credit { font-size: 8.5pt; margin: 0; color: var(--print-muted); }
+.c-print-art {
+  display: block; width: 100%; height: auto; max-height: 95mm;
+}
+.c-print-art__blue { fill: var(--print-brand); }
+.c-print-art__navy { fill: var(--print-dark); }
+.c-print-art__pale { fill: var(--print-pale); }
+.c-print-art__stroke { fill: none; stroke: var(--print-brand); stroke-width: 3; }
+.c-print-art__line { fill: none; stroke: var(--print-dark); stroke-width: 1.5; }
+.c-print-art__white { fill: var(--print-paper); }
+.c-print-cover-art { display: flex; align-items: center; justify-content: center; flex: 1; }
+.c-print-cover-art .c-print-art { max-height: 115mm; }
+.c-print-band { position: absolute; inset: 0 0 auto; height: 12mm; background: var(--print-brand); }
+.c-print-band--bottom { inset: auto 0 0; height: 7mm; }
+.c-print-poster-title { font-size: 67pt; line-height: .99; margin: 5mm 0 0; letter-spacing: -.05em; }
+.c-print-poster-copy { font-size: 20pt; line-height: 1.35; max-width: 25ch; }
+.c-print-card-row { display: flex; justify-content: space-between; align-items: start; gap: 4mm; }
+.c-print-card-name { font-weight: 700; font-size: 14pt; line-height: 1.12; margin: 0; }
+.c-print-card-title { font-size: 8pt; margin: 2mm 0 0; color: var(--print-muted); }
+.c-print-card-contact { font-size: 8pt; line-height: 1.45; margin: 0; }
+.c-print-certificate { text-align: center; align-items: center; justify-content: center; }
+.c-print-certificate__label { font-size: 10pt; letter-spacing: .15em; text-transform: uppercase; color: var(--print-brand); }
+.c-print-certificate__name { font-size: 36pt; margin: 12mm 0 7mm; }
+.c-print-certificate__caption { font-size: 12pt; max-width: 54ch; line-height: 1.5; }
+.c-print-signature { border-top: .3mm solid var(--print-muted); width: 55mm; padding-top: 3mm; font-size: 9pt; }
+.c-print-sheet--a5 .c-print-title { font-size: 24pt; }
+@media screen {
+  body { padding: 24px; }
+  .c-print-sheet { margin: 0 auto 24px; box-shadow: 0 9px 34px #16243a29; }
+}
+@media print {
+  .c-print-skip { display: none; }
+  html, body { width: auto; height: auto; margin: 0; padding: 0; background: var(--print-paper); }
+  .c-print-sheet { margin: 0; box-shadow: none; }
+}

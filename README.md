@@ -5,7 +5,7 @@ accessible, responsive, themeable, compact where density matters, and
 maintainable**, across every surface:
 web apps and dashboards, checkouts and sign-in, marketing and docs sites,
 diagrams and charts, terminal and CLI output, voice assistants and dictation, agentic platforms,
-motion graphics and 3D.
+motion graphics and 3D, and professional editorial / print production.
 
 It ships as an agent skill (`skills/ui/SKILL.md`) with everything it needs:
 deep reference guides, a zero-dependency CSS kit, original icons and generative
@@ -48,7 +48,9 @@ skills/ui/
                            docs, diagrams, terminal, motion, 3d, states, assistant, console,
                            mobile, agent,
                            cli/demo.py
+  print/                   physical page presets, editorial guides, templates and print CSS
   scripts/                 check.py, contrast.py, shots.py, art.py, bundle.py, new_component.py
+                           print_export.py, print_preflight.py, print_proof.py
 ```
 
 ## Install
@@ -85,6 +87,20 @@ python3 -m http.server -d skills/ui 8000
 
 Open <http://localhost:8000/examples/>. Switch themes from the picker, shrink
 the window to phone width, tab through the pages.
+
+## Print media
+
+Print is a native surface, not merely the browser's print button. See
+[print/README.md](skills/ui/print/README.md) for newsletters, brochures, business
+cards, posters, certificates, physical bleed/trim specifications, production
+geometry validation, and PDF/X boundaries.
+
+```bash
+python3 -m pip install 'PyMuPDF>=1.24,<2'
+python3 skills/ui/scripts/print_export.py skills/ui/print/examples/newsletter.html --preset a4 --mode press --marks --out newsletter.pdf
+python3 skills/ui/scripts/print_preflight.py newsletter.pdf --preset a4 --mode press
+python3 skills/ui/scripts/print_proof.py newsletter.pdf --out-dir proofs --guides
+```
 
 ## Gates
 

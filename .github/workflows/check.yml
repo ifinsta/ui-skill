@@ -13,3 +13,18 @@ jobs:
         run: |
           python3 skills/ui/examples/cli/demo.py list --json > /dev/null
           NO_COLOR=1 python3 skills/ui/examples/cli/demo.py status || test $? -eq 1
+
+  print:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install print inspection runtime
+        run: python3 -m pip install 'PyMuPDF>=1.24,<2'
+      - name: Print geometry and source contract tests
+        run: python3 -m unittest discover -s skills/ui/print/tests -p 'test_print.py' -v
+      - name: Confirm Chrome is available
+        run: command -v google-chrome || command -v google-chrome-stable || command -v chromium
+      - name: Print browser/PDF production smoke tests
+        env:
+          RUN_PRINT_RENDER: '1'
+        run: python3 -m unittest discover -s skills/ui/print/tests -p 'test_render.py' -v
