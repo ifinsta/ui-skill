@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "units": "mm",
+  "presets": {
+    "a4": {"trim": [210, 297], "bleed": 3, "safe": 12, "page": "print-a4"},
+    "a5": {"trim": [148, 210], "bleed": 3, "safe": 10, "page": "print-a5"},
+    "a3-poster": {"trim": [297, 420], "bleed": 3, "safe": 16, "page": "print-a3"},
+    "us-letter": {"trim": [215.9, 279.4], "bleed": 3, "safe": 12, "page": "print-letter"},
+    "business-card": {"trim": [90, 50], "bleed": 3, "safe": 4, "page": "print-card"},
+    "certificate": {"trim": [297, 210], "bleed": 3, "safe": 14, "page": "print-certificate"},
+    "ticket": {"trim": [150, 70], "bleed": 3, "safe": 5, "page": "print-ticket"},
+    "receipt-80": {"trim": [80, 200], "bleed": 0, "safe": 3, "page": "print-receipt"}
+  }
+}

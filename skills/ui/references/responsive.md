@@ -105,9 +105,11 @@ do not zoom (`.c-input` handles it).
 
 ## Print
 
-`base.css` prints ink on paper, hides navigation and art, and appends URLs to
-external links. Receipts, invoices and docs should print cleanly; check with the
-browser's print preview.
+`base.css` is a **plain web-page printing fallback**: it hides navigation and
+decorative web art and exposes external links. Use that for simple receipts,
+invoices and documentation. For designed publications, bleed/trim geometry,
+page sequencing and press-geometry PDF, use `../print/README.md`.
+The separate stylesheet deliberately retains intentional publication artwork.
 
 ## Performance is part of responsive
 

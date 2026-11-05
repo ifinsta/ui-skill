@@ -1,6 +1,6 @@
 ---
 name: ui
-description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, agentic platforms (agent runs, tool calls, approvals), motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, fifteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "mobile", "app", "touch", "bottom sheet", "seed colour", "dynamic colour", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "agent", "agentic", "AI agent", "tool calls", "approval", "human in the loop", "illustration", "empty state", "looks dull", "polish".
+description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, agentic platforms (agent runs, tool calls, approvals), motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art, print media, editorial layouts, brochures, newsletters, stationery, packaging planning, and prepress validation. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, fifteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "mobile", "app", "touch", "bottom sheet", "seed colour", "dynamic colour", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "agent", "agentic", "AI agent", "tool calls", "approval", "human in the loop", "illustration", "empty state", "looks dull", "polish".
 ---
 
 # UI: one system for every surface
@@ -20,6 +20,7 @@ little JavaScript: **no third-party code, fonts, CDNs or build step.**
 | An app screen, dashboard, settings, table | `references/components.md`, `references/ux-patterns.md` | `examples/dashboard.html` |
 | A checkout, payment, sign-in or any single-task flow | `references/ux-patterns.md` (transactional) | `examples/checkout.html`, `examples/signin.html` |
 | A marketing or landing page | `references/ux-patterns.md` (marketing), `references/art.md` | `examples/landing.html` |
+| Print media: newsletters, reports, books, marketing collateral, cards, certificates | `print/README.md`, `print/references/foundations.md` | `print/examples/`, `scripts/print_export.py`, `scripts/print_preflight.py` |
 | Docs or long-form reading | `references/foundations.md` (type) | `examples/docs.html` |
 | Empty, loading, error, success states | `references/ux-patterns.md` (states) | `examples/states.html` |
 | A diagram or chart | `references/diagrams.md` | `examples/diagrams.html`, the chart in `dashboard.html` |
@@ -157,12 +158,23 @@ scripts/
 
 Preview: `python3 -m http.server -d <skill dir>` then open `/examples/`.
 
+## Print is a separate physical surface
+
+For publications, physical collateral and printer handoff, use `print/README.md`.
+Select trim, bleed, safe margin and finishing *before* layout.
+Use `print/assets/print.css` and `print/presets.json`; render proof and
+press-geometry PDFs with `scripts/print_export.py`, inspect using
+`scripts/print_proof.py`, and check using `scripts/print_preflight.py`.
+The generated press PDF is **not** PDF/X, CMYK conversion, output-intent
+certification or accessible tagged PDF; those require separate verified gates.
+Do not apply interactive accent and art-hiding rules to editorial publications.
+
 ## When the project is not a web page
 
 - **Terminal**: there is no CSS. Apply the same ideas with ANSI: semantic roles
   not raw colours, a word and a symbol for every status, `NO_COLOR`, TTY
   detection, stdout for data and stderr for chatter. `references/terminal.md`.
-- **Native, email, PDF, slides**: carry the tokens across (same colours, scale,
+- **Native, email, slides**: carry the tokens across (same colours, scale,
   radii, spacing) and the same rules; the kit's CSS is the reference
   implementation.
 - **Another CSS stack** (Tailwind, CSS-in-JS, a framework's components): map
