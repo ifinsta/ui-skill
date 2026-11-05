@@ -100,6 +100,7 @@ python3 -m pip install 'PyMuPDF>=1.24,<2'
 python3 skills/ui/scripts/print_export.py skills/ui/print/examples/newsletter.html --preset a4 --mode press --marks --out newsletter.pdf
 python3 skills/ui/scripts/print_preflight.py newsletter.pdf --preset a4 --mode press
 python3 skills/ui/scripts/print_proof.py newsletter.pdf --out-dir proofs --guides
+python3 skills/ui/scripts/print_verify.py --out-dir dist/print --strict-images
 ```
 
 ## Gates

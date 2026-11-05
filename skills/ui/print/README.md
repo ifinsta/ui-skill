@@ -92,3 +92,16 @@ PyMuPDF. CI can be blocked before any step executes when GitHub-hosted runners
 are unavailable; a job with no assigned runner and no steps is *not* evidence
 that code tests passed or failed. In that case run the commands above locally,
 or restore runner provisioning and retry GitHub Actions.
+
+## One-command release verification
+
+```sh
+python3 skills/ui/scripts/print_verify.py --out-dir dist/print --strict-images
+```
+
+This exercises all **11** reference examples, runs unit tests, generates
+press-geometry PDFs, validates page count and print boxes, renders PNG
+proofs and writes `dist/print/verification.json` with per-example outcomes.
+It exits nonzero if any sample fails. It never reports PDF/X certification.
+Use `--list` to enumerate examples, or `--samples newsletter poster` to
+target specific deliverables.

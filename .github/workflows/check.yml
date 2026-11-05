@@ -24,7 +24,12 @@ jobs:
         run: python3 -m unittest discover -s skills/ui/print/tests -p 'test_print.py' -v
       - name: Confirm Chrome is available
         run: command -v google-chrome || command -v google-chrome-stable || command -v chromium
-      - name: Print browser/PDF production smoke tests
-        env:
-          RUN_PRINT_RENDER: '1'
-        run: python3 -m unittest discover -s skills/ui/print/tests -p 'test_render.py' -v
+      - name: Full print release gate (PDF, preflight and rendered proofs)
+        run: python3 skills/ui/scripts/print_verify.py --out-dir dist/print --strict-images
+      - name: Publish proof and preflight evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: print-release-evidence
+          path: dist/print/
+          if-no-files-found: warn
