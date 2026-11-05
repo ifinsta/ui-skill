@@ -24,6 +24,16 @@ gradients baked into raster images or flattened graphics will not be
 caught by the source scanner. Replace them with solid blocks, crisp
 geometry, genuine photography, typography and clean whitespace.
 
+## Native-image review: prevent blurry cropped posters
+
+Read `media-assets.md`. Confirm every card, course hero, poster and
+print layout has an independent source composition with the correct
+native aspect ratio. Reject screenshots or generated wide posters
+enlarged and cropped into small cards. Verify effective photographic
+source detail at the actual display size and DPR; a vector wrapper
+does not upgrade a low-resolution bitmap. Review individual assets,
+not one collage of outputs.
+
 ## 1. Render everything
 
 ```bash

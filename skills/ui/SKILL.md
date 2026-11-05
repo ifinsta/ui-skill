@@ -178,6 +178,13 @@ and human-context gates, and obtain human review before release.
     Replace with authentic photography, solid brand blocks, flat
     vectors, discrete data colours or typography. See
     `references/flat-visual-design.md`.
+20. **Every image is native to its placement.** A thumbnail, hero,
+    social creative, poster, package and print sheet are distinct
+    compositions. Never crop a completed wide design to manufacture a
+    card or enlarge soft embedded photo pixels through an SVG wrapper.
+    Specify source dimensions, aspect ratio, DPR, crop policy and
+    person/image provenance before creating art. Render and inspect
+    each output at its actual size. Follow `references/media-assets.md`.
 
 Screen rules about interactive accents, density and SVG pattern art do not
 override human-centred expression in intentional editorial or print work.

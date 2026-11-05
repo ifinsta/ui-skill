@@ -30,6 +30,15 @@ CSS/SVG/Canvas/JS violations fail the source gate. Human visual review
 must also reject gradients already flattened into photos, raster art
 or exported PDFs. Read `skills/ui/references/flat-visual-design.md`.
 
+## Artwork must be composed for each surface
+
+A 1536×680 course poster is **not** source material for an 8:7
+thumbnail. Each usage receives an independently composed asset
+with its own native dimensions, framing, source-resolution check
+and human-context review. Do not magnify and crop a completed poster,
+or embed blurry photo pixels inside SVG and call them high-resolution.
+See `skills/ui/references/media-assets.md` for the contract and gate.
+
 ## Human experience is mandatory
 
 Every design starts with an audience, a real-world task, an emotional and

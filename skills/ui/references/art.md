@@ -6,6 +6,11 @@ it becomes noise or fabricated emotional proof. Read
 `human-experience.md` and `human-photography.md` before choosing imagery.
 These rules keep it beautiful *and* out of the way.
 
+**Important:** consult `media-assets.md` before creating multiple image
+formats. A finished poster must never be cropped into a thumbnail.
+Independently compose each slot at its own intended ratio and source
+resolution; a vector wrapper cannot sharpen embedded low-detail photography.
+
 ## The rules
 
 1. **Decorative pattern art is decoration.** Mark non-informative ornaments
