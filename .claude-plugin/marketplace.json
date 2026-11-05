@@ -1,11 +1,13 @@
 {
   "name": "ui-skill",
-  "owner": { "name": "UI Skill maintainers" },
+  "owner": {
+    "name": "UI Skill maintainers"
+  },
   "plugins": [
     {
       "name": "ui-skill",
       "source": "./",
-      "description": "Design skill for web, UI/UX, diagrams, terminal, motion and 3D with a zero-dependency themeable kit and quality gates."
+      "description": "Cross-surface skill for web, mobile and professional print/editorial design, with physical page templates, PDF proof/press geometry tooling, accessibility and design quality gates."
     }
   ]
 }
