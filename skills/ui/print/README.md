@@ -45,6 +45,21 @@ profile and PDF/X target. Run a dedicated colour-conversion / PDF/X workflow
 with independently validated tools, and have the printer sign off the proof.
 Never rename a browser PDF to PDF/X or claim that RGB art is CMYK.
 
+## Human-first editorial and print
+
+Start with `../references/human-experience.md` and
+`../references/human-photography.md`. A professional newsletter or company
+profile should tell a story that matters to the reader, using contextually
+grounded photography or art. Real people and real working environments can
+bring editorial pages to life, **when consent and rights are established**.
+Do not add synthetic portraits presented as real customer stories or
+fake human testimonials. When no authentic photography is available, a
+well-composed typography-first publication is preferable to fabricated proof.
+
+Every print design needs a human-experience brief in `../human/designs.json`
+or its own project catalogue; its physical proof and story must receive human
+review before release.
+
 ## Core rules
 
 1. Confirm sheet size, folds, binding, bleed, safe margin, output intent and file format **before layout**.

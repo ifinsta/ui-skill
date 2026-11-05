@@ -1,12 +1,17 @@
 # Art: page art, illustrations, icons and marks
 
-Custom art gives a product a face. Done badly it is noise behind the content.
+Custom art gives a product character. Meaningful human imagery can make
+someone feel seen when it is authentic, relevant and sourced. Done badly
+it becomes noise or fabricated emotional proof. Read
+`human-experience.md` and `human-photography.md` before choosing imagery.
 These rules keep it beautiful *and* out of the way.
 
 ## The rules
 
-1. **Art is decoration.** `aria-hidden="true"`, never the only carrier of
-   meaning, never behind text that needs it.
+1. **Decorative pattern art is decoration.** Mark non-informative ornaments
+   `aria-hidden="true"`. Photographs, meaningful illustrations and diagrams
+   are *content*: give them contextual descriptions, genuine captions,
+   honest sourcing and accessible alternatives.
 2. **Art is themed.** It is tinted by tokens (`--color-art`, `--color-art-soft`,
    `c-illo__*` classes), so every mode and brand recolours it with no extra
    files. Contrast mode and forced colours turn page art off.
@@ -79,8 +84,11 @@ Shipped: `empty`, `search`, `success`, `offline`, `not-found`, `locked`,
 (`c-illo--hero`).
 
 **Style guide for new illustrations**
-- Simple geometric objects in a slight three-quarter or isometric view; no
-  people unless essential (and then abstract, inclusive, not stereotyped).
+- Simple geometric objects in a slight three-quarter or isometric view.
+  Human subjects are welcome **when they explain the task or narrative**;
+  portray people respectfully and without stereotypes. Abstract iconography
+  is not a substitute for documentary portraiture when real human context
+  is vital. Avoid placing people everywhere without purpose.
 - One accent element per illustration: the thing the message is about.
 - Line weight 1.5 at 160×120; round caps and joins; no gradients; no text.
 - A soft ground ellipse anchors the object.
@@ -105,12 +113,21 @@ the three classes, provide a single-colour version for favicons
 
 ## Photography and product shots
 
+Read `human-photography.md` for commissioning, subject agency, rights,
+releases, honest AI-generated-person disclosures and cultural context.
+Photography should never be used as a substitute for a clear product.
+
 - Real, specific, well-lit images over stock. Consistent crop ratios
   (`o-frame`), corner radius `--radius-md` or `--radius-lg`.
 - Product screenshots in both themes, at 1× and 2×, with `width`/`height` set.
 - A screenshot can sit in a hairline frame with the overlay shadow, or tilted
   with `c-tilt` on desktop.
 - Alt text describes what matters in the image, not "screenshot".
+- Use actual people and places only when licensed and responsibly represented.
+  Generated people are **illustrative** and must never be presented as real
+  customers, staff, beneficiaries or testimonials.
+- An image can intentionally carry the story; do not hide it just because
+  page art is hidden in high-contrast or web-print fallback modes.
 
 ## Data art and charts as art
 

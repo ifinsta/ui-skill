@@ -1,19 +1,31 @@
 ---
 name: ui
-description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, agentic platforms (agent runs, tool calls, approvals), motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art, print media, editorial layouts, brochures, newsletters, stationery, packaging planning, and prepress validation. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, fifteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "mobile", "app", "touch", "bottom sheet", "seed colour", "dynamic colour", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "agent", "agentic", "AI agent", "tool calls", "approval", "human in the loop", "illustration", "empty state", "looks dull", "polish".
+description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, agentic platforms (agent runs, tool calls, approvals), motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art, print media, editorial layouts, brochures, newsletters, stationery, packaging planning, prepress validation, human-centred design, human photography, emotional design, trustworthy content, and compassionate interface language. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, fifteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "mobile", "app", "touch", "bottom sheet", "seed colour", "dynamic colour", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "agent", "agentic", "AI agent", "tool calls", "approval", "human in the loop", "illustration", "empty state", "looks dull", "polish", "human feel", "human-centred", "human-centered", "authentic", "emotion", "empathetic", "storytelling", "photography", "editorial voice", "trustworthy".
 ---
 
 # UI: one system for every surface
 
-This skill makes interfaces that are **calm, legible, accessible, themeable and
-maintainable**, on the web, in diagrams, in the terminal, in motion and in 3D.
+This skill makes experiences that are **human-centred, trustworthy, calm,
+legible, accessible, themeable and maintainable**, on the web, in diagrams, in the terminal, in motion and in 3D.
 It carries its own kit (`assets/`), worked examples (`examples/`), deep guides
 (`references/`) and gates (`scripts/`). Everything is plain HTML, CSS, SVG and a
 little JavaScript: **no third-party code, fonts, CDNs or build step.**
 
+## Non-negotiable foundation: the human experience
+
+Before any layout, copy or imagery, read `references/human-experience.md`.
+Create a truthful human-context brief for **every design**, whether it contains
+people or not. State the user's job and circumstances, intended emotional
+experience, constraints, truthful recovery, and whether human imagery genuinely
+serves the story. Run `scripts/human_check.py` on its brief; a screenshot
+without human context is incomplete. Do not fabricate real customers, research,
+reviews, permissions, photographs or approval. Agents prepare drafts; humans
+must sign off release reviews. See `human/README.md` and
+`human/review-rubric.md`.
+
 ## Start here: pick the surface, read its guide
 
-| You are making | Read first | Then look at |
+| You are making | Read first (after human-experience.md) | Then look at |
 |---|---|---|
 | A mobile app, touch-first screens, installable web app, seed-colour theming | `references/feel.md` | `examples/mobile.html` |
 | A console, admin, back office, trading, monitoring or any data-dense tool | `references/density.md` | `examples/console.html` |
@@ -34,33 +46,43 @@ little JavaScript: **no third-party code, fonts, CDNs or build step.**
 | CSS structure, naming, adding components | `references/architecture.md` | `assets/css/` |
 | Accessibility or responsive review | `references/accessibility.md`, `references/responsive.md` | `references/review.md` |
 
-Always finish with `references/review.md`: render, look, run the gates.
+Always finish with `references/review.md`: render, look, run the technical
+and human-context gates, and obtain human review before release.
 
 ## How to work
 
-0. **Choose the density for the platform** (`references/density.md`):
+0. **Write the human-experience brief first.** Who is this for, what is
+   happening in their world, what could go wrong, what must they understand
+   and feel? Choose meaningful (or no) human imagery with an explicit
+   reason and source/rights record. See `human/README.md`.
+1. **Choose the density for the platform** (`references/density.md`):
    compact for data-dense tools, default for everyday apps, comfortable for
    public and transactional pages. Set `data-density` once and let people
    change it.
-1. **Find what exists.** If the project already has tokens or a stylesheet,
+2. **Find what exists.** If the project already has tokens or a stylesheet,
    follow them and bring them up to these rules; do not fork a second system.
    If it has nothing, vendor `assets/` into the project (see
    `examples/docs.html` for the three lines that load it).
-2. **Design the content before the chrome.** What is the one thing this screen
+3. **Design the content before the chrome.** What is the one thing this screen
    is for? What is the one primary action? What does it say when empty, loading,
    failed, and done? Write the words first (`references/ux-patterns.md`).
-3. **Compose from the kit.** Layout objects (`o-*`) for structure, components
+4. **Compose from the kit.** Layout objects (`o-*`) for structure, components
    (`c-*`) for things, utilities (`u-*`) sparingly. Reuse a class before adding
    one. A new component follows `references/architecture.md` and starts from
    `scripts/new_component.py`.
-4. **Anticipate every theme and size from the start**, not at the end: light,
+5. **Anticipate every theme and size from the start**, not at the end: light,
    dark, dim, high contrast, forced colours, a 320 px phone, 200% zoom, a
    keyboard, a screen reader, reduced motion, right-to-left.
-5. **Look at it.** `scripts/shots.py` renders every page in every theme and
+6. **Look at it.** `scripts/shots.py` renders every page in every theme and
    width. Read the images. Fix what looks heavy, flat, cramped or off.
-6. **Run the gates.** `python3 scripts/check.py` (CSS architecture, HTML
+7. **Run the gates.** `python3 scripts/check.py` (CSS architecture, HTML
    accessibility, the class contract, contrast in every theme x brand). It must
    pass. Then tab through the page.
+8. **Run the human design gate** on the completed brief:
+   `python3 scripts/human_check.py --catalog human/designs.json --root . --check-examples`
+   for this kit, or pass your own catalogue and root. Review the emotional
+   arc, content and image rights against the actual experience with a real
+   person. A release cannot count an agent's opinion as human sign-off.
 
 ## The rules (the look and the discipline)
 
@@ -103,9 +125,11 @@ Always finish with `references/review.md`: render, look, run the gates.
 13. **Motion explains change** and uses the motion tokens: transform and opacity,
     under 300 ms for anything a person triggers, nothing that loops past five
     seconds without a pause control. Reduced motion keeps meaning, drops travel.
-14. **Art is decoration**: tinted by `--color-art`, `aria-hidden`, off in
-    contrast mode, never behind text that needs it. Illustrations are inline SVG
-    with `c-illo__*` classes so they follow the theme.
+14. **Decorative pattern art is decoration**, tinted by `--color-art` and
+    hidden from assistive technology. Human photography, meaningful illustrations
+    and charts are **content**, not decoration: choose them for a real human
+    reason, provide relevant descriptions/captions and record rights. Never
+    hide meaningful imagery simply because it appears in print.
 15. **Density matches the platform.** Data-dense tools are compact by default:
     13 px text, 28 px controls and rows, tight gaps, 15+ rows and the selected
     record on one screen, priority columns that step aside instead of
@@ -123,6 +147,15 @@ Always finish with `references/review.md`: render, look, run the gates.
     `!important` and specificity battles are unnecessary. No third-party
     requests of any kind; a strict CSP (`default-src 'self'`) must hold: no
     inline `<style>`, `<script>` or `style=""`.
+18. **Design for human connection on every surface.** Start with the actual
+    person, task, context and consequences. Use truthful, respectful language,
+    accessible recovery, agency and appropriate emotional expression. Choose
+    documentary people imagery only when it adds meaning, with permission and
+    provenance. Never simulate trust with fake people or promises. A structural
+    brief gate is required; a human reviewer owns final emotional assessment.
+
+Screen rules about interactive accents, density and SVG pattern art do not
+override human-centred expression in intentional editorial or print work.
 
 ## The kit at a glance
 
@@ -147,7 +180,12 @@ assets/
                         constellation horizon (scripts/art.py)
   art/illustrations/    empty search success offline not-found locked layers
 examples/               fifteen pages: one per use case (serve, do not open as file)
+human/
+  designs.json          human-context briefs for all repo examples (drafts)
+  templates/brief.json  starting contract for new work
+  review-rubric.md      six-dimension human review and approval gate
 scripts/
+  human_check.py        structural human-context/rights/review evidence gate
   check.py              the gate: CSS + HTML + contrast
   contrast.py           WCAG + APCA, every theme x brand, or two colours ad hoc
   shots.py              render pages x themes x widths with headless Chrome
@@ -157,6 +195,14 @@ scripts/
 ```
 
 Preview: `python3 -m http.server -d <skill dir>` then open `/examples/`.
+
+## Human expression is not a CSS feel
+
+`references/feel.md` describes materials like glass and tonal surfaces;
+`references/human-experience.md` describes real people, emotional context,
+honest content, trust and visual storytelling. Both apply across the kit.
+Human connection can mean natural photography in a newsletter, or simply
+accurate pending-payment feedback in a finance console.
 
 ## Print is a separate physical surface
 

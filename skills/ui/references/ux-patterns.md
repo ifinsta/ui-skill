@@ -130,6 +130,10 @@ others they use), **Doherty** (respond in under 400 ms or show progress),
 
 ## Writing for interfaces
 
+Apply `content-and-voice.md` and `emotional-design.md` to every state:
+the objective is truthful clarity and dignity, not an artificially cheerful
+tone. Trust is earned by accuracy, recovery and informed agency.
+
 - **Plain, short, specific.** "Payouts arrive in 1 to 2 working days" beats
   "Funds will be disbursed in accordance with the payout schedule".
 - Sentence case. No ALL CAPS sentences. No exclamation marks in errors.

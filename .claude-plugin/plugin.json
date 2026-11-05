@@ -1,7 +1,7 @@
 {
   "name": "ui-skill",
-  "version": "1.1.0",
-  "description": "Cross-surface design skill for web, mobile, editorial and professional print media, diagrams, terminal, motion and 3D. Includes zero-dependency UI kit, physical print presets, templates, PDF export, structural preflight, original art and accessibility/contrast gates.",
+  "version": "1.2.0",
+  "description": "Human-centred cross-surface design skill for web, Android, editorial and print, diagrams and agents. Includes emotional design, authentic human photography guidelines, truthful UX language, review contracts, optional print preflight, and technical/aesthetic quality gates.",
   "keywords": [
     "design",
     "ui",
@@ -22,6 +22,15 @@
     "brochure",
     "pdf",
     "prepress",
-    "packaging"
+    "packaging",
+    "human-centered",
+    "human-centred",
+    "human-feel",
+    "emotional-design",
+    "photography",
+    "human-experience",
+    "editorial-voice",
+    "storytelling",
+    "trustworthy-ux"
   ]
 }
