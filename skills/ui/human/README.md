@@ -19,6 +19,14 @@ a requirement to display faces on every screen.
 6. Request an actual human review against `review-rubric.md`.
 7. Run the structural gate and fix failures before release.
 
+## Worked human-first patterns
+
+Read `examples/practical-patterns.md` for case studies covering uncertain
+payments, learner feedback, ISP incidents, agent approvals, human editorial
+storytelling and CLI errors. These show how "human feel" changes actual
+content and recovery decisions across surfaces, rather than adding
+decorative people to every screen.
+
 ## How to run
 
 ```sh
@@ -55,7 +63,9 @@ A real product release must run both structural checks and human review.
 - `review`: unreviewed/agent-reviewed/human-approved with accountable details
 
 Because a style guide can never prove empathy by itself, validation reports
-explicitly distinguish `structure_valid` from `human_approved`.
+explicitly distinguish `structure_valid` from `human_approved`
+and `release_valid`. In release mode, an otherwise complete brief can remain
+`structure_valid=true` while `release_valid=false` because review is pending.
 
 **Do not store personal releases, sensitive interview details or private
 user records in a public source tree.** Store opaque internal evidence

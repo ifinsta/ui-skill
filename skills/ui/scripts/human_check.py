@@ -53,6 +53,7 @@ def validate_catalog(data, root, release=False, check_examples=False):
               "errors": [], "warnings": [], "structure_valid": False,
               "release_valid": False}
     errors, warnings = report["errors"], report["warnings"]
+    release_errors = []
 
     if not isinstance(data, dict) or data.get("schema_version") != 1:
         errors.append("catalog: schema_version must be 1")
@@ -145,7 +146,7 @@ def validate_catalog(data, root, release=False, check_examples=False):
             if source == "generated" and not meaningful(asset.get("synthetic_disclosure"), 12):
                 errors.append(f"{where}: synthetic person/image must have a clear disclosure")
             if release and asset.get("real_people") and asset.get("consent_decision") == "unverified":
-                errors.append(f"{where}: real-person consent/release decision remains unverified")
+                release_errors.append(f"{where}: real-person consent/release decision remains unverified")
 
         evidence = entry.get("evidence", {})
         research_status = evidence.get("research_status")
@@ -190,7 +191,7 @@ def validate_catalog(data, root, release=False, check_examples=False):
                 errors.append(f"{label}: human-approved design requires visual/source proof references")
 
         if release and status != "human-approved":
-            errors.append(f"{label}: human sign-off required before release")
+            release_errors.append(f"{label}: human sign-off required before release")
 
         if status in {"pending", "agent-reviewed"}:
             warnings.append(f"{label}: human review pending; this does not pass release")
@@ -210,6 +211,8 @@ def validate_catalog(data, root, release=False, check_examples=False):
                 errors.append(f"{extra}: stale catalog entry (example not present)")
 
     report["structure_valid"] = not errors
+    if release:
+        errors.extend(release_errors)
     report["release_valid"] = not errors and report["human_approved"] == report["checked"]
     return report
 

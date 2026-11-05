@@ -38,6 +38,8 @@ class HumanGateTests(unittest.TestCase):
     def test_release_fails_without_actual_recorded_human_review(self):
         result = self.check(release=True)
         self.assertTrue(any("human sign-off" in issue for issue in result["errors"]))
+        self.assertTrue(result["structure_valid"], "A pending human review must not invalidate a sound brief")
+        self.assertFalse(result["release_valid"])
 
     def test_release_accepts_complete_recorded_evidence(self):
         design = self.brief["designs"][0]
