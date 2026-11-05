@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "designs": [
+    {
+      "path": "examples/sample.html",
+      "surface": "transactional",
+      "audience": {
+        "who": "A person completing a purchase on a shared Android phone",
+        "job": "Pay for a confirmed item without accidental duplicate charges",
+        "constraints": "Limited connectivity, shared device, possible interruption"
+      },
+      "situation": {
+        "where": "On a mobile device at a merchant counter",
+        "stakes": "high",
+        "initial_uncertainty": "Unsure whether an interrupted payment has completed"
+      },
+      "intent": {
+        "primary_action": "Check payment status before trying again",
+        "desired_feeling": "Clear about the actual state and in control",
+        "avoid_feeling": "Blamed, pressured or falsely assured of payment"
+      },
+      "content": {
+        "first_use": "Show the merchant, amount and what the payment is for",
+        "waiting": "Explain the payment may still be processing without inventing a duration",
+        "failure_recovery": "Preserve the reference and provide a safe status check before retry",
+        "success": "Display the confirmed outcome and a reference only after verification"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "Payment status and safe recovery matter more than decorative faces or stock imagery",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Never say funds moved until the provider confirms final state",
+        "privacy": "Only show essential transaction data on shared devices",
+        "uncertainty": "Maintain a distinct pending state until a final provider response is known"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    }
+  ]
+}

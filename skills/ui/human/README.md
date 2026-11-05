@@ -1,0 +1,62 @@
+# Human experience is a required design contract
+
+This directory implements the foundational human-experience discipline in
+`../references/human-experience.md`. It is not another CSS appearance or
+a requirement to display faces on every screen.
+
+## For every new design
+
+1. Copy `templates/brief.json` and replace **every** illustrative value.
+2. Write the human's actual job, real-world context, emotional risks and
+   intended outcome before starting visual composition.
+3. Decide if the design needs human photography; record the reason.
+   Meaningful people imagery requires provenance and an appropriate
+   rights/consent decision. Never invent a testimonial.
+4. Design the first action, waiting, partial, error, recovery, success and exit.
+   Mark known/unknown outcomes honestly.
+5. Record evidence (visual proof, tests, references, real user research only
+   if genuinely performed). An agent critique is not a human sign-off.
+6. Request an actual human review against `review-rubric.md`.
+7. Run the structural gate and fix failures before release.
+
+## How to run
+
+```sh
+# Check the repository's current design catalogue against all HTML examples:
+python3 skills/ui/scripts/human_check.py --catalog skills/ui/human/designs.json --root skills/ui --check-examples
+
+# Check another project's catalogue without requiring UI Skill's examples:
+python3 skills/ui/scripts/human_check.py --catalog path/to/human-designs.json --root path/to/project
+
+# Enforce documented human review and minimum scores before release:
+python3 skills/ui/scripts/human_check.py --catalog path/to/human-designs.json --root path/to/project --release
+
+# CI-safe machine report:
+python3 skills/ui/scripts/human_check.py --catalog skills/ui/human/designs.json --root skills/ui --check-examples --json /tmp/human-report.json
+```
+
+The repository ships **working draft briefs** for its examples, not fake
+approvals. `--release` is intentionally expected to fail for examples
+that have not received real human review. CI runs the structural gate so
+that any newly added example lacking a meaningful human context fails.
+A real product release must run both structural checks and human review.
+
+## Required brief fields
+
+- `path`: relative path to the designed asset or page within `--root`
+- `surface`: intended medium (web, mobile, print, system, voice, terminal, ...)
+- `audience`: who, job, concrete constraints
+- `situation`: physical/social context, stakes, initial uncertainty
+- `intent`: primary action, intended emotion and emotion to avoid
+- `content`: first-use explanation, waiting, failure/recovery and success plan
+- `visual`: presence type, why, image asset provenance
+- `trust`: claims, privacy/consent, uncertain-state treatment
+- `evidence`: proof links and truthful research/testing status
+- `review`: unreviewed/agent-reviewed/human-approved with accountable details
+
+Because a style guide can never prove empathy by itself, validation reports
+explicitly distinguish `structure_valid` from `human_approved`.
+
+**Do not store personal releases, sensitive interview details or private
+user records in a public source tree.** Store opaque internal evidence
+references; approve only when those sources have been independently checked.

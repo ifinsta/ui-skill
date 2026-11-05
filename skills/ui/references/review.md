@@ -1,6 +1,19 @@
 # Review: look at every page, then run the gates
 
-The gates catch rules. Only looking catches taste. Do both, every time.
+The gates catch structural rules. Looking and real-person review catch
+context, dignity and quality. **Do both, every time.** A passing contrast
+test cannot prove that a design feels human.
+
+## 0. Establish the human experience
+
+Read `human-experience.md`. For every design, create a human brief using
+`human/templates/brief.json` and document who, context, emotions, safety,
+language, image choice and rights. Review all states through a human lens:
+first impression, waiting, failure, recovery, success and exit.
+
+A design without meaningful context must be revised even if the technical
+checks are green. For human images, check honesty, provenance, permission,
+alt text and dignity; a smiling face is not proof of empathy.
 
 ## 1. Render everything
 
@@ -60,16 +73,21 @@ Look at a few pages side by side, light next to dark, desktop next to phone.
 - Slow network (DevTools > Network > Slow 3G) and JavaScript off: the page
   still renders and core tasks still work.
 
-## 4. Run the gates
+## 4. Run the technical and human gates
 
 ```bash
 python3 scripts/check.py                       # kit + examples (CSS, HTML, contrast)
 python3 scripts/check.py --css static/css --html templates/   # your project
 python3 scripts/check.py --rules               # what is enforced
 python3 scripts/contrast.py --table            # every resolved colour per theme
+python3 scripts/human_check.py --root . --check-examples   # human design briefs, example coverage
+python3 -m unittest discover -s human/tests -v             # human gate regression tests
 ```
 
-Put `check.py` in CI. It exits 1 on any error.
+Put `check.py` and `human_check.py` in CI. They exit 1 for structural
+errors. For release, run `human_check.py --release` **after** actual human
+review and evidence have been recorded. The CLI cannot validate empathy,
+user consent or the authenticity of a reviewer's identity.
 
 ## 5. Pitfalls seen in practice
 
@@ -85,6 +103,20 @@ Put `check.py` in CI. It exits 1 on any error.
 | Flash of light theme on load | Theme applied after paint | `theme.js` blocking in `<head>` before the CSS |
 | Dark skeletons look like holes | Skeleton tinted with `bg-sunken` (darker than surface in dark) | Tint from ink: `color-mix(fg-default 8%, transparent)` |
 
+## Human review: questions the automation cannot answer
+
+- Does the person recognise their real job and circumstances here?
+- Does language remain respectful when they fail, wait or need help?
+- Can they tell what is verified, what is unknown, and what is reversible?
+- Would the portrayal of real people feel authentic and dignified to them?
+- Does photography contribute meaning, or is it stock decoration?
+- Can the person opt out, leave and correct a mistake without penalty?
+- Is any claimed user testing, approval or proof actually documented?
+
+Use `human/review-rubric.md` for six 0–3 review dimensions. Any dimension
+below 2 blocks release; this threshold is a workflow contract, not an
+objective measurement of emotion.
+
 ## Definition of done
 
 - [ ] Rendered and read in light, dark, dim, contrast at desktop and phone.
@@ -92,3 +124,6 @@ Put `check.py` in CI. It exits 1 on any error.
 - [ ] Keyboard, zoom, reduced motion, forced colours checked.
 - [ ] `check.py` passes with zero errors.
 - [ ] No third-party requests in the network panel.
+- [ ] Human brief exists for this design and `human_check.py` passes.
+- [ ] Copy, imagery, risks and recovery were reviewed with real context.
+- [ ] Human sign-off and evidence recorded for release; no invented research.

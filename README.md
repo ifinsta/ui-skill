@@ -1,7 +1,7 @@
 # UI Skill
 
 A dedicated design skill for building interfaces that are **powerful,
-accessible, responsive, themeable, compact where density matters, and
+human-centred, trustworthy, accessible, responsive, themeable, compact where density matters, and
 maintainable**, across every surface:
 web apps and dashboards, checkouts and sign-in, marketing and docs sites,
 diagrams and charts, terminal and CLI output, voice assistants and dictation, agentic platforms,
@@ -9,16 +9,38 @@ motion graphics and 3D, and professional editorial / print production.
 
 It ships as an agent skill (`skills/ui/SKILL.md`) with everything it needs:
 deep reference guides, a zero-dependency CSS kit, original icons and generative
-art, fifteen worked examples, and gates that keep the rules honest.
+art, fifteen digital and eleven print examples, and gates that keep the rules honest.
 
 > No third-party code, fonts, CDNs or build step. Plain HTML, CSS, SVG and a
 > little JavaScript, under a strict `default-src 'self'` Content Security Policy.
+
+## Human experience is mandatory
+
+Every design starts with an audience, a real-world task, an emotional and
+trust context, and a reason for its photography (or lack of photography).
+Agents must document this in a brief and pass a structural design gate.
+Releasing a design requires an actual human review. A bot cannot certify
+empathy or fabricate a reviewer's approval.
+
+The discipline covers emotionally intelligent states, responsible
+photography, human language, cultural relevance and truthful product
+claims. See [the foundation](skills/ui/references/human-experience.md),
+[photo guide](skills/ui/references/human-photography.md),
+[emotional design](skills/ui/references/emotional-design.md),
+[content and voice](skills/ui/references/content-and-voice.md), and
+[human design gate](skills/ui/human/README.md).
+
+```bash
+python3 skills/ui/scripts/human_check.py --root skills/ui --check-examples
+python3 -m unittest discover -s skills/ui/human/tests -v
+# After real human sign-off, use --release with the project's reviewed briefs
+```
 
 ## What's inside
 
 ```
 skills/ui/
-  SKILL.md                 the skill: when to use it, the workflow, the 15 rules
+  SKILL.md                 the skill: when to use it, the workflow, the 18 rules
   references/              the guides
     foundations.md         colour, type, space, shape, depth, icons, layout
     architecture.md        layers (ITCSS), BEM naming, token tiers, adding components
@@ -33,6 +55,10 @@ skills/ui/
     3d.md                  CSS 3D and responsible WebGL
     density.md             compact design for consoles, admin and other data-dense tools
     feel.md                seed colour, surface levels, glass and tonal feels, mobile patterns
+    human-experience.md    all-surface human context and experience contract
+    human-photography.md   authentic people imagery, rights and narrative
+    emotional-design.md   user uncertainty, agency and trustworthy emotion
+    content-and-voice.md  humane copy, honest error states and editorial voice
     voice.md               voice assistants: turn-taking, captions, barge-in, dictation
     agents.md              agentic platforms: runs, plans, tool calls, approval gates, steering
     art.md                 page art, illustrations, icons, marks
@@ -49,8 +75,10 @@ skills/ui/
                            mobile, agent,
                            cli/demo.py
   print/                   physical page presets, editorial guides, templates and print CSS
+  human/                   26 example human briefs, review rubric, source template and tests
   scripts/                 check.py, contrast.py, shots.py, art.py, bundle.py, new_component.py
                            print_export.py, print_preflight.py, print_proof.py
+                           human_check.py (human context and accountable review)
 ```
 
 ## Install
@@ -111,6 +139,7 @@ All scripts need only Python 3.9+ (screenshots also need a local Chrome or Chrom
 python3 skills/ui/scripts/check.py           # CSS architecture + HTML accessibility + contrast
 python3 skills/ui/scripts/contrast.py        # every text pair, every theme x brand (WCAG + APCA)
 python3 skills/ui/scripts/shots.py           # render every example in light/dark at desktop/phone
+python3 skills/ui/scripts/human_check.py --root skills/ui --check-examples # every example needs human context
 ```
 
 `check.py` enforces BEM naming, tokens-only colours/radii/shadows/z-indexes,
@@ -125,4 +154,5 @@ heavy lines · flat in-flow surfaces · one grouped surface per section · one
 accent means interactive · status is a word on a tint · data is mono and
 tabular · restrained corners · quiet type · accessible by construction ·
 intrinsic responsive layout · motion explains change · art is decoration ·
-BEM, layered, dependency-free.
+BEM, layered, dependency-free · **human connection, credible expression and
+accountable trust before release**.

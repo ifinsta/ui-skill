@@ -1,0 +1,1227 @@
+{
+  "schema_version": 1,
+  "designs": [
+    {
+      "path": "examples/3d.html",
+      "surface": "web",
+      "audience": {
+        "who": "Developers exploring depth treatments",
+        "job": "Understand a responsive three-dimensional effect without losing navigation",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; motion sensitivity and gpu capability vary between visitors"
+      },
+      "situation": {
+        "where": "Desktop and low-powered mobile devices",
+        "stakes": "low",
+        "initial_uncertainty": "Motion sensitivity and GPU capability vary between visitors"
+      },
+      "intent": {
+        "primary_action": "Explore an accessible scene",
+        "desired_feeling": "Curious while retaining physical comfort",
+        "avoid_feeling": "Disoriented by forced motion"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the 3d and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while 3d content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in 3d and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in 3d and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The 3d composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "The scene is a demonstration, not proof of product capability",
+        "privacy": "Avoid exposing personal or sensitive details in 3d examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown 3d results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/agent.html",
+      "surface": "agent",
+      "audience": {
+        "who": "Operators supervising automated work",
+        "job": "Understand a delegated task, its current status, and required approvals",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; a model may be uncertain or require human consent"
+      },
+      "situation": {
+        "where": "On a work console during time-sensitive agent operations",
+        "stakes": "high",
+        "initial_uncertainty": "A model may be uncertain or require human consent"
+      },
+      "intent": {
+        "primary_action": "Review a proposed action before approval",
+        "desired_feeling": "Informed and confidently in control",
+        "avoid_feeling": "Replaced by a seemingly authoritative agent"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the agent and why the primary task matters before showing controls",
+        "waiting": "Show the real agent operation state, preserve the reference, and never imply success before confirmation",
+        "failure_recovery": "Preserve work and identifiers during agent failures; explain uncertainty, safe retry and human support options",
+        "success": "Show only verified agent outcomes, their reference and the safe next action"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The agent composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Actions and permissions must be backed by execution events",
+        "privacy": "Avoid exposing personal or sensitive details in agent examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown agent results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/assistant.html",
+      "surface": "voice",
+      "audience": {
+        "who": "People using a voice assistant",
+        "job": "Speak or dictate with clear controls over recording, interruption and captions",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; microphone permission and spoken responses may be misunderstood"
+      },
+      "situation": {
+        "where": "In a busy or noisy room with possible shared-device privacy concerns",
+        "stakes": "medium",
+        "initial_uncertainty": "Microphone permission and spoken responses may be misunderstood"
+      },
+      "intent": {
+        "primary_action": "Start and stop speech interaction deliberately",
+        "desired_feeling": "Comfortable interrupting or switching to text",
+        "avoid_feeling": "Tricked into thinking the simulated head is a real person"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the assistant and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while assistant content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in assistant and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in assistant and a clear next useful step"
+      },
+      "visual": {
+        "presence": "illustration",
+        "reason": "The assistant composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "The speaking head is a simulation and must be represented as such",
+        "privacy": "Avoid exposing personal or sensitive details in assistant examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown assistant results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/checkout.html",
+      "surface": "transactional",
+      "audience": {
+        "who": "Customers paying a specific merchant",
+        "job": "Pay the correct recipient once and obtain reliable payment confirmation",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; whether a pending payment succeeded may be uncertain"
+      },
+      "situation": {
+        "where": "At a checkout on a mobile phone with intermittent connectivity",
+        "stakes": "high",
+        "initial_uncertainty": "Whether a pending payment succeeded may be uncertain"
+      },
+      "intent": {
+        "primary_action": "Verify recipient, amount, and payment state",
+        "desired_feeling": "Calm and confident without false reassurance",
+        "avoid_feeling": "Pressured to retry and accidentally pay twice"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the checkout and why the primary task matters before showing controls",
+        "waiting": "Show the real checkout operation state, preserve the reference, and never imply success before confirmation",
+        "failure_recovery": "Preserve work and identifiers during checkout failures; explain uncertainty, safe retry and human support options",
+        "success": "Show only verified checkout outcomes, their reference and the safe next action"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The checkout composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Payment results must never be invented while pending",
+        "privacy": "Avoid exposing personal or sensitive details in checkout examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown checkout results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/console.html",
+      "surface": "system",
+      "audience": {
+        "who": "Experienced operations analysts",
+        "job": "Triage many records quickly without losing context",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; dense tables and prioritisation can hide important exceptions"
+      },
+      "situation": {
+        "where": "At an operations desk under time pressure",
+        "stakes": "medium",
+        "initial_uncertainty": "Dense tables and prioritisation can hide important exceptions"
+      },
+      "intent": {
+        "primary_action": "Resolve a selected record with keyboard-first controls",
+        "desired_feeling": "Focused and in command of the queue",
+        "avoid_feeling": "Distracted by effects that obscure details"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the console and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while console content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in console and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in console and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The console composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "State transitions and priority labels need real source data",
+        "privacy": "Avoid exposing personal or sensitive details in console examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown console results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/dashboard.html",
+      "surface": "system",
+      "audience": {
+        "who": "Business managers examining performance",
+        "job": "Understand what changed and why using reliable data",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; metrics can be misleading without period and denominator"
+      },
+      "situation": {
+        "where": "On a desktop or phone during routine business review",
+        "stakes": "medium",
+        "initial_uncertainty": "Metrics can be misleading without period and denominator"
+      },
+      "intent": {
+        "primary_action": "Review performance with period and context",
+        "desired_feeling": "Oriented and equipped to make a decision",
+        "avoid_feeling": "Misled by unexplained growth numbers"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the dashboard and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while dashboard content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in dashboard and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in dashboard and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The dashboard composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "All figures must identify units, reporting period and source",
+        "privacy": "Avoid exposing personal or sensitive details in dashboard examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown dashboard results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/diagrams.html",
+      "surface": "diagram",
+      "audience": {
+        "who": "Technical teams reviewing system design",
+        "job": "Trace architecture, state and dependencies accurately",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; diagrams may simplify away important failure edges"
+      },
+      "situation": {
+        "where": "In a meeting or asynchronous engineering review",
+        "stakes": "low",
+        "initial_uncertainty": "Diagrams may simplify away important failure edges"
+      },
+      "intent": {
+        "primary_action": "Follow the system flow and identify decisions",
+        "desired_feeling": "Clear about boundaries and uncertainty",
+        "avoid_feeling": "Confused by decorative connections pretending to be data"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the diagrams and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while diagrams content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in diagrams and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in diagrams and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The diagrams composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Connections represent conceptual sample relationships only",
+        "privacy": "Avoid exposing personal or sensitive details in diagrams examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown diagrams results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/docs.html",
+      "surface": "web",
+      "audience": {
+        "who": "Developers learning implementation details",
+        "job": "Locate an accurate answer and resume practical work",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; examples may not reflect a production environment"
+      },
+      "situation": {
+        "where": "Reading long documentation on desktop or constrained phone",
+        "stakes": "low",
+        "initial_uncertainty": "Examples may not reflect a production environment"
+      },
+      "intent": {
+        "primary_action": "Find and verify a relevant instruction",
+        "desired_feeling": "Self-sufficient without feeling abandoned",
+        "avoid_feeling": "Overwhelmed by jargon and inaccessible navigation"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the docs and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while docs content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in docs and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in docs and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The docs composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Sample code and implementation claims need validation",
+        "privacy": "Avoid exposing personal or sensitive details in docs examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown docs results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/index.html",
+      "surface": "web",
+      "audience": {
+        "who": "Designers and developers evaluating the kit",
+        "job": "Find a suitable pattern and understand how to adapt it",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; example names may not match the intended design task"
+      },
+      "situation": {
+        "where": "Browsing a style-guide gallery on laptop or mobile",
+        "stakes": "low",
+        "initial_uncertainty": "Example names may not match the intended design task"
+      },
+      "intent": {
+        "primary_action": "Open a relevant example and inspect its use",
+        "desired_feeling": "Welcome and able to learn without guesswork",
+        "avoid_feeling": "Lost in decorative navigation with unclear categories"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the index and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while index content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in index and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in index and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The index composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Gallery examples are illustrative, not customer case studies",
+        "privacy": "Avoid exposing personal or sensitive details in index examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown index results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/landing.html",
+      "surface": "marketing",
+      "audience": {
+        "who": "Small-business owners evaluating a payment product",
+        "job": "Assess real value, fees and suitability before committing",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; marketing language can exaggerate actual availability"
+      },
+      "situation": {
+        "where": "Researching options on a phone between business tasks",
+        "stakes": "medium",
+        "initial_uncertainty": "Marketing language can exaggerate actual availability"
+      },
+      "intent": {
+        "primary_action": "Understand the product proposition and next step",
+        "desired_feeling": "Recognised as a capable business owner",
+        "avoid_feeling": "Manipulated by unsupported social proof or pressure"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the landing and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while landing content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in landing and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in landing and a clear next useful step"
+      },
+      "visual": {
+        "presence": "contextual",
+        "reason": "The landing composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Example product assertions must remain demonstrative",
+        "privacy": "Avoid exposing personal or sensitive details in landing examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown landing results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/mobile.html",
+      "surface": "mobile",
+      "audience": {
+        "who": "People managing money and account settings on Android-like screens",
+        "job": "Complete everyday tasks comfortably using touch",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; small targets and sensitive notifications may reduce control"
+      },
+      "situation": {
+        "where": "On a phone in transit or in bright daylight",
+        "stakes": "medium",
+        "initial_uncertainty": "Small targets and sensitive notifications may reduce control"
+      },
+      "intent": {
+        "primary_action": "Find recent activity and perform a routine task",
+        "desired_feeling": "Comfortably competent with a clear next action",
+        "avoid_feeling": "Embarrassed by exposed account information"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the mobile and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while mobile content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in mobile and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in mobile and a clear next useful step"
+      },
+      "visual": {
+        "presence": "contextual",
+        "reason": "The mobile composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Wallet figures and identities must be labelled as sample data",
+        "privacy": "Avoid exposing personal or sensitive details in mobile examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown mobile results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/motion.html",
+      "surface": "motion",
+      "audience": {
+        "who": "Designers choosing user-interface animations",
+        "job": "Understand what movement communicates and how to reduce it",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; motion can create discomfort or hide state transitions"
+      },
+      "situation": {
+        "where": "Testing UI on devices with different motion preferences",
+        "stakes": "low",
+        "initial_uncertainty": "Motion can create discomfort or hide state transitions"
+      },
+      "intent": {
+        "primary_action": "Inspect and disable unnecessary animation",
+        "desired_feeling": "In control of pace and focus",
+        "avoid_feeling": "Disoriented by looping or noninterruptible effects"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the motion and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while motion content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in motion and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in motion and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The motion composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Motion demonstrations are examples, not accessibility certification",
+        "privacy": "Avoid exposing personal or sensitive details in motion examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown motion results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/signin.html",
+      "surface": "transactional",
+      "audience": {
+        "who": "Returning users accessing a sensitive account",
+        "job": "Sign in or recover access without exposing credentials",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; password recovery and credential errors create stress"
+      },
+      "situation": {
+        "where": "On a personal or shared device with varying connectivity",
+        "stakes": "high",
+        "initial_uncertainty": "Password recovery and credential errors create stress"
+      },
+      "intent": {
+        "primary_action": "Sign in safely or choose an account-recovery option",
+        "desired_feeling": "Respected and able to recover access",
+        "avoid_feeling": "Shamed for forgotten credentials"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the signin and why the primary task matters before showing controls",
+        "waiting": "Show the real signin operation state, preserve the reference, and never imply success before confirmation",
+        "failure_recovery": "Preserve work and identifiers during signin failures; explain uncertainty, safe retry and human support options",
+        "success": "Show only verified signin outcomes, their reference and the safe next action"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The signin composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Never disclose whether a third-party account exists",
+        "privacy": "Avoid exposing personal or sensitive details in signin examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown signin results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/states.html",
+      "surface": "web",
+      "audience": {
+        "who": "People encountering unusual application states",
+        "job": "Understand whether work was saved and how to continue",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; system status may be incomplete or genuinely unknown"
+      },
+      "situation": {
+        "where": "During a failed, empty, offline or permission-limited task",
+        "stakes": "low",
+        "initial_uncertainty": "System status may be incomplete or genuinely unknown"
+      },
+      "intent": {
+        "primary_action": "Choose the next safe recovery action",
+        "desired_feeling": "Reassured by truthful progress and recoverability",
+        "avoid_feeling": "Misled by a fabricated success state"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the states and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while states content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in states and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in states and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The states composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "All status claims need to correspond to the true system state",
+        "privacy": "Avoid exposing personal or sensitive details in states examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown states results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "examples/terminal.html",
+      "surface": "terminal",
+      "audience": {
+        "who": "Engineers and operators working in a shell",
+        "job": "Complete a command while understanding status and failure",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; colour and terminal control may be unavailable"
+      },
+      "situation": {
+        "where": "On a terminal over SSH or in local development",
+        "stakes": "low",
+        "initial_uncertainty": "Colour and terminal control may be unavailable"
+      },
+      "intent": {
+        "primary_action": "Read command status and apply a precise fix",
+        "desired_feeling": "In control even without colours or graphics",
+        "avoid_feeling": "Trapped by cryptic exit codes and noisy output"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the terminal and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while terminal content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in terminal and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in terminal and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The terminal composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "CLI status is machine-observable, not decorative",
+        "privacy": "Avoid exposing personal or sensitive details in terminal examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown terminal results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "print/examples/annual-report.html",
+      "surface": "editorial",
+      "audience": {
+        "who": "Business stakeholders reading a corporate report",
+        "job": "Distinguish evidence, interpretation and strategic claims",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; illustrative metrics must not imply audited business performance"
+      },
+      "situation": {
+        "where": "Reading a printable annual review at office or home",
+        "stakes": "medium",
+        "initial_uncertainty": "Illustrative metrics must not imply audited business performance"
+      },
+      "intent": {
+        "primary_action": "Read the report's findings and their source",
+        "desired_feeling": "Informed and confident in what is verifiable",
+        "avoid_feeling": "Persuaded by fabricated financial evidence"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the annual report and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while annual-report content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in annual-report and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in annual-report and a clear next useful step"
+      },
+      "visual": {
+        "presence": "illustration",
+        "reason": "The annual report composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Report sample metrics are placeholders and clearly labelled",
+        "privacy": "Avoid exposing personal or sensitive details in annual report examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown annual report results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "print/examples/brochure.html",
+      "surface": "print",
+      "audience": {
+        "who": "Business owners learning about service capabilities",
+        "job": "Understand services and choose whether to contact the provider",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; generic service promises can sound disconnected from actual work"
+      },
+      "situation": {
+        "where": "Reviewing a short physical brochure at a shop or meeting",
+        "stakes": "low",
+        "initial_uncertainty": "Generic service promises can sound disconnected from actual work"
+      },
+      "intent": {
+        "primary_action": "Read the service summary and explore next steps",
+        "desired_feeling": "Recognised and interested in the practical outcome",
+        "avoid_feeling": "Talked down to by generic marketing slogans"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the brochure and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while brochure content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in brochure and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in brochure and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The brochure composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Illustrative product value is not a customer testimonial",
+        "privacy": "Avoid exposing personal or sensitive details in brochure examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown brochure results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "print/examples/business-card.html",
+      "surface": "print",
+      "audience": {
+        "who": "Professionals exchanging contact details",
+        "job": "Read and retain the right contact channel quickly",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; small type and invented personal details may be misleading"
+      },
+      "situation": {
+        "where": "At a meeting or event with limited time to inspect the card",
+        "stakes": "low",
+        "initial_uncertainty": "Small type and invented personal details may be misleading"
+      },
+      "intent": {
+        "primary_action": "Find the contact method on the printed card",
+        "desired_feeling": "Confident in the clarity and hierarchy of the information",
+        "avoid_feeling": "Frustrated by illegible contact information"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the business card and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while business-card content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in business-card and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in business-card and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The business card composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Sample names and addresses are marked specimen details",
+        "privacy": "Avoid exposing personal or sensitive details in business card examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown business card results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "print/examples/certificate.html",
+      "surface": "print",
+      "audience": {
+        "who": "Learners receiving course completion evidence",
+        "job": "Understand what the credential verifies and how to validate it",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; a sample layout must not masquerade as an issued qualification"
+      },
+      "situation": {
+        "where": "Reviewing a certificate in digital or physical form",
+        "stakes": "high",
+        "initial_uncertainty": "A sample layout must not masquerade as an issued qualification"
+      },
+      "intent": {
+        "primary_action": "Read the completion claim and validation information",
+        "desired_feeling": "Respected and confident in truthful recognition",
+        "avoid_feeling": "Misled by an unverified credential"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the certificate and why the primary task matters before showing controls",
+        "waiting": "Show the real certificate operation state, preserve the reference, and never imply success before confirmation",
+        "failure_recovery": "Preserve work and identifiers during certificate failures; explain uncertainty, safe retry and human support options",
+        "success": "Show only verified certificate outcomes, their reference and the safe next action"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The certificate composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "This example is a specimen and no credential is issued",
+        "privacy": "Avoid exposing personal or sensitive details in certificate examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown certificate results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "print/examples/invitation.html",
+      "surface": "print",
+      "audience": {
+        "who": "Guests deciding whether to attend an event",
+        "job": "Understand who invited them and practical event details",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; invented time and venue could be mistaken for an actual booking"
+      },
+      "situation": {
+        "where": "Viewing a paper invitation on a desk or at an event",
+        "stakes": "low",
+        "initial_uncertainty": "Invented time and venue could be mistaken for an actual booking"
+      },
+      "intent": {
+        "primary_action": "Read the invitation details and decide whether to attend",
+        "desired_feeling": "Personally welcomed without coercion",
+        "avoid_feeling": "Uncertain whether a sample event is real"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the invitation and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while invitation content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in invitation and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in invitation and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The invitation composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "The gathering, venue and date are illustrative only",
+        "privacy": "Avoid exposing personal or sensitive details in invitation examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown invitation results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "print/examples/invoice.html",
+      "surface": "transactional",
+      "audience": {
+        "who": "Customers checking a supplier's bill",
+        "job": "Verify item amounts, recipient and whether payment is due",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; an example total must not be mistaken for a real debt"
+      },
+      "situation": {
+        "where": "Reading a printed invoice at home or during reconciliation",
+        "stakes": "high",
+        "initial_uncertainty": "An example total must not be mistaken for a real debt"
+      },
+      "intent": {
+        "primary_action": "Review line items and the stated document status",
+        "desired_feeling": "Calm and able to verify the charges",
+        "avoid_feeling": "Pressured to pay an illustrative amount"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the invoice and why the primary task matters before showing controls",
+        "waiting": "Show the real invoice operation state, preserve the reference, and never imply success before confirmation",
+        "failure_recovery": "Preserve work and identifiers during invoice failures; explain uncertainty, safe retry and human support options",
+        "success": "Show only verified invoice outcomes, their reference and the safe next action"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The invoice composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Specimen invoice is not payable and amounts are examples",
+        "privacy": "Avoid exposing personal or sensitive details in invoice examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown invoice results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "print/examples/newsletter.html",
+      "surface": "editorial",
+      "audience": {
+        "who": "Readers interested in thoughtful product engineering",
+        "job": "Learn an actionable idea rather than receive empty brand promotion",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; abstract messaging may not connect to an actual engineering challenge"
+      },
+      "situation": {
+        "where": "Reading a two-page professional newsletter in print or PDF",
+        "stakes": "low",
+        "initial_uncertainty": "Abstract messaging may not connect to an actual engineering challenge"
+      },
+      "intent": {
+        "primary_action": "Understand the main principle and its practical application",
+        "desired_feeling": "Engaged and treated as a thoughtful professional",
+        "avoid_feeling": "Bored by generic claims and meaningless graphic flourishes"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the newsletter and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while newsletter content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in newsletter and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in newsletter and a clear next useful step"
+      },
+      "visual": {
+        "presence": "illustration",
+        "reason": "The newsletter composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Editorial assertions are framed as principles, not fabricated results",
+        "privacy": "Avoid exposing personal or sensitive details in newsletter examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown newsletter results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "print/examples/poster.html",
+      "surface": "marketing",
+      "audience": {
+        "who": "Professionals noticing a company campaign",
+        "job": "Understand the central invitation from several metres away",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; a decorative motif should not outweigh a legible message"
+      },
+      "situation": {
+        "where": "Walking past a poster in a workplace or event space",
+        "stakes": "low",
+        "initial_uncertainty": "A decorative motif should not outweigh a legible message"
+      },
+      "intent": {
+        "primary_action": "Recognise the message and a credible next step",
+        "desired_feeling": "Interested without being overwhelmed",
+        "avoid_feeling": "Visually assaulted by clutter and false urgency"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the poster and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while poster content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in poster and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in poster and a clear next useful step"
+      },
+      "visual": {
+        "presence": "contextual",
+        "reason": "The poster composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Poster is a campaign concept, not a promise of services",
+        "privacy": "Avoid exposing personal or sensitive details in poster examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown poster results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "print/examples/product-label.html",
+      "surface": "print",
+      "audience": {
+        "who": "Customers assessing a packaged item's label",
+        "job": "Read the key identification and important product information",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; regulatory declarations and barcode data are not included in this specimen"
+      },
+      "situation": {
+        "where": "Holding a small label attached to a physical package",
+        "stakes": "medium",
+        "initial_uncertainty": "Regulatory declarations and barcode data are not included in this specimen"
+      },
+      "intent": {
+        "primary_action": "Identify the label as a design sample",
+        "desired_feeling": "At ease with the legible hierarchy",
+        "avoid_feeling": "Deceived by a commercial-looking unapproved label"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the product label and why the primary task matters before showing controls",
+        "waiting": "Show truthful progress while product-label content loads; avoid imaginary countdowns or invented milestones",
+        "failure_recovery": "Explain what was unavailable in product-label and offer a concrete way to retry or return without losing context",
+        "success": "Identify what was actually completed in product-label and a clear next useful step"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The product label composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "The concept label is not approved for retail use",
+        "privacy": "Avoid exposing personal or sensitive details in product label examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown product label results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "print/examples/receipt.html",
+      "surface": "transactional",
+      "audience": {
+        "who": "Customers checking proof of a transaction",
+        "job": "Read line items and distinguish sample from a valid fiscal receipt",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; small print or fiscal styling may create a false compliance claim"
+      },
+      "situation": {
+        "where": "Viewing narrow thermal paper at a point of sale",
+        "stakes": "high",
+        "initial_uncertainty": "Small print or fiscal styling may create a false compliance claim"
+      },
+      "intent": {
+        "primary_action": "Check the reference, amount and specimen status",
+        "desired_feeling": "Clear about what the paper represents",
+        "avoid_feeling": "Misled into trusting a fake fiscal document"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the receipt and why the primary task matters before showing controls",
+        "waiting": "Show the real receipt operation state, preserve the reference, and never imply success before confirmation",
+        "failure_recovery": "Preserve work and identifiers during receipt failures; explain uncertainty, safe retry and human support options",
+        "success": "Show only verified receipt outcomes, their reference and the safe next action"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The receipt composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "This example is not a real sale or fiscal receipt",
+        "privacy": "Avoid exposing personal or sensitive details in receipt examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown receipt results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    },
+    {
+      "path": "print/examples/ticket.html",
+      "surface": "transactional",
+      "audience": {
+        "who": "Visitors checking event access instructions",
+        "job": "Recognise venue, schedule and genuine admission status",
+        "constraints": "People may have limited time, mixed technical experience, or reduced connectivity; a demo ticket could be confused with a valid credential"
+      },
+      "situation": {
+        "where": "Holding a ticket at an event entrance",
+        "stakes": "high",
+        "initial_uncertainty": "A demo ticket could be confused with a valid credential"
+      },
+      "intent": {
+        "primary_action": "Confirm event information and sample admission status",
+        "desired_feeling": "Prepared and informed about the ticket's limitations",
+        "avoid_feeling": "Misled by an unvalidated admission claim"
+      },
+      "content": {
+        "first_use": "Explain the purpose of the ticket and why the primary task matters before showing controls",
+        "waiting": "Show the real ticket operation state, preserve the reference, and never imply success before confirmation",
+        "failure_recovery": "Preserve work and identifiers during ticket failures; explain uncertainty, safe retry and human support options",
+        "success": "Show only verified ticket outcomes, their reference and the safe next action"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The ticket composition should prioritise the person's task, reading context, and truthful visual evidence over generic smiling faces",
+        "assets": []
+      },
+      "trust": {
+        "claims": "No entry entitlement is created by this design sample",
+        "privacy": "Avoid exposing personal or sensitive details in ticket examples and shared-device previews",
+        "uncertainty": "Distinguish confirmed, pending and unknown ticket results with accurate labels and recovery choices"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
+    }
+  ]
+}

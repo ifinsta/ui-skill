@@ -1,5 +1,11 @@
 # Feel: materials, tonal colour and touch
 
+**Scope:** this document covers the *physical and visual material feel* of
+controls and surfaces. Human emotional feeling is a separate, mandatory
+design foundation in `human-experience.md`; the two should complement
+each other, not be conflated. A surface can be technically elegant and
+emotionally cold, or visually warm yet manipulative.
+
 A product can share one structure and one set of tokens and still feel
 different in the hand. The kit borrows from the best of industrial design,
 print and interface craft: frosted glass and soft continuous curves on one
