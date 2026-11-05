@@ -73,6 +73,17 @@ class GradientGateTests(unittest.TestCase):
         })
         self.assertEqual(scan(base), [])
 
+    def test_flat_vector_mask_assets_exist(self):
+        from xml.etree import ElementTree as ET
+
+        for name in ("grid", "lattice"):
+            with self.subTest(name=name):
+                path = SKILL / "assets" / "art" / "patterns" / (name + ".svg")
+                self.assertTrue(path.is_file())
+                root = ET.parse(str(path)).getroot()
+                self.assertTrue(root.tag.endswith("svg"))
+                self.assertGreater(len(root), 0)
+
     def test_real_assets_are_gradient_free(self):
         findings = scan(SKILL)
         self.assertEqual(findings, [], findings)

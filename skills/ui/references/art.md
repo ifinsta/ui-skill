@@ -34,8 +34,8 @@ These rules keep it beautiful *and* out of the way.
 
 | Pattern | Character | Good for |
 |---|---|---|
-| `--lattice` | dot grid, pure CSS | app page heads, checkout grounds |
-| `--grid` | hairline grid, pure CSS | developer tools, diagrams, terminals |
+| `--lattice` | dot grid, flat SVG mask | app page heads, checkout grounds |
+| `--grid` | hairline grid, flat SVG mask | developer tools, diagrams, terminals |
 | `--contours` | topographic rings | mastheads, sign-in: calm, cartographic |
 | `--rosette` | guilloché (banknote) rosette | payments, trust, certificates, CTA bands |
 | `--arcs` | concentric arcs from a corner | signal, reach, launches |
