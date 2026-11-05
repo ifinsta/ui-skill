@@ -18,7 +18,10 @@ class BrowserRenderTests(unittest.TestCase):
     def test_press_export_end_to_end(self):
         samples = (("newsletter", "a4", 2), ("brochure", "a5", 2),
                    ("business-card", "business-card", 1), ("poster", "a3-poster", 1),
-                   ("certificate", "certificate", 1))
+                   ("certificate", "certificate", 1), ("invoice", "us-letter", 1),
+                   ("receipt", "receipt-80", 1), ("ticket", "ticket", 1),
+                   ("product-label", "label-100x75", 1), ("invitation", "a5", 1),
+                   ("annual-report", "a4", 2))
         with tempfile.TemporaryDirectory() as folder:
             for name, preset, pages in samples:
                 with self.subTest(name=name):

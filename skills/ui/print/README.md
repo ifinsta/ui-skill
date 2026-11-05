@@ -15,6 +15,12 @@ hover, dark mode, fixed screen height, or browser page defaults).
 | Campaign poster / signage | `examples/poster.html` | a3-poster |
 | Certificate | `examples/certificate.html` | certificate |
 
+Additional samples: annual report (`a4`), invoice (`us-letter`),
+80 mm receipt (`receipt-80`), event ticket (`ticket`), product label
+(`label-100x75`) and invitation (`a5`). These are deliberately marked
+**specimen** or **illustrative** to avoid implying a real transaction,
+certificate, event, regulatory statement or financial disclosure.
+
 Templates are working source, not screenshots. Open with `python3 -m http.server
 -d skills/ui 8000`, then browse `/print/examples/newsletter.html`.
 Each `c-print-sheet` is a **full bleed media page** and carries an internal
@@ -76,3 +82,13 @@ sizes and page count and fails if these disagree with the preset.
 The kit remains standalone HTML/CSS/SVG, while **optional local production
 tools** add PDF boxes, inspections and page proofs. Never place customer data
 in a third-party PDF conversion service.
+
+## Automated verification
+
+The repository CI runs stylesheet/HTML design gates plus print unit tests
+and **actual browser → PDF → press-box → preflight** smoke tests for every
+example. The production smoke test requires a Chrome/Chromium executable and
+PyMuPDF. CI can be blocked before any step executes when GitHub-hosted runners
+are unavailable; a job with no assigned runner and no steps is *not* evidence
+that code tests passed or failed. In that case run the commands above locally,
+or restore runner provisioning and retry GitHub Actions.

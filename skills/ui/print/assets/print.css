@@ -8,6 +8,7 @@
 @page print-certificate { size: 303mm 216mm; margin: 0; }
 @page print-ticket { size: 156mm 76mm; margin: 0; }
 @page print-receipt { size: 80mm 200mm; margin: 0; }
+@page print-label { size: 106mm 81mm; margin: 0; }
 
 :root {
   color-scheme: light;
@@ -51,6 +52,7 @@ a { color: inherit; }
 .c-print-sheet--business-card { page: print-card; width: 96mm; height: 56mm; }
 .c-print-sheet--certificate { page: print-certificate; width: 303mm; height: 216mm; }
 .c-print-sheet--ticket { page: print-ticket; width: 156mm; height: 76mm; }
+.c-print-sheet--label-100x75 { page: print-label; width: 106mm; height: 81mm; }
 .c-print-sheet--receipt-80 { page: print-receipt; width: 80mm; height: 200mm; }
 .c-print-sheet:last-child { break-after: auto; }
 .c-print-sheet__bleed {
@@ -72,6 +74,7 @@ a { color: inherit; }
 .c-print-sheet--a3-poster .c-print-sheet__trim { padding: 16mm; }
 .c-print-sheet--business-card .c-print-sheet__trim,
 .c-print-sheet--ticket .c-print-sheet__trim { padding: 4mm; }
+.c-print-sheet--label-100x75 .c-print-sheet__trim { padding: 4mm; }
 .c-print-sheet--receipt-80 .c-print-sheet__trim {
   width: 100%; height: 100%; margin: 0; padding: 3mm;
 }
@@ -148,6 +151,18 @@ a { color: inherit; }
 .c-print-certificate__caption { font-size: 12pt; max-width: 54ch; line-height: 1.5; }
 .c-print-signature { border-top: .3mm solid var(--print-muted); width: 55mm; padding-top: 3mm; font-size: 9pt; }
 .c-print-sheet--a5 .c-print-title { font-size: 24pt; }
+.c-print-table { width: 100%; margin-top: 14mm; border-collapse: collapse; font-size: 9.5pt; }
+.c-print-table th { text-align: start; font-weight: 700; color: var(--print-dark); }
+.c-print-table th, .c-print-table td { padding: 4mm 1.5mm; border-bottom: .25mm solid var(--print-line); }
+.c-print-table th:not(:first-child), .c-print-table td:not(:first-child) { text-align: end; }
+.c-print-table tfoot th, .c-print-table tfoot td { font-weight: 700; border-top: .7mm solid var(--print-brand); }
+.c-print-grid--address { margin: 10mm 0; gap: 24mm; }
+.c-print-grid--ticket { grid-template-columns: 2fr 1fr; gap: 5mm; margin-top: 7mm; }
+.c-print-ticket__stub { border-inline-start: .5mm dashed var(--print-muted); padding-inline-start: 4mm; display: flex; flex-direction: column; gap: 2mm; font-size: 11pt; }
+.c-print-ticket__stub span { font-size: 7pt; color: var(--print-muted); }
+.c-print-receipt { font-family: Arial, sans-serif; }
+.c-print-receipt__row { display: flex; align-items: baseline; justify-content: space-between; font-size: 9pt; gap: 3mm; }
+.c-print-receipt__muted { font-size: 8pt; color: var(--print-muted); line-height: 1.4; }
 @media screen {
   body { padding: 24px; }
   .c-print-sheet { margin: 0 auto 24px; box-shadow: 0 9px 34px #16243a29; }
