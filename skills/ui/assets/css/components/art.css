@@ -12,50 +12,37 @@
   .c-art {
     --art-color: var(--color-art);
     --art-size: 24px;
-    --art-fade: radial-gradient(ellipse 80% 70% at 50% 0%, #000 0%, transparent 75%); /* literal: mask alpha */
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
     user-select: none;
     background-color: var(--art-color);
-    -webkit-mask: var(--art-shape) center / cover no-repeat, var(--art-fade);
-    mask: var(--art-shape) center / cover no-repeat, var(--art-fade);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
+    -webkit-mask: var(--art-shape) center / cover no-repeat;
+    mask: var(--art-shape) center / cover no-repeat;
   }
 
-  /* Pure-CSS patterns: painted directly, masked only by the fade. */
+  /* Flat, repeatable SVG masks: no colour blending or gradient-based fades. */
   .c-art--lattice, .c-art--grid {
-    background-color: transparent;
-    -webkit-mask: var(--art-fade);
-    mask: var(--art-fade);
-  }
-  .c-art--lattice {
-    background-image: radial-gradient(circle at center, var(--art-color) 0 1.1px, transparent 1.6px);
-    background-size: var(--art-size) var(--art-size);
-  }
-  .c-art--grid {
-    --art-size: 32px;
     --art-color: var(--color-art-soft);
-    background-image:
-      linear-gradient(to right, var(--art-color) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--art-color) 1px, transparent 1px);
-    background-size: var(--art-size) var(--art-size);
+    -webkit-mask: var(--art-shape) 0 0 / var(--art-size) var(--art-size) repeat;
+    mask: var(--art-shape) 0 0 / var(--art-size) var(--art-size) repeat;
   }
+  .c-art--lattice { --art-shape: url("../../art/patterns/lattice.svg"); }
+  .c-art--grid { --art-size: 32px; --art-shape: url("../../art/patterns/grid.svg"); }
 
-  /* Generated vector patterns (scripts/art.py writes these files) */
+  /* Generated vector patterns (scripts/art.py writes these files). */
   .c-art--contours      { --art-shape: url("../../art/patterns/contours.svg"); }
-  .c-art--rosette       { --art-shape: url("../../art/patterns/rosette.svg"); --art-fade: radial-gradient(circle at 50% 50%, #000 0%, transparent 70%); } /* literal: mask */
+  .c-art--rosette       { --art-shape: url("../../art/patterns/rosette.svg"); }
   .c-art--arcs          { --art-shape: url("../../art/patterns/arcs.svg"); }
   .c-art--waves         { --art-shape: url("../../art/patterns/waves.svg"); }
   .c-art--constellation { --art-shape: url("../../art/patterns/constellation.svg"); }
-  .c-art--horizon       { --art-shape: url("../../art/patterns/horizon.svg"); --art-fade: linear-gradient(to top, #000 0%, transparent 85%); } /* literal: mask */
+  .c-art--horizon       { --art-shape: url("../../art/patterns/horizon.svg"); }
 
-  /* Fades */
-  .c-art--fade-center { --art-fade: radial-gradient(circle at 50% 50%, #000 0%, transparent 70%); } /* literal: mask */
-  .c-art--fade-end    { --art-fade: radial-gradient(ellipse 70% 90% at 100% 0%, #000 0%, transparent 70%); } /* literal: mask */
-  .c-art--fade-none   { --art-fade: linear-gradient(#000 0 0); } /* literal: mask */
+  /* Legacy modifier names kept for compatibility; uniform opacity replaces fades. */
+  .c-art--fade-center { opacity: 0.6; }
+  .c-art--fade-end    { opacity: 0.45; }
+  .c-art--fade-none   { opacity: 1; }
 
   /* Strength and placement */
   .c-art--soft { --art-color: var(--color-art-soft); }

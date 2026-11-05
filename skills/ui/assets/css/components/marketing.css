@@ -96,7 +96,7 @@
   }
   .c-sheet__section { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
   .c-sheet__section + .c-sheet__section { border-block-start: var(--border-width) solid var(--color-border-default); }
-  .c-sheet__hero { background: radial-gradient(140% 120% at 100% 0%, var(--color-bg-accent-wash), transparent 60%); }
+  .c-sheet__hero { background-color: var(--color-bg-surface); }
   .c-sheet__foot { padding: var(--space-4) var(--space-6); border-block-start: var(--border-width) solid var(--color-border-default); background-color: var(--color-bg-canvas-dense); color: var(--color-fg-muted); font-size: var(--text-sm); display: flex; gap: var(--space-2); align-items: center; justify-content: center; }
   .c-sheet__foot > svg { inline-size: 0.875rem; block-size: 0.875rem; }
   @media (max-width: 47.99rem) {

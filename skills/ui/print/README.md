@@ -60,6 +60,19 @@ Every print design needs a human-experience brief in `../human/designs.json`
 or its own project catalogue; its physical proof and story must receive human
 review before release.
 
+## Solid-colour artwork is mandatory
+
+Print design must use **no gradients**: not in backgrounds, fills,
+photo overlays, charts, infographics, decoration, masks or packaging.
+For ifinsta Academy posters, use solid `#1A56DB` blue, deep ink,
+white space, professional typography and real-life photography when
+rights allow. Let the authentic photograph keep its natural tones;
+never apply artificial gradient overlays.
+
+Run `../scripts/gradient_gate.py` for authored source and visually
+inspect PDF/raster proofs for flattened gradients the code gate
+cannot recognise.
+
 ## Core rules
 
 1. Confirm sheet size, folds, binding, bleed, safe margin, output intent and file format **before layout**.

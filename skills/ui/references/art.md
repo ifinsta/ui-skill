@@ -15,11 +15,11 @@ These rules keep it beautiful *and* out of the way.
 2. **Art is themed.** It is tinted by tokens (`--color-art`, `--color-art-soft`,
    `c-illo__*` classes), so every mode and brand recolours it with no extra
    files. Contrast mode and forced colours turn page art off.
-3. **Art is crisp.** Vector (SVG or CSS gradients), never a blurry raster wash.
-   Blurred colour blobs were rejected for this system: they look unfinished and
-   fight content.
-4. **Art is quiet.** 10-45% alpha, faded by a mask toward the content, in the
-   accent hue only. One pattern per view.
+3. **Art is crisp and flat.** Use SVG paths, solid-colour fields and
+   meaningful linework. Never gradient paints, gradient-based masks,
+   raster fades or simulated lighting blobs.
+4. **Art is quiet.** Use a constant, token-based opacity or a crisp
+   crop, never a fade. One pattern per view.
 5. **Art is cheap.** Same-origin SVG masks (10-60 KB) or pure CSS; no images per
    theme; no CSP exceptions.
 
@@ -43,8 +43,9 @@ These rules keep it beautiful *and* out of the way.
 | `--constellation` | joined points | networks, AI, integrations |
 | `--horizon` | perspective floor | 3D, depth, futures |
 
-Modifiers: `--fade-center`, `--fade-end`, `--fade-none` (default fades from the
-top), `--soft` (lighter), `--band` (a 16rem strip behind a page head),
+Modifiers: `--fade-center`, `--fade-end`, `--fade-none` (legacy
+names for uniform opacity levels, **not** tonal fades), `--soft`
+(lighter), `--band` (a 16rem strip behind a page head),
 `--desktop` (hidden on phones), `--drift` (slow movement; still when reduced).
 
 Where to use: mastheads, sign-in and checkout grounds, CTA bands, empty canvas

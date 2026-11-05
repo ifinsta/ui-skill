@@ -171,15 +171,13 @@
       viewMatrix(); worldMatrix();
       const unit = Math.max(0.7, R / 160);
 
-      // atmosphere
+      // Flat atmospheric ring and solid disc: volume through geometry, never gradients.
       ctx.globalAlpha = 1;
-      const g = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.22);
-      g.addColorStop(0, rgba(C.accent, 0)); g.addColorStop(0.154, rgba(C.accent, 0.16)); g.addColorStop(0.45, rgba(C.accent, 0.06)); g.addColorStop(1, rgba(C.accent, 0)); // peaks at the limb (R)
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, TAU); ctx.arc(cx, cy, R * 0.96, 0, TAU, true); ctx.fill("evenodd"); // a ring: the gradient would fill its inner circle too
-      // volume: lit from the upper left, the limb a touch deeper
-      const v = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-      v.addColorStop(0, rgba(C.accent, 0.02)); v.addColorStop(0.75, rgba(C.accent, 0.05)); v.addColorStop(1, rgba(C.accent, 0.14));
-      ctx.fillStyle = v; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+      ctx.fillStyle = rgba(C.accent, 0.08);
+      ctx.beginPath(); ctx.arc(cx, cy, R * 1.14, 0, TAU);
+      ctx.arc(cx, cy, R * 0.99, 0, TAU, true); ctx.fill("evenodd");
+      ctx.fillStyle = rgba(C.accent, 0.05);
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
 
       // orbits and satellites behind the globe
       const satScreen = sats.map((s) => { s.ph += s.w * dt; return screen(apply(W, satPos(s)), s.k); });
@@ -261,9 +259,8 @@
         const gx = cx + v[0] * R, gy = cy - v[1] * R;
         const k = Math.min(1, bm.t / 650), fade = bm.t < 650 ? 1 : 1 - (bm.t - 650) / 750;
         const hx = sx + (gx - sx) * k, hy = sy + (gy - sy) * k;
-        const lg = ctx.createLinearGradient(sx, sy, hx, hy);
-        lg.addColorStop(0, rgba(C.accent, 0)); lg.addColorStop(1, rgba(C.accent, 0.9 * fade));
-        ctx.strokeStyle = lg; ctx.lineWidth = 1.4 * unit; ctx.globalAlpha = 1;
+        ctx.strokeStyle = rgba(C.accent, 0.9 * fade);
+        ctx.lineWidth = 1.4 * unit; ctx.globalAlpha = 1;
         ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(hx, hy); ctx.stroke();
         if (k >= 1 && !bm.hit) { bm.hit = true; pts[bm.i].lit = 5200; ripples.push({ i: bm.i, t: 0 }); }
       }

@@ -14,6 +14,22 @@ art, fifteen digital and eleven print examples, and gates that keep the rules ho
 > No third-party code, fonts, CDNs or build step. Plain HTML, CSS, SVG and a
 > little JavaScript, under a strict `default-src 'self'` Content Security Policy.
 
+## Solid-colour design: no gradients
+
+UI Skill now enforces a **strict no-gradients policy** across web,
+Android/mobile, dashboards, charts, animations, 3D, print collateral,
+brand graphics and posters. Prefer solid brand colour, human
+photography, purposeful flat vector composition and strong typography.
+
+```bash
+python3 skills/ui/scripts/gradient_gate.py
+python3 -m unittest discover -s skills/ui/tests -p 'test_gradient_gate.py' -v
+```
+
+CSS/SVG/Canvas/JS violations fail the source gate. Human visual review
+must also reject gradients already flattened into photos, raster art
+or exported PDFs. Read `skills/ui/references/flat-visual-design.md`.
+
 ## Human experience is mandatory
 
 Every design starts with an audience, a real-world task, an emotional and
@@ -55,6 +71,7 @@ skills/ui/
     3d.md                  CSS 3D and responsible WebGL
     density.md             compact design for consoles, admin and other data-dense tools
     feel.md                seed colour, surface levels, glass and tonal feels, mobile patterns
+    flat-visual-design.md  strict no-gradient visual direction
     human-experience.md    all-surface human context and experience contract
     human-photography.md   authentic people imagery, rights and narrative
     emotional-design.md   user uncertainty, agency and trustworthy emotion
@@ -79,6 +96,7 @@ skills/ui/
   scripts/                 check.py, contrast.py, shots.py, art.py, bundle.py, new_component.py
                            print_export.py, print_preflight.py, print_proof.py
                            human_check.py (human context and accountable review)
+                           gradient_gate.py (strict CSS/JS/SVG/HTML gradient checks)
 ```
 
 ## Install
@@ -140,6 +158,7 @@ python3 skills/ui/scripts/check.py           # CSS architecture + HTML accessibi
 python3 skills/ui/scripts/contrast.py        # every text pair, every theme x brand (WCAG + APCA)
 python3 skills/ui/scripts/shots.py           # render every example in light/dark at desktop/phone
 python3 skills/ui/scripts/human_check.py --root skills/ui --check-examples # every example needs human context
+python3 skills/ui/scripts/gradient_gate.py  # rejects gradients in shipped source
 ```
 
 `check.py` enforces BEM naming, tokens-only colours/radii/shadows/z-indexes,
@@ -155,4 +174,4 @@ accent means interactive · status is a word on a tint · data is mono and
 tabular · restrained corners · quiet type · accessible by construction ·
 intrinsic responsive layout · motion explains change · art is decoration ·
 BEM, layered, dependency-free · **human connection, credible expression and
-accountable trust before release**.
+accountable trust before release** · **never use gradients**.

@@ -48,6 +48,15 @@ illustrate a workflow, photograph a real environment without identifiable
 people where permitted, use real diagrams or a deliberate type-first layout.
 Do **not** silently invent a person.
 
+## No synthetic gradient overlays
+
+Never manufacture warmth with a blue-to-purple background, a fake
+spotlight fade or a translucent gradient over a person's face.
+Preserve natural photographic lighting. If type needs separation,
+place it on a **solid** colour panel or genuine negative space.
+Apply this principle to Android mockups, newsletters, course covers
+and posters.
+
 ## Craft
 
 - For editorial and print, place imagery by narrative importance; allow

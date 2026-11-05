@@ -16,8 +16,8 @@
   .c-diagram { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; }
   .c-diagram__frame { border: var(--border-width) solid var(--color-border-default); border-radius: var(--radius-md); background-color: var(--color-bg-surface); padding: var(--space-4); overflow-x: auto; }
   .c-diagram__frame--grid {
-    background-image: radial-gradient(circle at 1px 1px, var(--color-border-default) 1px, transparent 0);
-    background-size: 16px 16px;
+    background-color: var(--color-bg-sunken);
+    background-image: none; /* The clear surface replaces faux dotted texture. */
   }
   .c-diagram__svg { display: block; block-size: auto; max-inline-size: 100%; min-inline-size: 36rem; margin-inline: auto; font-family: var(--font-sans); overflow: visible; } /* width attribute = natural 1:1 size */
   .c-diagram__svg--fluid { min-inline-size: 0; }   /* shrinks with its box, never past its width attribute */

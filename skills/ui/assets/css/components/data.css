@@ -16,9 +16,7 @@
     padding: var(--density-gap);
     border: var(--border-width) solid var(--color-border-default);
     border-radius: var(--radius-md);
-    background:
-      radial-gradient(120% 140% at 100% 0%, var(--color-bg-accent-wash) 0%, transparent 60%),
-      var(--color-bg-surface);
+    background-color: var(--color-bg-surface);
     overflow: hidden;
     isolation: isolate;
   }

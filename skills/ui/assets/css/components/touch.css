@@ -200,8 +200,8 @@
   /* ---- Feel: state layers (tonal) and quiet press (glass) ---- */
   [data-feel="tonal"] :is(.c-button, .c-chip, .c-group__row, .c-tabbar__item, .c-sidebar__item, .c-menu__item) { position: relative; overflow: hidden; isolation: isolate; }
   [data-feel="tonal"] .c-fab { overflow: hidden; isolation: isolate; }   /* stays fixed; still clips its ripple */
-  [data-feel="tonal"] :is(.c-button, .c-chip, .c-group__row, .c-tabbar__item, .c-fab, .c-sidebar__item, .c-menu__item):hover { background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent) 0 0); }
-  [data-feel="tonal"] :is(.c-button, .c-chip, .c-group__row, .c-tabbar__item, .c-fab, .c-sidebar__item, .c-menu__item):active { background-image: linear-gradient(color-mix(in srgb, currentColor 12%, transparent) 0 0); }
+  [data-feel="tonal"] :is(.c-button, .c-chip, .c-group__row, .c-tabbar__item, .c-fab, .c-sidebar__item, .c-menu__item):hover { filter: brightness(0.96); }
+  [data-feel="tonal"] :is(.c-button, .c-chip, .c-group__row, .c-tabbar__item, .c-fab, .c-sidebar__item, .c-menu__item):active { filter: brightness(0.9); }
   [data-feel="tonal"] :is(.c-button, .c-chip, .c-segmented, .c-segmented__label, .c-search) { border-radius: var(--radius-control, var(--radius-sm)); }
   [data-feel="tonal"] .c-button:active { transform: none; }
   [data-feel="glass"] :is(.c-button, .c-group__row, .c-tabbar__item, .c-fab, .c-chip):active { opacity: var(--press-dim); scale: var(--press-scale); transition: opacity var(--duration-fast) var(--ease-standard), scale var(--duration-fast) var(--ease-standard); }

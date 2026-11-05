@@ -80,7 +80,7 @@ zero. Continuous loops (marquee, spin, drift, flow) stop. That means:
 | Stagger | `.c-stagger` on the parent, index from `:nth-child` | lists |
 | Scroll reveal | `animation-timeline: view()` | `.c-reveal` |
 | View transitions | same-document `startViewTransition`, cross-document `@view-transition` | theme switch, page links |
-| Skeleton shimmer | moving gradient, off when reduced | `.c-skeleton` |
+| Skeleton loading | solid opacity pulse, off when reduced | `.c-skeleton` |
 | Outcome draw | stroke-dashoffset on the check | `.c-result--draw` |
 
 ## View transitions

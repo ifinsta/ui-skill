@@ -51,16 +51,10 @@
   .c-textarea { padding-block: var(--space-2); min-block-size: 6rem; line-height: var(--leading-normal); field-sizing: content; }
 
   .c-select {
-    appearance: none;
+    appearance: auto; /* Native accessible chevron instead of painted triangles. */
     padding-inline-end: var(--space-8);
-    background-image:
-      linear-gradient(45deg, transparent 50%, var(--color-fg-muted) 50%),
-      linear-gradient(135deg, var(--color-fg-muted) 50%, transparent 50%);
-    background-position: right 1rem center, right 0.7rem center;
-    background-size: 0.3rem 0.3rem;
-    background-repeat: no-repeat;
+    background-image: none;
   }
-  .c-select:dir(rtl) { background-position: left 0.7rem center, left 1rem center; }
 
   /* Input group: prefix / suffix (currency, units, buttons). */
   .c-input-group {
