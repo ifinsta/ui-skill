@@ -36,6 +36,19 @@ class PrintTests(unittest.TestCase):
                     self.assertAlmostEqual(float(match.group(2)), expected[1], delta=.01)
                 self.assertIn(".c-print-sheet--" + name + " {", css)
 
+    def test_manifest_covers_every_reference_sample(self):
+        import json
+        examples = SKILL / "print" / "examples"
+        entries = json.loads((examples / "manifest.json").read_text(encoding="utf-8"))["samples"]
+        names = [item["name"] for item in entries]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(set(names), {p.stem for p in examples.glob("*.html")})
+        for item in entries:
+            self.assertIn(item["preset"], presets())
+            self.assertGreaterEqual(item["pages"], 1)
+            text = (examples / f"{item['name']}.html").read_text(encoding="utf-8")
+            self.assertEqual(text.count('class="c-print-sheet c-print-sheet--'), item["pages"])
+
     def test_all_examples_have_valid_page_contract(self):
         examples = SKILL / "print" / "examples"
         for path in examples.glob("*.html"):

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "samples": [
+    {
+      "name": "newsletter",
+      "kind": "editorial",
+      "preset": "a4",
+      "pages": 2
+    },
+    {
+      "name": "annual-report",
+      "kind": "editorial",
+      "preset": "a4",
+      "pages": 2
+    },
+    {
+      "name": "brochure",
+      "kind": "corporate",
+      "preset": "a5",
+      "pages": 2
+    },
+    {
+      "name": "business-card",
+      "kind": "corporate",
+      "preset": "business-card",
+      "pages": 1
+    },
+    {
+      "name": "poster",
+      "kind": "marketing",
+      "preset": "a3-poster",
+      "pages": 1
+    },
+    {
+      "name": "invitation",
+      "kind": "marketing",
+      "preset": "a5",
+      "pages": 1
+    },
+    {
+      "name": "invoice",
+      "kind": "transactional",
+      "preset": "us-letter",
+      "pages": 1
+    },
+    {
+      "name": "receipt",
+      "kind": "transactional",
+      "preset": "receipt-80",
+      "pages": 1
+    },
+    {
+      "name": "ticket",
+      "kind": "transactional",
+      "preset": "ticket",
+      "pages": 1
+    },
+    {
+      "name": "certificate",
+      "kind": "credential-specimen",
+      "preset": "certificate",
+      "pages": 1
+    },
+    {
+      "name": "product-label",
+      "kind": "packaging-specimen",
+      "preset": "label-100x75",
+      "pages": 1
+    }
+  ]
+}
