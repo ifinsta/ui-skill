@@ -21,6 +21,21 @@ class PrintTests(unittest.TestCase):
                 self.assertGreater(spec["safe"], 0)
                 self.assertGreater(min(spec["trim"]), spec["safe"] * 2)
 
+    def test_css_named_pages_match_presets(self):
+        import re
+        css = (SKILL / "print" / "assets" / "print.css").read_text(encoding="utf-8")
+        for name, spec in presets().items():
+            with self.subTest(preset=name):
+                page = re.escape(spec["page"])
+                match = re.search(r"@page\s+" + page +
+                    r"\s*\{\s*size:\s*([\d.]+)mm\s+([\d.]+)mm;\s*margin:\s*0;\s*\}", css)
+                self.assertIsNotNone(match, "Missing named print page " + name)
+                if match:
+                    expected = [value + spec["bleed"] * 2 for value in spec["trim"]]
+                    self.assertAlmostEqual(float(match.group(1)), expected[0], delta=.01)
+                    self.assertAlmostEqual(float(match.group(2)), expected[1], delta=.01)
+                self.assertIn(".c-print-sheet--" + name + " {", css)
+
     def test_all_examples_have_valid_page_contract(self):
         examples = SKILL / "print" / "examples"
         for path in examples.glob("*.html"):
