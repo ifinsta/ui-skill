@@ -54,6 +54,43 @@
   .c-feature__title { font-size: var(--text-lg); font-weight: var(--weight-semibold); }
   .c-feature__body { color: var(--color-fg-muted); }
 
+  /* ---- Flow ---- */
+  /* A numbered sequence ("01 Click, 02 Provision, ...") as ONE grouped strip
+     with hairline dividers, never a row of separate cards. Use an <ol>. */
+  .c-flow {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    border: var(--border-width) solid var(--color-border-default);
+    border-radius: var(--radius-xl);
+    background-color: var(--color-bg-surface);
+    overflow: hidden;
+    counter-reset: c-flow;
+  }
+  .c-flow__item {
+    counter-increment: c-flow;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    min-inline-size: 0;
+    /* hairlines between items whatever the wrap: right and bottom edges, trimmed by the strip's overflow */
+    box-shadow: 1px 1px 0 0 var(--color-border-default); /* literal: a 1px hairline drawn as a shadow so wrapped rows share one edge */
+  }
+  .c-flow__item::before {
+    content: "0" counter(c-flow);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-fg-accent);
+  }
+  .c-flow__title { font-size: var(--text-md); font-weight: var(--weight-semibold); }
+  .c-flow__body { font-size: var(--text-sm); color: var(--color-fg-muted); }
+  .c-flow__item > .c-card__preview { margin-block-start: var(--space-2); }
+
   /* ---- Pricing ---- */
   .c-pricing { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); align-items: stretch; }
   .c-pricing__price { display: flex; align-items: baseline; gap: var(--space-1); }
