@@ -43,7 +43,9 @@ anatomy, variants and states.
 - The grouped section card of apps. One per section. Lists and tables go in `__body--flush` or directly after `__head`.
 - Dissolves into the page on phones unless `--keep`.
 
-**Card** `c-card` > `__media` `__icon` `__title` `__body` `__foot` · `--featured` `--link`
+**Card** `c-card` > `__media` `__icon` `__title` `__body` `__foot` `__eyebrow` `__preview` `__go` · `--featured` `--link` `--compare`
+
+`c-card__eyebrow` is a quiet mono label above the title ("Compare", "01 · Source"). `c-card__preview` is a sunken inset that shows the thing itself (a log tail, a status line): it is a well, not a nested card, so it never contains another card; mark it `aria-hidden` unless its text matters. `c-card--compare` is the compact whole-card link (eyebrow, title, one line, `c-card__go` arrow) for comparisons, guides and integrations.
 - Content and marketing: features, pricing, articles. `--link` makes the whole card clickable via the title's link (one link, one tab stop).
 
 **Key/value** `c-kv` > `__key` (`<dt>`) `__value` (`<dd>`): details panes; stacks in narrow containers.
@@ -80,7 +82,7 @@ anatomy, variants and states.
 **Skip link** `c-skip-link`: first element in `<body>`.
 **App shell** `c-shell` (`data-collapsed`) > `c-sidebar` + `c-shell__main` > `c-shell__content`. Sidebar: `__top` (`__brand`, `__mark`, `__wordmark`, `c-env`), `__nav` > `__group-label` + `__group` > `__item[aria-current]` (`__icon`, `__label`, `c-badge`), `__foot` (`c-account`, `__collapse[data-ui=sidebar-toggle]`).
 **Account menu** `c-account` (a `details.c-menu`) > `__trigger` (`__text` > `__name` `__sub`) + `c-menu__panel` with Appearance and Sign out.
-**Site header** `c-site-header` > `__inner` > `__brand` `__nav` (`__link`) `__actions` `__menu` (phone).
+**Site header** `c-site-header` > `__inner` > `__brand` `__nav` (`__link`) `__actions` `__menu` (phone). `--quiet` (add `data-ui="header"`) drops the hairline and blur until the page scrolls, mutes the links, marks the current page with a short underline, and pairs one `c-button--quiet` (Sign in) with one primary button. Without script the hairline simply stays.
 **Site footer** `c-site-footer` > `__grid` (`__title`, `__links`) `__base`.
 **Page head** `c-page-head` > `__text` (`__kicker`, `__title`, `__aside`) + `__actions`.
 **Tabs** `c-tabs[data-ui=tabs]` > `__list[role=tablist]` > `__tab[role=tab]`, `__panel[role=tabpanel]`. Page-level tabs are links with `aria-current`.
@@ -106,7 +108,7 @@ anatomy, variants and states.
 
 ## Public and transactional
 
-**Band** `c-band` (`--tight` `--sunken` `--surface`) > `__head` (`--center`) `__title`. **Masthead** `c-masthead` > `__inner` (`__eyebrow` `__title` `__lede` `__actions` `__media`). **Feature** `c-feature`. **Pricing** `c-pricing` (cards inside, `c-card--featured`), `__price` `__amount` `__period` `__list`. **Logo cloud** `c-logo-cloud` in a `c-marquee`. **CTA** `c-cta`.
+**Band** `c-band` (`--tight` `--sunken` `--surface`) > `__head` (`--center`) `__title`. **Masthead** `c-masthead` > `__inner` (`__eyebrow` `__title` `__lede` `__actions` `__media`). **Feature** `c-feature`. **Pricing** `c-pricing` (cards inside, `c-card--featured`), `__price` `__amount` `__period` `__list`. **Logo cloud** `c-logo-cloud` in a `c-marquee`. **CTA** `c-cta`. **Flow** `c-flow` (an `<ol>`) > `__item` `__title` `__body`: a numbered process as one grouped strip with hairline dividers, each item optionally holding a `c-card__preview`. Not the progress stepper `c-steps` in Navigation.
 **Transactional** `c-page-center` > `c-sheet` > `__section` (`__hero`) `__foot`; `c-who` (who is asking), `c-amount`, `c-receipt` (`__key` `__value` `__total`).
 
 ## Dense tools (workspace.css)
