@@ -52,6 +52,15 @@
   .o-grid--sm { --grid-min: 11rem; }
   .o-grid--lg { --grid-min: 22rem; }
   .o-grid--gap-lg { --grid-gap: var(--space-6); }
+  /* Balanced column caps: prevent orphan rows (e.g. 6 items rendering as 4 + 2). */
+  .o-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .o-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 63.99rem) {
+    .o-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 47.99rem) {
+    .o-grid--2, .o-grid--3 { grid-template-columns: minmax(0, 1fr); }
+  }
 
   /* Split: a sidebar and a main column that stack when the main column
      would fall under --split-main-min. No media query needed. */

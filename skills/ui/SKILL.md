@@ -45,7 +45,7 @@ must sign off release reviews. See `human/README.md` and
 | A console, admin, back office, trading, monitoring or any data-dense tool | `references/density.md` | `examples/console.html` |
 | An app screen, dashboard, settings, table | `references/components.md`, `references/ux-patterns.md` | `examples/dashboard.html` |
 | A checkout, payment, sign-in or any single-task flow | `references/ux-patterns.md` (transactional) | `examples/checkout.html`, `examples/signin.html` |
-| A marketing or landing page | `references/ux-patterns.md` (marketing), `references/art.md` | `examples/landing.html` |
+| A marketing, landing page or website revamp | `references/art-direction.md`, `references/ux-patterns.md` (marketing) | `examples/landing.html` |
 | Print media: newsletters, reports, books, marketing collateral, cards, certificates | `print/README.md`, `print/references/foundations.md` | `print/examples/`, `scripts/print_export.py`, `scripts/print_preflight.py` |
 | Docs or long-form reading | `references/foundations.md` (type) | `examples/docs.html` |
 | Empty, loading, error, success states | `references/ux-patterns.md` (states) | `examples/states.html` |
@@ -73,10 +73,14 @@ and human-context gates, and obtain human review before release.
    compact for data-dense tools, default for everyday apps, comfortable for
    public and transactional pages. Set `data-density` once and let people
    change it.
-2. **Find what exists.** If the project already has tokens or a stylesheet,
-   follow them and bring them up to these rules; do not fork a second system.
-   If it has nothing, vendor `assets/` into the project (see
-   `examples/docs.html` for the three lines that load it).
+2. **Set the visual direction before markup** (`references/art-direction.md`).
+   Pick a surface temperature, hero composition archetype (asymmetric split,
+   editorial typographic lead, product-first workspace, or justified centered
+   focal statement—never blindly default to a centered pill + 6-card grid),
+   and real visual evidence. If the project already has tokens or a stylesheet,
+   follow them and run `check.py --brownfield` (or `--prefix <name>-`); do not
+   fork a second system. If it has nothing, vendor `assets/` into the project
+   (see `examples/docs.html` for the three lines that load it).
 3. **Design the content before the chrome.** What is the one thing this screen
    is for? What is the one primary action? What does it say when empty, loading,
    failed, and done? Write the words first (`references/ux-patterns.md`).
@@ -126,8 +130,10 @@ and human-context gates, and obtain human review before release.
    The brand colour marks identity only.
 7. **Status is a word on a tint**, never colour alone. Errors say what happened
    and what to do next. Never claim an outcome that is not certain.
-8. **Data is mono and tabular**: money with its currency, ids, times, codes.
-   Numbers right-aligned in tables.
+8. **Data is tabular; IDs and tables are mono**: display figures
+   (`c-hero__figure`, `c-stats__value`, `c-pricing__amount`, `c-amount__value`)
+   use proportional display sans with `tabular-nums`; IDs, hashes, codes,
+   receipts and table numbers use `--font-mono`, right-aligned with currency.
 9. **Restrained corners**: 4 / 6 / 8 / 12 / 16. No pill buttons; round is for
    avatars, switches and dots.
 10. **Type is quiet**: sentence case, a short scale, 14 px dense body or 16 px

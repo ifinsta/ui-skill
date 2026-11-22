@@ -87,6 +87,7 @@ skills/ui/
     content-and-voice.md  humane copy, honest error states and editorial voice
     voice.md               voice assistants: turn-taking, captions, barge-in, dictation
     agents.md              agentic platforms: runs, plans, tool calls, approval gates, steering
+    art-direction.md       visual direction, anti-slop composition archetypes, brownfield revamps
     art.md                 page art, illustrations, icons, marks
     review.md              render, look, interact, run the gates
   assets/
@@ -164,8 +165,9 @@ All scripts need only Python 3.9+ (screenshots also need a local Chrome or Chrom
 
 ```bash
 python3 skills/ui/scripts/check.py           # CSS architecture + HTML accessibility + contrast
+python3 skills/ui/scripts/check.py --brownfield --css static/css --html templates/ # existing sites
 python3 skills/ui/scripts/contrast.py        # every text pair, every theme x brand (WCAG + APCA)
-python3 skills/ui/scripts/shots.py           # render every example in light/dark at desktop/phone
+python3 skills/ui/scripts/shots.py --fail-on-overflow # render desktop/phone via CDP + overflow audit
 python3 skills/ui/scripts/human_check.py --root skills/ui --check-examples # every example needs human context
 python3 skills/ui/scripts/gradient_gate.py  # rejects gradients in shipped source
 ```

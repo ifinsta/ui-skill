@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -46,10 +47,48 @@ def _safe_path(root, relative):
     return resolved if resolved.is_relative_to(root.resolve()) else None
 
 
-def validate_catalog(data, root, release=False, check_examples=False):
+def _normalize_template_text(text: str, stem: str) -> str:
+    """Replace the design's filename stem so mad-libs copy-paste across briefs is detected."""
+    cleaned = re.sub(r"\s+", " ", text.strip().lower())
+    if stem and len(stem) >= 2:
+        cleaned = re.sub(rf"\b{re.escape(stem.lower())}\b", "<page>", cleaned)
+    return cleaned
+
+
+def detect_boilerplate(designs: list[dict]) -> list[str]:
+    """Flag repeated mad-libs strings copied across 3+ briefs."""
+    buckets: dict[tuple[str, str], list[str]] = {}
+    for entry in designs:
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            continue
+        path = entry["path"]
+        stem = Path(path).stem.replace("-", " ").replace("_", " ")
+        fields = [
+            ("content.first_use", (entry.get("content") or {}).get("first_use")),
+            ("content.waiting", (entry.get("content") or {}).get("waiting")),
+            ("content.failure_recovery", (entry.get("content") or {}).get("failure_recovery")),
+            ("content.success", (entry.get("content") or {}).get("success")),
+            ("visual.reason", (entry.get("visual") or {}).get("reason")),
+        ]
+        for field_name, val in fields:
+            if isinstance(val, str) and len(val.strip()) >= 16:
+                sig = _normalize_template_text(val, stem)
+                buckets.setdefault((field_name, sig), []).append(path)
+    findings = []
+    for (field_name, _sig), paths in sorted(buckets.items()):
+        if len(paths) >= 3:
+            sample = ", ".join(paths[:3]) + (f" (+{len(paths) - 3} more)" if len(paths) > 3 else "")
+            findings.append(
+                f"{field_name}: identical template boilerplate reused across {len(paths)} briefs ({sample}); write page-specific context"
+            )
+    return findings
+
+
+def validate_catalog(data, root, release=False, check_examples=False, strict_boilerplate=False):
     """Return deterministic, machine-readable errors/warnings, never an empathy score."""
     root = Path(root).resolve()
     report = {"schema_version": 1, "checked": 0, "human_approved": 0,
+              "pending_reviews": 0, "boilerplate_warnings": 0,
               "errors": [], "warnings": [], "structure_valid": False,
               "release_valid": False}
     errors, warnings = report["errors"], report["warnings"]
@@ -194,6 +233,7 @@ def validate_catalog(data, root, release=False, check_examples=False):
             release_errors.append(f"{label}: human sign-off required before release")
 
         if status in {"pending", "agent-reviewed"}:
+            report["pending_reviews"] += 1
             warnings.append(f"{label}: human review pending; this does not pass release")
 
     if check_examples:
@@ -210,6 +250,15 @@ def validate_catalog(data, root, release=False, check_examples=False):
             if extra.startswith(("examples/", "print/examples/")):
                 errors.append(f"{extra}: stale catalog entry (example not present)")
 
+    boilerplate = detect_boilerplate(designs)
+    report["boilerplate_warnings"] = len(boilerplate)
+    if strict_boilerplate:
+        errors.extend(boilerplate)
+    else:
+        warnings.extend(boilerplate)
+        if release:
+            release_errors.extend(boilerplate)
+
     report["structure_valid"] = not errors
     if release:
         errors.extend(release_errors)
@@ -223,20 +272,23 @@ def main(argv=None):
     ap.add_argument("--root", type=Path, default=SKILL)
     ap.add_argument("--check-examples", action="store_true", help="Every HTML example must have a brief")
     ap.add_argument("--release", action="store_true", help="Require human review and minimum rubric scores")
+    ap.add_argument("--strict-boilerplate", action="store_true", help="Fail when 3+ briefs share identical mad-libs template text")
     ap.add_argument("--json", type=Path, help="Save machine-readable report")
     args = ap.parse_args(argv)
     try:
         data = json.loads(args.catalog.read_text(encoding="utf-8"))
-        report = validate_catalog(data, args.root, args.release, args.check_examples)
+        report = validate_catalog(data, args.root, args.release, args.check_examples, args.strict_boilerplate)
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         print(f"Human experience gate could not read catalog: {exc}", file=sys.stderr)
         return 2
     for issue in report["errors"]:
         print("ERROR: " + issue, file=sys.stderr)
     # Summarise pending reviews instead of flooding CI with hundreds of warnings.
+    bp = report.get("boilerplate_warnings", 0)
+    bp_note = f", {bp} boilerplate warning(s)" if bp else ""
     print(f"Human experience: {report['checked']} briefs, {len(report['errors'])} structural/release errors, "
           f"{report['human_approved']} human-reviewed; "
-          f"{len(report['warnings'])} reviews pending. "
+          f"{report.get('pending_reviews', 0)} reviews pending{bp_note}. "
           "Automated validation cannot certify empathy.")
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)

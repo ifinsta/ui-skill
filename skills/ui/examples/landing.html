@@ -17,7 +17,7 @@
   <header class="c-site-header c-site-header--quiet" data-ui="header">
     <div class="o-container c-site-header__inner">
       <a class="c-site-header__brand" href="landing.html">
-        <svg class="c-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="32" height="32" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg>
+        <svg class="c-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="32" height="32" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg>
         Halden
       </a>
       <nav class="c-site-header__nav" aria-label="Main">
@@ -45,31 +45,65 @@
   </header>
 
   <main id="main">
-    <section class="c-masthead" aria-labelledby="hero-title">
-      <div class="c-art c-art--contours c-art--drift" aria-hidden="true"></div>
-      <div class="o-container c-masthead__inner">
-        <a class="c-masthead__eyebrow" href="#features"><span class="c-status c-status--ok">New</span> Mobile money in 14 more countries</a>
-        <h1 class="c-masthead__title" id="hero-title">Get paid by anyone, <em>anywhere</em></h1>
-        <p class="c-masthead__lede">One link takes cards, mobile money and bank transfers. Money lands in your account in a day, with a receipt your customer can actually read.</p>
-        <div class="c-masthead__actions">
-          <a class="c-button c-button--primary c-button--lg" href="signin.html">Start free <svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></a>
-          <a class="c-button c-button--lg" href="checkout.html">See a checkout</a>
+    <section class="c-masthead c-masthead--split" aria-labelledby="hero-title">
+      <div class="o-container c-masthead__grid">
+        <div class="c-masthead__copy">
+          <a class="c-masthead__eyebrow" href="#features"><span class="c-status c-status--ok">New</span> Mobile money in 14 more countries</a>
+          <h1 class="c-masthead__title" id="hero-title">Get paid by anyone, <em>anywhere</em></h1>
+          <p class="c-masthead__lede">One link takes cards, mobile money and bank transfers. Money lands in your account the next working day, with a receipt your customer can actually read.</p>
+          <div class="c-masthead__actions">
+            <a class="c-button c-button--primary c-button--lg" href="signin.html">Start free <svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></a>
+            <a class="c-button c-button--lg" href="checkout.html">See a checkout</a>
+          </div>
+          <div class="c-masthead__proof">
+            <span class="c-masthead__proof-item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg>No monthly fee on Starter</span>
+            <span class="c-masthead__proof-item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg>Next-day settlement</span>
+            <span class="c-masthead__proof-item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg>Works without JavaScript</span>
+          </div>
         </div>
-        <div class="c-masthead__media">
-          <div class="c-tilt c-panel c-panel--keep" data-ui="tilt" data-tilt-max="5">
-            <div class="c-panel__head"><p class="c-panel__title">This month</p><span class="c-status c-status--ok c-status--live">Live</span></div>
-            <div class="c-panel__body o-stack">
-              <div class="o-cluster o-cluster--between o-cluster--baseline">
-                <p class="c-hero__figure">94,302.10<span class="c-hero__unit">USD</span></p>
-                <span class="c-delta c-delta--up">12.4%</span>
+
+        <div class="c-masthead__stage">
+          <div class="c-showcase">
+            <div class="c-showcase__frame">
+              <div class="c-showcase__bar">
+                <p class="c-showcase__title">Halden Studio · Last 30 days</p>
+                <span class="c-status c-status--ok c-status--live">Live</span>
               </div>
-              <svg class="c-chart__svg" viewBox="0 0 640 120" aria-hidden="true">
-                <path class="c-chart__grid" d="M0 30.5H640M0 70.5H640M0 110.5H640"/>
-                <polygon class="c-chart__area c-chart__s1" points="0,110 0,82 58,74 116,78 174,60 232,52 290,57 348,42 406,34 464,38 522,22 580,16 640,6 640,110"/>
-                <polyline class="c-chart__line c-chart__s1" points="0,82 58,74 116,78 174,60 232,52 290,57 348,42 406,34 464,38 522,22 580,16 640,6"/>
-              </svg>
+              <div class="c-showcase__body">
+                <div class="c-showcase__lead">
+                  <div>
+                    <p class="c-showcase__figure">94,302.10<span class="c-showcase__unit">USD</span></p>
+                    <p class="c-showcase__sub">Next payout Monday 3 Nov to •••• 4021</p>
+                  </div>
+                  <span class="c-delta c-delta--up">12.4% vs last month</span>
+                </div>
+                <svg class="c-chart__svg" viewBox="0 0 520 92" aria-hidden="true">
+                  <path class="c-chart__grid" d="M0 18.5H520M0 52.5H520M0 86.5H520"/>
+                  <polygon class="c-chart__area c-chart__s1" points="0,86 0,66 47,60 94,63 141,49 188,43 235,47 282,34 329,28 376,31 423,19 470,14 520,6 520,86"/>
+                  <polyline class="c-chart__line c-chart__s1" points="0,66 47,60 94,63 141,49 188,43 235,47 282,34 329,28 376,31 423,19 470,14 520,6"/>
+                  <circle class="c-chart__point c-chart__s1" cx="520" cy="6" r="3.5"/>
+                </svg>
+                <div class="c-showcase__metrics">
+                  <div class="c-showcase__metric"><span class="c-showcase__metric-label">Payments</span><span class="c-showcase__metric-value">1,284</span></div>
+                  <div class="c-showcase__metric"><span class="c-showcase__metric-label">Success rate</span><span class="c-showcase__metric-value">97.8%</span></div>
+                  <div class="c-showcase__metric"><span class="c-showcase__metric-label">Payout speed</span><span class="c-showcase__metric-value">1 day</span></div>
+                </div>
+                <ul class="c-showcase__rows" role="list">
+                  <li class="c-showcase__row">
+                    <span class="c-showcase__row-main"><span class="c-showcase__row-name">Wanjiru Mwangi</span><span class="c-showcase__row-meta">Mobile money · 2 min ago</span></span>
+                    <span class="c-showcase__row-end"><span class="c-status c-status--ok">Paid</span><span class="c-showcase__row-amount">KES 15,000</span></span>
+                  </li>
+                  <li class="c-showcase__row">
+                    <span class="c-showcase__row-main"><span class="c-showcase__row-name">Amina Kariuki</span><span class="c-showcase__row-meta">Visa •••• 4242 · 18 min ago</span></span>
+                    <span class="c-showcase__row-end"><span class="c-status c-status--ok">Paid</span><span class="c-showcase__row-amount">USD 1,284.00</span></span>
+                  </li>
+                  <li class="c-showcase__row">
+                    <span class="c-showcase__row-main"><span class="c-showcase__row-name">Jonas Weber</span><span class="c-showcase__row-meta">SEPA debit · 41 min ago</span></span>
+                    <span class="c-showcase__row-end"><span class="c-status c-status--warn">Pending</span><span class="c-showcase__row-amount">EUR 86.50</span></span>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <span class="c-tilt__shine" aria-hidden="true"></span>
           </div>
         </div>
       </div>
@@ -104,7 +138,7 @@
           <h2 class="c-band__title" id="features-title">Everything a small business needs to get paid</h2>
           <p class="c-lede">No setup fees, no contracts, no code. Add an API when you grow.</p>
         </div>
-        <ul class="o-grid o-grid--gap-lg" role="list">
+        <ul class="o-grid o-grid--3 o-grid--gap-lg" role="list">
           <li class="c-feature c-reveal"><span class="c-feature__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-card"/></svg></span><h3 class="c-feature__title">Every way to pay</h3><p class="c-feature__body">Cards, mobile money, bank transfer and wallets, chosen by where your customer is.</p></li>
           <li class="c-feature c-reveal"><span class="c-feature__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-zap"/></svg></span><h3 class="c-feature__title">Next-day payouts</h3><p class="c-feature__body">Money settles to your bank by the next working day, every day, with no minimum.</p></li>
           <li class="c-feature c-reveal"><span class="c-feature__icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-receipt"/></svg></span><h3 class="c-feature__title">Receipts people read</h3><p class="c-feature__body">Plain-language receipts in your customer's language and currency.</p></li>
@@ -253,7 +287,7 @@
     <section class="c-band c-band--tight" aria-labelledby="cta-title">
       <div class="o-container">
         <div class="c-cta">
-          <div class="c-art c-art--rosette" aria-hidden="true"></div>
+          <div class="c-art c-art--rosette c-art--subtle" aria-hidden="true"></div>
           <h2 class="c-band__title" id="cta-title">Your first payment, today</h2>
           <p class="c-lede">Free to start. No card needed.</p>
           <a class="c-button c-button--primary c-button--lg" href="signin.html">Create an account</a>
