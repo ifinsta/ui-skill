@@ -12,7 +12,7 @@ anatomy, variants and states.
 | `o-container` | Bounded, centred page column | `--narrow` 720, `--column` 440, `--wide` 1440 |
 | `o-stack` | Vertical rhythm between siblings | `--2xs` `--xs` `--sm` `--lg` `--xl` `--section` |
 | `o-cluster` | Wrapping row: toolbars, tags, actions | `--lg` `--between` `--end` `--center` `--baseline` |
-| `o-grid` | Auto-fitting columns | `--sm` (11rem) `--lg` (22rem) `--gap-lg` |
+| `o-grid` | Auto-fitting columns | `--sm` (11rem) `--lg` (22rem) `--2` (2-col) `--3` (3-col, no orphans) `--gap-lg` |
 | `o-split` | Sidebar + main, stacks by itself | `--end` puts the sidebar last |
 | `o-switcher` | Row that becomes a column under 40rem | |
 | `o-center` | Centred measure | `--text` |
@@ -108,7 +108,7 @@ anatomy, variants and states.
 
 ## Public and transactional
 
-**Band** `c-band` (`--tight` `--sunken` `--surface`) > `__head` (`--center`) `__title`. **Masthead** `c-masthead` > `__inner` (`__eyebrow` `__title` `__lede` `__actions` `__media`). **Feature** `c-feature`. **Pricing** `c-pricing` (cards inside, `c-card--featured`), `__price` `__amount` `__period` `__list`. **Logo cloud** `c-logo-cloud` in a `c-marquee`. **CTA** `c-cta`. **Flow** `c-flow` (an `<ol>`) > `__item` `__title` `__body`: a numbered process as one grouped strip with hairline dividers, each item optionally holding a `c-card__preview`. Not the progress stepper `c-steps` in Navigation.
+**Band** `c-band` (`--tight` `--sunken` `--surface`) > `__head` (`--center`) `__title`. **Masthead** `c-masthead` (`--split` > `__grid` > `__copy` (`__eyebrow` `__title` `__lede` `__actions` `__proof`) + `__stage`) or centered `__inner` (`__eyebrow` `__title` `__lede` `__actions` `__media`). **Showcase** `c-showcase` > `__frame` > `__bar` (`__title`) + `__body` (`__lead` `__figure` `__unit` `__sub` `__metrics` `__rows`). **Feature** `c-feature`. **Pricing** `c-pricing` (cards inside, `c-card--featured`), `__price` `__amount` `__period` `__list`. **Logo cloud** `c-logo-cloud` in a `c-marquee`. **CTA** `c-cta`. **Flow** `c-flow` (an `<ol>`) > `__item` `__title` `__body`: a numbered process as one grouped strip with hairline dividers, each item optionally holding a `c-card__preview`. Not the progress stepper `c-steps` in Navigation.
 **Transactional** `c-page-center` > `c-sheet` > `__section` (`__hero`) `__foot`; `c-who` (who is asking), `c-amount`, `c-receipt` (`__key` `__value` `__total`).
 
 ## Dense tools (workspace.css)

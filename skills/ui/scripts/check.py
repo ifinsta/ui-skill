@@ -2,10 +2,12 @@
 """The design gate. Python 3.9+, standard library only.
 
 Usage
-  check.py                         check the kit's CSS, the examples and the contrast contract
-  check.py --css DIR --html DIR    check another project's stylesheets and pages
+  check.py                                    check the kit's CSS, the examples and the contrast contract
+  check.py --css DIR --html DIR               check another project's stylesheets and pages
+  check.py --brownfield --css DIR --html DIR  audit an existing project without enforcing c-/o-/u- BEM or @layer
+  check.py --prefix ifinsta- --css DIR        allow a project class prefix alongside BEMIT
   check.py --css a.css --html p.html --no-contrast
-  check.py --rules                 print every rule this gate enforces
+  check.py --rules                            print every rule this gate enforces
 
 Exit status 1 when any error is found. Warnings never fail the gate.
 
@@ -56,6 +58,7 @@ HTML
   html/headings      exactly one <h1>, no skipped heading levels
   html/ids           ids are unique; aria-*/for/commandfor/href="#..." references resolve
   html/contract      every class used in a page is defined in the CSS
+  html/primary-cta   at most one visible .c-button--primary per app shell or section (warning)
 CONTRAST
   contrast           every @contrast pair passes in every theme x brand (scripts/contrast.py)
 """
@@ -96,7 +99,13 @@ def strip_comments_keep_lines(text):
     return re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n") + (" LITERAL " if "literal:" in m.group(0) else ""), text, flags=re.S)
 
 
-def check_css(files, rep: Report):
+def class_allowed(cls: str, prefixes: tuple[str, ...] = ()) -> bool:
+    if BEM.match(cls):
+        return True
+    return any(cls.startswith(p) and len(cls) > len(p) for p in prefixes)
+
+
+def check_css(files, rep: Report, *, brownfield: bool = False, prefixes: tuple[str, ...] = ()):
     classes = set()
     for f in files:
         raw = f.read_text(encoding="utf-8")
@@ -107,7 +116,7 @@ def check_css(files, rep: Report):
             rep.error(f"{f}:{line}", "css/no-gradient",
                       "gradients are prohibited; use solid tokens, photography or flat vector geometry")
         is_entry = "@import" in text and "{" not in text.split("@import")[0] and text.count("{") == 0
-        if not is_entry and "@layer" not in text:
+        if not brownfield and not is_entry and "@layer" not in text:
             rep.error(f, "css/layer", "rules are not inside an @layer block")
         lines = text.split("\n")
         in_forced = 0
@@ -131,9 +140,9 @@ def check_css(files, rep: Report):
                     selector = ""
                 for cls in re.findall(r"\.(-?[_a-zA-Z][\w-]*)", re.sub(r"\[[^\]]*\]|url\([^)]*\)|\d+\.\d+", "", selector)):
                     classes.add(cls)
-                    if not BEM.match(cls):
+                    if not brownfield and not class_allowed(cls, prefixes):
                         rep.error(where, "css/bem", f".{cls} is not a BEM name (c-block__element--modifier)")
-                if re.search(r"(?<![\w\"'=&-])#[a-zA-Z][\w-]*", re.sub(r"\[[^\]]*\]", "", selector)) and name not in TOKEN_FILES:
+                if not brownfield and re.search(r"(?<![\w\"'=&-])#[a-zA-Z][\w-]*", re.sub(r"\[[^\]]*\]", "", selector)) and name not in TOKEN_FILES:
                     rep.error(where, "css/no-id", f"id selector in `{selector.strip()}`")
                 for part in selector.split(","):
                     compounds = [c for c in re.split(r"\s+|>|\+|~", part.strip()) if c]
@@ -141,7 +150,7 @@ def check_css(files, rep: Report):
                         rep.warn(where, "css/depth", f"`{part.strip()}` has {len(compounds)} parts")
 
             decl = ";".join(seg.split("{")[-1] for seg in code.split("}"))
-            if name not in TOKEN_FILES and not literal:
+            if not brownfield and name not in TOKEN_FILES and not literal:
                 for m in COLOR_LITERAL.finditer(re.sub(r"var\([^)]*\)|url\([^)]*\)|\"[^\"]*\"|'[^']*'", "", decl)):
                     if in_forced and m.group(0).lower() in SYSTEM_COLORS:
                         continue
@@ -149,13 +158,13 @@ def check_css(files, rep: Report):
                         continue
                     rep.error(where, "css/color-literal", f"literal colour `{m.group(0)}`; use a --color-* token")
             m = re.search(r"border(?:-[a-z-]+)?-radius\s*:\s*([^;]+)", decl)
-            if m and not literal and name not in TOKEN_FILES:
+            if not brownfield and m and not literal and name not in TOKEN_FILES:
                 val = m.group(1).strip()
                 parts = [p for p in re.split(r"\s+(?![^(]*\))", val) if p]
                 if not all(p.startswith("var(--radius") or p in ("0", "50%", "inherit", "100%", "calc(var(--radius-lg)", "!important") for p in parts):
                     rep.error(where, "css/radius", f"radius `{val}`; use var(--radius-*)")
             m = re.search(r"box-shadow\s*:\s*([^;]+)", decl)
-            if m and not literal:
+            if not brownfield and m and not literal:
                 val = m.group(1).strip()
                 for shadow in re.split(r",(?![^(]*\))", val):
                     s = shadow.strip()
@@ -166,15 +175,15 @@ def check_css(files, rep: Report):
                     if float(blur) != 0:
                         rep.error(where, "css/shadow", f"blurred shadow `{s}`; in-flow surfaces are flat (use a hairline)")
             m = re.search(r"z-index\s*:\s*([^;]+)", decl)
-            if m and not literal:
+            if not brownfield and m and not literal:
                 v = m.group(1).strip()
                 if not (v.startswith("var(--z-") or v in ("-1", "0", "1", "auto")):
                     rep.error(where, "css/z-index", f"z-index `{v}`; use var(--z-*)")
             if re.search(r"outline\s*:\s*(none|0)\b", decl) and not literal:
                 rep.error(where, "css/outline-none", "focus outline removed; keep :focus-visible visible")
-            if "!important" in decl and not literal and name not in FREE_FILES and "utilities" not in name:
+            if not brownfield and "!important" in decl and not literal and name not in FREE_FILES and "utilities" not in name:
                 rep.error(where, "css/important", "!important outside reset/utilities")
-            if not literal:
+            if not brownfield and not literal:
                 for m in PHYSICAL.finditer(decl):
                     prop = m.group(1).lower()
                     if prop in ("left", "right") and not re.search(rf"(?<![\w-]){prop}\s*:", decl):
@@ -191,7 +200,7 @@ def check_css(files, rep: Report):
             if prelude.strip().startswith("@"):
                 continue
             for cls in re.findall(r"\.(-?[_a-zA-Z][\w-]*)", re.sub(r"\[[^\]]*\]|url\([^)]*\)|\d*\.\d+", "", prelude)):
-                if cls not in classes and not BEM.match(cls):
+                if not brownfield and cls not in classes and not class_allowed(cls, prefixes):
                     rep.error(f, "css/bem", f".{cls} is not a BEM name")
                 classes.add(cls)
     return classes
@@ -288,7 +297,7 @@ def has_name(entry):
     return False
 
 
-def check_html(files, css_classes, rep: Report):
+def check_html(files, css_classes, rep: Report, *, brownfield: bool = False):
     for f in files:
         html = f.read_text(encoding="utf-8")
         p = Page()
@@ -310,9 +319,17 @@ def check_html(files, css_classes, rep: Report):
         for line in p.inline_scripts:
             rep.error(f"{f}:{line}", "html/csp", "inline <script> body; load a same-origin file")
 
+        shell_primaries = []
         for e in els:
-            tag, a, _, line, anc = e[0], e[1], e[2], e[3], e[4]
+            tag, a, _, line, anc, anc_attrs = e[0], e[1], e[2], e[3], e[4], e[5]
             where = f"{f}:{line}"
+            cls_tokens = set(a.get("class", "").split())
+            if "c-button--primary" in cls_tokens and "dialog" not in anc and "hidden" not in a:
+                anc_classes = [set(aa.get("class", "").split()) for aa in anc_attrs]
+                in_demo = any("c-demo-section" in cs or "c-theme-tile" in cs for cs in anc_classes)
+                in_shell_main = any("c-shell__main" in cs for cs in anc_classes)
+                if in_shell_main and not in_demo:
+                    shell_primaries.append(line)
             if "style" in a:
                 rep.error(where, "html/csp", f"style=\"\" on <{tag}>; use a class")
             for attr in ("src", "href", "srcset", "poster", "data"):
@@ -323,7 +340,6 @@ def check_html(files, css_classes, rep: Report):
                 rep.error(where, "html/alt", "<img> without alt (use alt=\"\" for decoration)")
             if tag == "svg" and "svg" not in anc:
                 hidden = a.get("aria-hidden") == "true"
-                named = a.get("role") == "img" and (a.get("aria-label") or a.get("aria-labelledby") or "<title" in html[html.find("<svg", 0):][:0])
                 if not hidden and a.get("role") != "img":
                     rep.error(where, "html/alt", "<svg> is neither aria-hidden nor role=\"img\"")
                 elif a.get("role") == "img" and not (a.get("aria-label") or a.get("aria-labelledby")):
@@ -339,6 +355,10 @@ def check_html(files, css_classes, rep: Report):
             ti = a.get("tabindex")
             if ti and ti.lstrip("-").isdigit() and int(ti) > 0:
                 rep.error(where, "html/tabindex", f"tabindex=\"{ti}\" breaks the reading order")
+
+        if len(shell_primaries) > 1:
+            rep.warn(f"{f}:{shell_primaries[1]}", "html/primary-cta",
+                     f"{len(shell_primaries)} visible .c-button--primary elements in .c-shell__main (lines {shell_primaries}); keep one primary action per view")
 
         has_skip = any(e[0] == "a" and e[1].get("href") == "#main" for e in els)
         if not has_skip:
@@ -362,7 +382,7 @@ def check_html(files, css_classes, rep: Report):
             if ref not in p.ids:
                 rep.error(f"{f}:{line}", "html/ids", f"{kind}=\"{ref}\" points at no element")
 
-        if css_classes is not None:
+        if not brownfield and css_classes is not None:
             missing = {}
             for c, line in p.classes:
                 if c not in css_classes and not c.startswith("js-"):
@@ -375,6 +395,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--css", nargs="*", default=[SKILL / "assets/css", SKILL / "examples"])
     ap.add_argument("--html", nargs="*", default=[SKILL / "examples"])
+    ap.add_argument("--brownfield", action="store_true",
+                    help="audit an existing project without enforcing kit BEM prefixes, @layer, or class contract")
+    ap.add_argument("--prefix", action="append", default=[],
+                    help="allow an additional class prefix (e.g. --prefix ifinsta-) in css/bem")
     ap.add_argument("--no-contrast", action="store_true")
     ap.add_argument("--rules", action="store_true")
     args = ap.parse_args(argv)
@@ -383,12 +407,13 @@ def main(argv=None) -> int:
         return 0
     rep = Report()
     files = css_files(args.css)
-    classes = check_css(files, rep) if files else None
+    prefixes = tuple(args.prefix)
+    classes = check_css(files, rep, brownfield=args.brownfield, prefixes=prefixes) if files else None
     pages = []
     for h in args.html:
         h = Path(h)
         pages += sorted(h.rglob("*.html")) if h.is_dir() else [h]
-    check_html(pages, classes, rep)
+    check_html(pages, classes, rep, brownfield=args.brownfield)
     status = 0
     if not args.no_contrast:
         token_files = [f for f in files if f.name in TOKEN_FILES]
