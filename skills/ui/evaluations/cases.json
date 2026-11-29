@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "android-pos",
+      "prompt": "Design independent Android POS screens for checkout, pending payment and receipt on a shared low-connectivity phone.",
+      "checks": [
+        "native layout",
+        "48 dp targets",
+        "safe pending recovery",
+        "separate screens"
+      ]
+    },
+    {
+      "id": "inventory",
+      "prompt": "Build an inventory workspace with realistic dense rows, search and stock status.",
+      "checks": [
+        "density",
+        "keyboard",
+        "status labels",
+        "responsive"
+      ]
+    },
+    {
+      "id": "checkout",
+      "prompt": "Design a mobile checkout with explicit fees and interrupted payment recovery.",
+      "checks": [
+        "total clarity",
+        "no duplicate payment",
+        "error recovery"
+      ]
+    },
+    {
+      "id": "offline",
+      "prompt": "Design an offline error state that preserves a user's unsaved work.",
+      "checks": [
+        "truthful status",
+        "retry",
+        "preserve work"
+      ]
+    },
+    {
+      "id": "academy",
+      "prompt": "Create an academy catalogue and course hero with independently composed artwork.",
+      "checks": [
+        "native aspect ratios",
+        "provenance",
+        "no gradients"
+      ]
+    },
+    {
+      "id": "report",
+      "prompt": "Design a financial report for print with realistic totals and clear hierarchy.",
+      "checks": [
+        "numeric typography",
+        "page geometry",
+        "readability"
+      ]
+    },
+    {
+      "id": "brownfield",
+      "prompt": "Improve an existing website using its existing components and tokens.",
+      "checks": [
+        "no parallel design system",
+        "responsive",
+        "accessible"
+      ]
+    },
+    {
+      "id": "agent",
+      "prompt": "Design an agent approval screen for a potentially destructive action.",
+      "checks": [
+        "consequence",
+        "cancel",
+        "evidence",
+        "explicit approval"
+      ]
+    },
+    {
+      "id": "poster",
+      "prompt": "Design a solid-colour promotional poster with a clear typographic hierarchy.",
+      "checks": [
+        "no gradients",
+        "legibility",
+        "print readiness"
+      ]
+    }
+  ]
+}

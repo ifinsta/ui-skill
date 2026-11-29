@@ -63,6 +63,10 @@ must sign off release reviews. See `human/README.md` and
 Always finish with `references/review.md`: render, look, run the technical
 and human-context gates, and obtain human review before release.
 
+## Route the task before implementation
+
+Read `references/task-routing.md` and select a scope. For native Android, use `platforms/android/README.md` instead of treating the mobile HTML example as native implementation. Select an appropriate profile from `profiles/README.md`. Preserve the project's existing architecture and the no-gradient contract. The bundled web kit ships without fonts; project-owned licensed self-hosted fonts may be used where justified. Use proportional tabular numerals for display metrics and monospace for aligned data columns and identifiers.
+
 ## How to work
 
 0. **Write the human-experience brief first.** Who is this for, what is

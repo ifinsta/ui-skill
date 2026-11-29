@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import sys
 import tempfile
@@ -24,6 +25,12 @@ class HumanGateTests(unittest.TestCase):
             encoding="utf-8")
         self.brief = json.loads(
             (SKILL / "human" / "templates" / "brief.json").read_text(encoding="utf-8"))
+
+    def bind_review(self, design):
+        path = design["path"]
+        design["review"]["artifacts"] = {
+            path: hashlib.sha256((self.root / path).read_bytes()).hexdigest()
+        }
 
     def check(self, *, release=False, coverage=False, data=None):
         return validate_catalog(data if data is not None else self.brief,
@@ -50,9 +57,13 @@ class HumanGateTests(unittest.TestCase):
                        ("context", "clarity", "trust", "agency", "inclusion", "expression")}
         }
         design["evidence"]["proofs"] = ["tests/fixtures/proof-reference"]
+        self.bind_review(design)
         report = self.check(release=True)
         self.assertEqual(report["errors"], [])
         self.assertTrue(report["release_valid"])
+        self.assertFalse(self.check()["release_valid"], "structural mode is not release verification")
+        (self.root / design["path"]).write_text("Changed after review", encoding="utf-8")
+        self.assertTrue(any("stale approval" in e for e in self.check(release=True)["errors"]))
 
     def test_rejects_unsafe_traversal_and_duplicate_paths(self):
         second = copy.deepcopy(self.brief["designs"][0])
@@ -101,6 +112,7 @@ class HumanGateTests(unittest.TestCase):
                        ("context", "clarity", "trust", "agency", "inclusion", "expression")}
         }
         design["evidence"]["proofs"] = ["review-layout-01"]
+        self.bind_review(design)
         self.assertTrue(any("unverified" in e for e in self.check(release=True)["errors"]))
         design["visual"]["assets"][0]["consent_decision"] = "granted"
         self.assertTrue(self.check(release=True)["release_valid"])
