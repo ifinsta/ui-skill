@@ -1,6 +1,4 @@
 """Regression coverage for v2 reliability checks."""
-import contextlib
-import io
 import sys
 import tempfile
 import unittest
@@ -17,7 +15,7 @@ class ReliabilityTests(unittest.TestCase):
     def test_missing_contrast_contract_not_verified(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "tokens.css"
-            path.write_text(":root { --color-bg: #fff; }", encoding="utf-8")
+            path.write_text("@layer tokens { :root { --color-bg: #fff; } }", encoding="utf-8")
             self.assertEqual(contrast.main(["--css", str(path)]), 2)
             self.assertEqual(check.main(["--css", str(path), "--html"]), 2)
 
