@@ -342,6 +342,9 @@ def main(argv=None) -> int:
     raw = "\n".join(p.read_text(encoding="utf-8") for p in args.css)
     blocks = parse_blocks(raw)
     pairs = re.findall(r"@contrast\s+([\w-]+)\s+([\w-]+)\s+([\d.]+)", raw)
+    if not pairs and not args.table:
+        print("NOT VERIFIED: no @contrast pairs found", file=sys.stderr)
+        return 2
     surfaces = re.findall(r"@surface\s+([\w-]+)\s+([\w-]+)\s+([\d.]+)", raw)
     brands = [None] + sum((m.split() for m in re.findall(r"@brand\s+([\w ]+)", raw)), [])
     feels = [None] + sum((m.split() for m in re.findall(r"@feel\s+([\w ]+)", raw)), [])
@@ -394,6 +397,9 @@ def main(argv=None) -> int:
                         print(f"warn {label:16} {a_n} vs {b_n} {ratio:.2f}:1 (advise {minimum}): "
                               "surfaces may merge in a bright room; rely on the hairline")
     print(f"\n{checked} pairs checked, {failures} failed, {warnings} advisory warnings")
+    if not checked and not failures:
+        print("NOT VERIFIED: no applicable contrast pairs", file=sys.stderr)
+        return 2
     return 1 if failures else 0
 
 

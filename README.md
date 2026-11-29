@@ -65,7 +65,7 @@ python3 -m unittest discover -s skills/ui/human/tests -v
 
 ```
 skills/ui/
-  SKILL.md                 the skill: when to use it, the workflow, the 19 rules
+  SKILL.md                 the skill: when to use it, the workflow, the 20 rules
   references/              the guides
     foundations.md         colour, type, space, shape, depth, icons, layout
     architecture.md        layers (ITCSS), BEM naming, token tiers, adding components
@@ -186,3 +186,7 @@ tabular · restrained corners · quiet type · accessible by construction ·
 intrinsic responsive layout · motion explains change · art is decoration ·
 BEM, layered, dependency-free · **human connection, credible expression and
 accountable trust before release** · **never use gradients**.
+
+## Design system v2 foundation
+
+See [Android](skills/ui/platforms/android/README.md), [design profiles](skills/ui/profiles/README.md), [task routing](skills/ui/references/task-routing.md), and [agent evaluations](skills/ui/evaluations/README.md). The native Android guidance complements rather than replaces the web kit. Contrast checks without a test contract exit 2 (not verified); explicitly use `--no-contrast` for a deliberately scoped structural audit. Release review requires hashes of the reviewed artifacts and their dependencies.
