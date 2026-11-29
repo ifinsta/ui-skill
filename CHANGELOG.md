@@ -1,0 +1,15 @@
+# Changelog
+
+This file records user-facing changes from the public-release preparation onward. Earlier development history remains in Git. Versions in plugin metadata are not evidence of a published release.
+
+## Unreleased
+
+- Added Apache-2.0 licensing, notices, community contribution and security documentation.
+- Documented asset provenance, public-release gates and limitations of automated verification.
+- Made sign-in and payment specimens non-collecting and changed example emails to reserved domains.
+- Added privacy regressions, least-privilege CI and a redacted history/working-tree secret scan using a pinned, checksum-verified Gitleaks release.
+- Clarified installation, optional tooling and public project positioning.
+
+## Previous development baseline
+
+Plugin metadata: 1.3.0. The v2 foundation includes reliable contrast and gradient checks, native Android guidance, revision-bound human review, task profiles, and an agent evaluation protocol. Native Android and human approval are not certified by these source checks. See the Git history for earlier changes.
