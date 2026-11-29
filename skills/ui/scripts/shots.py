@@ -196,43 +196,53 @@ class _CDPClient:
 
 
 def _start_cdp_chrome(chrome: str, user_data_dir: str):
+    # Chrome writes its selected debugging port to the fresh profile. Do not
+    # depend on the formatting of stderr or block on a pipe that stops draining.
+    profile = Path(user_data_dir)
+    log = profile / "startup.log"
+    port_file = profile / "DevToolsActivePort"
     cmd = [
-        chrome,
-        "--headless=new",
-        "--no-sandbox",
-        "--disable-gpu",
-        "--hide-scrollbars",
-        "--remote-debugging-port=0",
+        chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
+        "--disable-dev-shm-usage", "--hide-scrollbars",
+        "--no-first-run", "--no-default-browser-check",
+        "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0",
         f"--user-data-dir={user_data_dir}",
-        "--window-size=1280,1800",
-        "about:blank",
+        "--window-size=1280,1800", "about:blank",
     ]
-    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-    port = None
-    deadline = time.monotonic() + 15.0
-    assert proc.stderr is not None
-    while time.monotonic() < deadline:
-        line = proc.stderr.readline()
-        if not line:
+    with log.open("wb") as stderr:
+        proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=stderr)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    deadline = time.monotonic() + 45.0
+    try:
+        while time.monotonic() < deadline:
             if proc.poll() is not None:
                 break
-            time.sleep(0.05)
-            continue
-        m = re.search(r"DevTools listening on ws://127\.0\.0\.1:(\d+)/", line)
-        if m:
-            port = int(m.group(1))
-            break
-    if port is None:
-        proc.kill()
-        raise RuntimeError("Could not bind Chrome DevTools debugging port")
-    # Fetch the first page target WebSocket URL.
-    with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/list", timeout=10) as resp:
-        targets = json.loads(resp.read().decode("utf-8"))
-    page_target = next((t for t in targets if t.get("type") == "page" and t.get("webSocketDebuggerUrl")), None)
-    if page_target is None:
-        proc.kill()
-        raise RuntimeError("No inspectable Chrome page target found")
-    return proc, page_target["webSocketDebuggerUrl"]
+            try:
+                port = int(port_file.read_text(encoding="utf-8").splitlines()[0])
+                if not 1 <= port <= 65535:
+                    raise ValueError("invalid DevTools port")
+                with opener.open(f"http://127.0.0.1:{port}/json/list", timeout=2) as resp:
+                    targets = json.loads(resp.read().decode("utf-8"))
+                for target in targets:
+                    if target.get("type") != "page":
+                        continue
+                    ws = target.get("webSocketDebuggerUrl", "")
+                    url = urllib.parse.urlparse(ws)
+                    if url.scheme == "ws" and url.hostname in ("127.0.0.1", "localhost") and url.port == port:
+                        return proc, ws
+            except (OSError, ValueError, IndexError):
+                pass
+            time.sleep(0.1)
+        raise RuntimeError("Chrome DevTools startup failed: " + log.read_text(encoding="utf-8", errors="replace")[-2000:])
+    except BaseException:
+        if proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=5)
+        raise
 
 
 AUDIT_JS = """(() => {
@@ -372,10 +382,11 @@ def main(argv=None) -> int:
         try:
             captured, overflows = _capture_with_cdp(chrome, jobs, args.dpr)
         except Exception as exc:
-            print(f"warn: CDP capture failed ({exc}); falling back to CLI --screenshot", file=sys.stderr)
+            print(f"warn: CDP capture failed ({exc})", file=sys.stderr)
             if args.fail_on_overflow:
                 print("NOT VERIFIED: required CDP layout audit unavailable", file=sys.stderr)
                 return 2
+            print("Falling back to screenshot-only capture (no layout audit)", file=sys.stderr)
             captured = _capture_cli_fallback(chrome, jobs)
     finally:
         srv.shutdown()
