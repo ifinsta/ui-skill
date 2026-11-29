@@ -4,6 +4,10 @@ This file records user-facing changes from the public-release preparation onward
 
 ## Unreleased
 
+- Hardened known false-pass cases in HTML names and external-resource checks, CSS layer inspection, gradient and screenshot auditing.
+- Preserved strings, local URL suffixes and repeated layered imports in the bundler; unsupported conditional imports fail closed. Ad-hoc contrast checks now enforce an explicit minimum.
+- Corrected agent activity-list semantics and added an agent verification/evidence contract and adversarial regression tests.
+
 - Added Apache-2.0 licensing, notices, community contribution and security documentation.
 - Documented asset provenance, public-release gates and limitations of automated verification.
 - Made sign-in and payment specimens non-collecting and changed example emails to reserved domains.

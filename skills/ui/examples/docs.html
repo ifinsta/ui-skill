@@ -46,7 +46,7 @@
           <div class="c-code">
             <div class="c-code__bar"><span>shell</span><button class="c-button c-button--quiet c-button--sm" type="button" data-ui="copy" data-copy-target="#code-copy" hidden><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-copy"/></svg><span class="c-button__label">Copy</span></button></div>
             <pre class="c-code__pre" id="code-copy" tabindex="0"><code><span class="tok-f">cp</span> -r skills/ui/assets <span class="tok-s">./static/ui</span>
-<span class="tok-f">python3</span> skills/ui/scripts/bundle.py <span class="tok-p">&gt;</span> <span class="tok-s">./static/ui/ui.min.css</span>   <span class="tok-c"># optional: one file</span></code></pre>
+<span class="tok-f">python3</span> skills/ui/scripts/bundle.py --entry static/ui/css/ui.css --out static/ui/ui.min.css --minify   <span class="tok-c"># optional: one file</span></code></pre>
           </div>
 
           <h2 id="link">2. Link it in the head</h2>

@@ -19,54 +19,81 @@ import sys
 from pathlib import Path
 
 ENTRY = Path(__file__).resolve().parent.parent / "assets/css/ui.css"
-IMPORT = re.compile(r'@import\s+url\(\s*["\']?([^"\')]+)["\']?\s*\)\s*([^;]*);')
-URL = re.compile(r'url\(\s*(["\']?)(?!data:|https?:|/|#)([^"\')]+)\1\s*\)')
+# A conservative local-kit bundler, not a full CSS compiler. Recognize quoted
+# strings/comments before imports and URLs; reject unsupported import syntax
+# rather than silently discard its conditions.
+STRING = r"""(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')"""
+COMMENT = r"/\*.*?\*/"
+URL = r"url\(\s*(?:" + STRING + r"|[^)\s]+)\s*\)"
+TOKENS = re.compile(
+    r"(?P<comment>" + COMMENT + r")|(?P<import>@import\b[^;]*;)"
+    r"|(?P<url>" + URL + r")|(?P<string>" + STRING + r")|(?P<badimport>@import\b)",
+    re.I | re.S,
+)
+IMPORT = re.compile(
+    r"@import\s+(?:url\(\s*(?P<url>" + STRING + r"|[^)\s]+)\s*\)|(?P<string>" + STRING + r"))\s*"
+    r"(?P<layer>layer(?:\([a-zA-Z_][\w.-]*\))?)?\s*;", re.I
+)
+
+
+def unquote(value):
+    return value[1:-1] if value[:1] in ("'", '"') else value
 
 
 def strip_comments(css: str) -> str:
-    return re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    # A comment can separate CSS tokens, so retain an empty delimiter.
+    return TOKENS.sub(lambda m: "/**/" if m.lastgroup == "comment" else m.group(), css)
 
 
 def minify(css: str) -> str:
-    css = re.sub(r"\s+", " ", css)
-    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
-    css = css.replace(";}", "}")
-    return css.strip() + "\n"
+    # Avoid changing quoted content, selectors, custom properties or calc().
+    # Conservative compression removes comment bodies and outer whitespace.
+    return strip_comments(css).strip() + "\n"
 
 
 def inline(path: Path, out_dir: Path, seen: set, keep_comments: bool) -> str:
     path = path.resolve()
     if path in seen:
-        return ""
+        raise ValueError(f"cyclic CSS import: {path}")
     seen.add(path)
-    css = path.read_text(encoding="utf-8")
-    if not keep_comments:
-        css = strip_comments(css)
+    try:
+        css = path.read_text(encoding="utf-8")
 
-    def fix_url(m):
-        target = (path.parent / m.group(2)).resolve()
-        rel = os.path.relpath(target, out_dir).replace(os.sep, "/")
-        return f'url("{rel}")'
+        def replace(m):
+            value = m.group()
+            kind = m.lastgroup
+            if kind == "comment":
+                return value if keep_comments else "/**/"
+            if kind == "string":
+                return value
+            if kind in ("import", "badimport"):
+                match = IMPORT.fullmatch(value)
+                if not match:
+                    raise ValueError(f"unsupported CSS import (conditions must be preserved): {value}")
+                name = unquote(match.group("url") or match.group("string"))
+                if re.match(r"^(?:[a-z][a-z0-9+.-]*:|/|#)", name, re.I) or any(c in name for c in ("\\", "?", "#", "%")):
+                    raise ValueError(f"unsupported non-local or escaped CSS import: {name}")
+                body = inline(path.parent / name, out_dir, seen, keep_comments)
+                layer = match.group("layer")
+                if layer:
+                    label = layer[6:-1] if layer.lower().startswith("layer(") else ""
+                    return f"@layer {label} {{\n{body}\n}}"
+                return body
+            name = unquote(value[value.index("(")+1:-1].strip())
+            if re.match(r"^(?:[a-z][a-z0-9+.-]*:|/|#)", name, re.I):
+                return value
+            if "\\" in name:
+                raise ValueError(f"unsupported escaped relative CSS URL: {name}")
+            # Preserve fragment/query suffixes and percent encoding.
+            target, suffix = re.match(r"^([^?#]*)(.*)$", name).groups()
+            rel = os.path.relpath(path.parent / target, out_dir).replace(os.sep, "/")
+            if any(c in rel for c in ('"', "\n", "\r")):
+                raise ValueError("unsupported CSS URL path")
+            return f'url("{rel}{suffix}")'
 
-    def do_import(m):
-        child = path.parent / m.group(1)
-        layer = m.group(2).strip()
-        body = inline(child, out_dir, seen, keep_comments)
-        if layer.startswith("layer("):
-            return f"@layer {layer[6:-1]} {{\n{body}\n}}"
-        return body
-
-    # Inline imports behind placeholders so their url()s are not rewritten twice.
-    bodies = []
-
-    def hold(m):
-        bodies.append(do_import(m))
-        return f"/*__import_{len(bodies) - 1}__*/"
-
-    css = URL.sub(fix_url, IMPORT.sub(hold, css))
-    for i, body in enumerate(bodies):
-        css = css.replace(f"/*__import_{i}__*/", body)
-    return css
+        return TOKENS.sub(replace, css)
+    finally:
+        seen.remove(path)
 
 
 def main(argv=None) -> int:
@@ -77,11 +104,11 @@ def main(argv=None) -> int:
     ap.add_argument("--keep-comments", action="store_true")
     args = ap.parse_args(argv)
     out_dir = (args.out.parent if args.out else args.entry.parent).resolve()
-    css = inline(args.entry, out_dir, set(), args.keep_comments)
-    # The layer order statement must stay first.
-    order = re.search(r"@layer\s+[\w\s,]+;", css)
-    if order:
-        css = order.group(0) + "\n" + css.replace(order.group(0), "", 1)
+    try:
+        css = inline(args.entry, out_dir, set(), args.keep_comments)
+    except (OSError, ValueError) as exc:
+        print(f"NOT VERIFIED: {exc}", file=sys.stderr)
+        return 2
     if args.minify:
         css = minify(css)
     if args.out:
