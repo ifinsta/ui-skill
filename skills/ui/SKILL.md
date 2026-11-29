@@ -11,6 +11,10 @@ It carries its own kit (`assets/`), worked examples (`examples/`), deep guides
 (`references/`) and gates (`scripts/`). Everything is plain HTML, CSS, SVG and a
 little JavaScript: **no third-party code, fonts, CDNs or build step.**
 
+## Agent fast path
+
+Read `references/task-routing.md` and `references/verification-contract.md` first. Inspect the existing design, choose one profile and platform, and load only the relevant surface references below. Verify the actual deliverable; distinguish PASS, FAIL, NOT VERIFIED and NOT APPLICABLE. A screenshot is not functional implementation, and a passing source gate is not human approval.
+
 ## Non-negotiable visual direction: absolutely no gradients
 
 The visual identity uses **solid brand colours**, intentional hierarchy,

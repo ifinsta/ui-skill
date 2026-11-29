@@ -330,14 +330,23 @@ def main(argv=None) -> int:
     ap.add_argument("--css", nargs="+", type=Path, default=DEFAULT_CSS)
     ap.add_argument("--table", action="store_true", help="print resolved colour tokens")
     ap.add_argument("--quiet", action="store_true", help="only print failures")
+    ap.add_argument("--minimum", type=float, default=4.5, help="minimum WCAG ratio for an ad-hoc pair")
     args = ap.parse_args(argv)
+    if not 1 <= args.minimum <= 21:
+        ap.error("--minimum must be between 1 and 21")
+    if args.colors and len(args.colors) != 2:
+        ap.error("provide exactly two colours for an ad-hoc check")
 
     if len(args.colors) == 2:
         t = Theme([], "light", None)
         fg, bg = (t.eval(c, 0) for c in args.colors)
+        if bg[3] != 1:
+            print("NOT VERIFIED: background must be opaque", file=sys.stderr)
+            return 2
         fg = over(fg, bg)
-        print(f"WCAG {wcag_ratio(fg, bg):.2f}:1   APCA Lc {apca_lc(fg, bg):.1f}")
-        return 0
+        ratio = wcag_ratio(fg, bg)
+        print(f"WCAG {ratio:.2f}:1   APCA Lc {apca_lc(fg, bg):.1f}")
+        return 0 if ratio + 1e-9 >= args.minimum else 1
 
     raw = "\n".join(p.read_text(encoding="utf-8") for p in args.css)
     blocks = parse_blocks(raw)

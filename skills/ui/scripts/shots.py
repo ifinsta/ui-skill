@@ -268,7 +268,9 @@ def _capture_with_cdp(chrome: str, jobs: list[tuple[str, int, int, Path]], dpr_o
                     "awaitPromise": True,
                 })
                 audit_res = client.call("Runtime.evaluate", {"expression": AUDIT_JS, "returnByValue": True})
-                audit = json.loads(audit_res.get("result", {}).get("value", "{}"))
+                audit = json.loads(audit_res["result"]["value"])
+                if not all(isinstance(audit.get(k), (int, float)) for k in ("overflow", "brokenImages", "scrollWidth", "innerWidth")):
+                    raise RuntimeError("Incomplete viewport audit")
                 shot = client.call("Page.captureScreenshot", {"format": "png", "fromSurface": True})
                 dest.write_bytes(base64.b64decode(shot["data"]))
                 captured += 1
@@ -277,6 +279,7 @@ def _capture_with_cdp(chrome: str, jobs: list[tuple[str, int, int, Path]], dpr_o
                     overflows += 1
                     notes.append(f"OVERFLOW +{audit['overflow']}px (scrollWidth={audit['scrollWidth']} > {audit['innerWidth']})")
                 if audit.get("brokenImages", 0) > 0:
+                    overflows += 1
                     notes.append(f"BROKEN_IMAGES={audit['brokenImages']}")
                 suffix = f"  [{' ; '.join(notes)}]" if notes else ""
                 print(f"{dest}{suffix}")
@@ -333,7 +336,18 @@ def main(argv=None) -> int:
     else:
         pages = sorted((root / "examples").glob("*.html")) or sorted(root.glob("*.html"))
 
-    chrome = find_chrome()
+    if not pages or not args.themes or not args.widths:
+        print("NOT VERIFIED: no pages or viewport combinations", file=sys.stderr)
+        return 2
+    if any(w <= 0 for w in args.widths) or args.height <= 0 or (args.dpr is not None and args.dpr <= 0):
+        ap.error("viewport dimensions and DPR must be positive")
+    if any(not page.resolve().is_relative_to(root) for page in pages):
+        ap.error("pages must be within --root")
+    try:
+        chrome = find_chrome()
+    except (OSError, RuntimeError, SystemExit) as exc:
+        print(f"NOT VERIFIED: {exc}", file=sys.stderr)
+        return 2
     args.out.mkdir(parents=True, exist_ok=True)
     srv, port = serve(root)
     jobs: list[tuple[str, int, int, Path]] = []
@@ -347,15 +361,27 @@ def main(argv=None) -> int:
                 dest = args.out / f"{page.stem}--{theme}{'-' + args.brand if args.brand else ''}--{width}.png"
                 jobs.append((url, width, height, dest))
 
+    if len({job[3] for job in jobs}) != len(jobs):
+        srv.shutdown()
+        print("NOT VERIFIED: screenshot output names collide", file=sys.stderr)
+        return 2
+    for _, _, _, dest in jobs:
+        dest.unlink(missing_ok=True)
     overflows = 0
     try:
         try:
-            _captured, overflows = _capture_with_cdp(chrome, jobs, args.dpr)
+            captured, overflows = _capture_with_cdp(chrome, jobs, args.dpr)
         except Exception as exc:
             print(f"warn: CDP capture failed ({exc}); falling back to CLI --screenshot", file=sys.stderr)
-            _capture_cli_fallback(chrome, jobs)
+            if args.fail_on_overflow:
+                print("NOT VERIFIED: required CDP layout audit unavailable", file=sys.stderr)
+                return 2
+            captured = _capture_cli_fallback(chrome, jobs)
     finally:
         srv.shutdown()
+    if captured != len(jobs):
+        print(f"NOT VERIFIED: only {captured}/{len(jobs)} screenshots captured", file=sys.stderr)
+        return 2
     if args.fail_on_overflow and overflows > 0:
         return 1
     return 0

@@ -66,7 +66,7 @@ CONTRAST
 BEM = re.compile(r"^(?:[cou]-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?"
                  r"|(?:is|has)-[a-z0-9]+(?:-[a-z0-9]+)*|(?:t|tok)-[a-z0-9]+)$")
 COLOR_LITERAL = re.compile(r"(#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(|\boklab\(|\blab\(|\blch\(|"
-                           r"(?<![\w-])(?:white|black|red|green|blue|gray|grey|orange|yellow|purple|pink)(?![\w-]))")
+                           r"(?<![\w-])(?:white|black|red|green|blue|gray|grey|orange|yellow|purple|pink|rebeccapurple)(?![\w-]))")
 PHYSICAL = re.compile(r"(?<![\w-])(margin-left|margin-right|padding-left|padding-right|border-left|border-right|"
                       r"left|right|text-align:\s*(?:left|right)|float:\s*(?:left|right))\s*:?", re.I)
 SYSTEM_COLORS = {"canvas", "canvastext", "highlight", "highlighttext", "buttontext", "buttonface", "linktext",
@@ -105,6 +105,27 @@ def class_allowed(cls: str, prefixes: tuple[str, ...] = ()) -> bool:
     return any(cls.startswith(p) and len(cls) > len(p) for p in prefixes)
 
 
+def unlayered_selectors(source):
+    # Bounded structural check; not a general CSS parser.
+    tokens = re.finditer(r"""(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|[{};]""", source)
+    stack = []
+    start = 0
+    for match in tokens:
+        token = match.group()
+        if token not in ("{", "}", ";"):
+            continue
+        prelude = source[start:match.start()].strip()
+        if token == "{":
+            layer = bool(re.match(r"@layer(?:\s|$)", prelude))
+            inside_layer = layer or any(stack)
+            if prelude and not prelude.startswith("@") and not inside_layer:
+                yield source.count("\n", 0, match.start()) + 1
+            stack.append(inside_layer)
+        elif token == "}" and stack:
+            stack.pop()
+        start = match.end()
+
+
 def check_css(files, rep: Report, *, brownfield: bool = False, prefixes: tuple[str, ...] = ()):
     classes = set()
     for f in files:
@@ -118,6 +139,9 @@ def check_css(files, rep: Report, *, brownfield: bool = False, prefixes: tuple[s
         is_entry = "@import" in text and "{" not in text.split("@import")[0] and text.count("{") == 0
         if not brownfield and not is_entry and "@layer" not in text:
             rep.error(f, "css/layer", "rules are not inside an @layer block")
+        elif not brownfield and not is_entry:
+            for line in unlayered_selectors(text):
+                rep.error(f"{f}:{line}", "css/layer", "selector outside an @layer block")
         lines = text.split("\n")
         in_forced = 0
         depth = 0
@@ -267,7 +291,7 @@ class Page(HTMLParser):
             if self.stack[i][0] == tag:
                 done = self.stack[i:]
                 self.stack = self.stack[:i]
-                text = " ".join(" ".join(e[2]) for e in done)
+                text = " ".join(" ".join(e[2]) for e in done if e[1].get("aria-hidden") != "true" and "hidden" not in e[1])
                 if i > 0 or self.stack:
                     pass
                 if self.stack:
@@ -319,6 +343,18 @@ def check_html(files, css_classes, rep: Report, *, brownfield: bool = False):
         for line in p.inline_scripts:
             rep.error(f"{f}:{line}", "html/csp", "inline <script> body; load a same-origin file")
 
+        by_id = {e[1]["id"]: e for e in els if "id" in e[1]}
+        def named(e):
+            a = e[1]
+            if a.get("aria-labelledby"):
+                return any(text_of(by_id[ref]) or by_id[ref][1].get("aria-label", "").strip()
+                           for ref in a["aria-labelledby"].split() if ref in by_id)
+            return has_name(e)
+
+        def external(value):
+            # URL schemes are case insensitive; strip browser-ignored controls.
+            return bool(re.match(r"^(?:https?:)?//", re.sub(r"[\x00-\x20]", "", value), re.I))
+
         shell_primaries = []
         for e in els:
             tag, a, _, line, anc, anc_attrs = e[0], e[1], e[2], e[3], e[4], e[5]
@@ -337,11 +373,16 @@ def check_html(files, css_classes, rep: Report, *, brownfield: bool = False):
                     r"^javascript:", re.sub(r"[\x00-\x20]", "", value), re.I
                 ):
                     rep.error(where, "html/csp", f"javascript URL in {attr}")
+            if tag == "iframe" and "srcdoc" in a:
+                rep.error(where, "html/csp", "iframe srcdoc embeds a document; use a reviewed same-origin source")
+            if any(external(a.get(k, "")) for k in ("action", "formaction")):
+                rep.error(where, "html/third-party", "external form destination")
             if "style" in a:
                 rep.error(where, "html/csp", f"style=\"\" on <{tag}>; use a class")
             for attr in ("src", "href", "srcset", "poster", "data"):
                 v = a.get(attr, "")
-                if re.match(r"^(https?:)?//", v) and not (tag == "a" or (tag == "link" and a.get("rel") in ("canonical", "alternate"))):
+                remote = external(v) or (attr == "srcset" and bool(re.search(r"(?:^|,)[\s]*(?:https?:)?//", v, re.I)))
+                if remote and not (tag == "a" or (tag == "link" and a.get("rel") in ("canonical", "alternate"))):
                     rep.error(where, "html/third-party", f"<{tag} {attr}=\"{v}\"> loads from another origin")
             if tag == "img" and "alt" not in a:
                 rep.error(where, "html/alt", "<img> without alt (use alt=\"\" for decoration)")
@@ -351,12 +392,15 @@ def check_html(files, css_classes, rep: Report, *, brownfield: bool = False):
                     rep.error(where, "html/alt", "<svg> is neither aria-hidden nor role=\"img\"")
                 elif a.get("role") == "img" and not (a.get("aria-label") or a.get("aria-labelledby")):
                     rep.warn(where, "html/alt", "role=\"img\" svg: prefer aria-labelledby pointing at its <title>")
-            if tag in ("button", "a") and not has_name(e):
+            if tag in ("button", "a") and not named(e):
                 if tag == "a" and "href" not in a:
                     continue
                 rep.error(where, "html/name", f"<{tag}> has no accessible name (text or aria-label)")
-            if tag in ("input", "select", "textarea") and a.get("type") not in ("hidden", "submit", "button", "reset"):
-                labelled = (a.get("id") in p.labels_for) or "label" in anc or a.get("aria-label") or a.get("aria-labelledby") or a.get("title")
+            if tag == "input" and a.get("type") in ("button", "image") and not (named(e) or a.get("alt", "").strip()):
+                rep.error(where, "html/name", "input button has no accessible name")
+            if tag in ("input", "select", "textarea") and a.get("type") not in ("hidden", "submit", "button", "reset", "image"):
+                explicit = any(label[0] == "label" and a.get("id") and label[1].get("for") == a.get("id") and text_of(label) for label in els)
+                labelled = explicit or "label" in anc or named(e)
                 if not labelled:
                     rep.error(where, "html/name", f"<{tag} name={a.get('name', '?')}> has no label")
             ti = a.get("tabindex")

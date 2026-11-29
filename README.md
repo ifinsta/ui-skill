@@ -138,7 +138,7 @@ folder and add three lines to `<head>`:
 <script src="/static/ui/js/ui.js" defer></script>
 ```
 
-For production, bundle to one file: `python3 skills/ui/scripts/bundle.py --out static/ui/ui.css --minify`.
+For production, bundle to one file: `python3 skills/ui/scripts/bundle.py --entry static/ui/css/ui.css --out static/ui/ui.css --minify`.
 
 ## See the examples
 
@@ -167,6 +167,8 @@ python3 skills/ui/scripts/print_verify.py --out-dir dist/print --strict-images
 ```
 
 ## Gates
+
+Read the [agent verification contract](skills/ui/references/verification-contract.md) for the evidence states, limitations and release receipt. The bundler supports plain local imports and layer imports; it rejects unsupported import conditions. Minification is intentionally conservative to preserve CSS semantics.
 
 Core source gates need Python 3.9+. Browser proofs need a local Chrome or Chromium; optional print verification also needs PyMuPDF.
 
