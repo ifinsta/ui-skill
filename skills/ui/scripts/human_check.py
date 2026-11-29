@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import json
 import re
 import sys
@@ -229,6 +230,27 @@ def validate_catalog(data, root, release=False, check_examples=False, strict_boi
             if not proofs:
                 errors.append(f"{label}: human-approved design requires visual/source proof references")
 
+        if release and status == "human-approved":
+            # Bind approval to the reviewed artifact and explicitly listed dependencies.
+            artifacts = review.get("artifacts")
+            if not isinstance(artifacts, dict) or path not in artifacts:
+                release_errors.append(f"{label}: review.artifacts must include the reviewed design path and SHA-256")
+            else:
+                for artifact, digest in artifacts.items():
+                    target = _safe_path(root, artifact)
+                    if target is None or not target.is_file():
+                        release_errors.append(f"{label}: reviewed artifact missing or unsafe: {artifact}")
+                    elif not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+                        release_errors.append(f"{label}: invalid SHA-256 for {artifact}")
+                    else:
+                        try:
+                            actual = hashlib.sha256(target.read_bytes()).hexdigest()
+                        except OSError:
+                            release_errors.append(f"{label}: cannot read reviewed artifact: {artifact}")
+                        else:
+                            if actual != digest:
+                                release_errors.append(f"{label}: stale approval; artifact changed: {artifact}")
+
         if release and status != "human-approved":
             release_errors.append(f"{label}: human sign-off required before release")
 
@@ -262,7 +284,7 @@ def validate_catalog(data, root, release=False, check_examples=False, strict_boi
     report["structure_valid"] = not errors
     if release:
         errors.extend(release_errors)
-    report["release_valid"] = not errors and report["human_approved"] == report["checked"]
+    report["release_valid"] = release and not errors and report["human_approved"] == report["checked"]
     return report
 
 

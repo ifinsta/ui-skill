@@ -70,3 +70,7 @@ and `release_valid`. In release mode, an otherwise complete brief can remain
 **Do not store personal releases, sensitive interview details or private
 user records in a public source tree.** Store opaque internal evidence
 references; approve only when those sources have been independently checked.
+
+## Revision-bound approval
+
+For release, `review.artifacts` must map the reviewed design path and every relevant local stylesheet, image, script or exported proof to its lowercase SHA-256. Compute each hash from the exact reviewed bytes (for example, `sha256sum path/to/file`). Any listed file change invalidates release approval. A reviewer must confirm the dependency list is complete; the gate does not discover every dependency or authenticate reviewers. Pending briefs need no hashes. A structural-only run never certifies release.

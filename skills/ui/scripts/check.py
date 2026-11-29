@@ -50,7 +50,7 @@ CSS
 HTML
   html/doc           <html lang>, <meta charset>, <meta viewport>, <title>
   html/third-party   no scripts, styles, images, fonts or frames from another origin
-  html/csp           no style="" attributes, <style> blocks or inline <script> bodies
+  html/csp           no inline styles, executable scripts, event handlers or javascript URLs
   html/alt           every <img> has alt; meaningful <svg> has role="img" and a name
   html/name          every button, link and form control has an accessible name
   html/tabindex      no positive tabindex
@@ -330,6 +330,13 @@ def check_html(files, css_classes, rep: Report, *, brownfield: bool = False):
                 in_shell_main = any("c-shell__main" in cs for cs in anc_classes)
                 if in_shell_main and not in_demo:
                     shell_primaries.append(line)
+            for attr, value in a.items():
+                if attr.startswith("on") and len(attr) > 2:
+                    rep.error(where, "html/csp", f"inline event handler {attr}; use an external script")
+                if attr in ("href", "src", "action", "formaction", "xlink:href") and re.match(
+                    r"^javascript:", re.sub(r"[\x00-\x20]", "", value), re.I
+                ):
+                    rep.error(where, "html/csp", f"javascript URL in {attr}")
             if "style" in a:
                 rep.error(where, "html/csp", f"style=\"\" on <{tag}>; use a class")
             for attr in ("src", "href", "srcset", "poster", "data"):
@@ -422,8 +429,16 @@ def main(argv=None) -> int:
             res = subprocess.run(cmd, capture_output=True, text=True)
             print(res.stdout.strip())
             status = res.returncode
+            if res.stderr:
+                print(res.stderr.strip(), file=sys.stderr)
+        else:
+            print("NOT VERIFIED: no recognized contrast token files; provide tokens.css/themes.css or explicitly use --no-contrast", file=sys.stderr)
+            status = 2
+    if not files and not pages:
+        print("NOT VERIFIED: no CSS or HTML files found", file=sys.stderr)
+        status = 2
     print(f"\ncss files: {len(files)}  pages: {len(pages)}  errors: {rep.errors}  warnings: {rep.warnings}")
-    return 1 if rep.errors or status else 0
+    return 1 if rep.errors else status
 
 
 if __name__ == "__main__":

@@ -15,14 +15,17 @@ import sys
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
-EXTENSIONS = {".css", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".svg", ".html", ".htm"}
+EXTENSIONS = {".css", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".svg", ".html", ".htm", ".kt", ".kts", ".java", ".xml"}
 IGNORED_DIRS = {".git", "dist", "node_modules", "__pycache__", ".venv", "build"}
 GRADIENT = re.compile(
     r"(?<![\w-])(?:(?:-webkit-|-moz-|-o-))?"
     r"(?:repeating-)?(?:linear|radial|conic)-gradient\s*\("
     r"|(?<![\w-])-webkit-gradient\s*\("
     r"|\bcreate(?:Linear|Radial|Conic)Gradient\s*\("
-    r"|<\s*(?:[\w-]+:)?(?:linearGradient|radialGradient)\b",
+    r"|<\s*(?:[\w-]+:)?(?:linearGradient|radialGradient|gradient)\b"
+    r"|\bBrush\s*\.\s*(?:horizontalGradient|verticalGradient|linearGradient|radialGradient|sweepGradient)\s*\("
+    r"|\b(?:LinearGradient|RadialGradient|SweepGradient)\s*\("
+    r"|\bGradientDrawable\s*\.\s*Orientation\b",
     flags=re.I,
 )
 
