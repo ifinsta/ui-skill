@@ -35,5 +35,8 @@
     "flat-design",
     "no-gradients",
     "solid-colours"
-  ]
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/ifinsta/ui-skill",
+  "repository": "https://github.com/ifinsta/ui-skill"
 }

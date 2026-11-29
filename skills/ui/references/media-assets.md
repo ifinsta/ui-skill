@@ -84,7 +84,7 @@ reviewer has approved the resulting composition at the actual slot.
 8. The source contract and review evidence are checked in CI. A
    structural gate is only one signal; it cannot certify visual taste.
 
-**Failure example: ifinsta Academy (2026-11-05).** A wide 1536 × 680
+**Illustrative failure example.** A wide 1536 × 680
 course poster was right-cropped to fill an 8:7 catalogue thumbnail, making
 an already limited-resolution photographic strip appear enlarged and
 blurry. The durable fix is separate 8:7 card-native imagery plus a

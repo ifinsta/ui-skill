@@ -1,5 +1,13 @@
 # UI Skill
 
+**Design governance and verification for AI-assisted software engineering.**
+
+[Design gates](https://github.com/ifinsta/ui-skill/actions/workflows/check.yml) · [Getting started](#install) · [Examples](#see-the-examples) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Apache-2.0](LICENSE)
+
+UI Skill is developed by [ifinsta](https://github.com/ifinsta). It combines agent guidance, reusable design primitives, example experiences and inspectable quality gates. Use it with coding agents or directly as a small web design kit.
+
+**Status:** development toolkit with working examples, not certified production UI. Static checks do not establish full accessibility, privacy, security or human approval. Android examples are illustrative; controlled agent evaluation results are not yet available. See [release readiness](RELEASE_READINESS.md).
+
 A dedicated design skill for building interfaces that are **powerful,
 human-centred, trustworthy, accessible, responsive, themeable, compact where density matters, and
 maintainable**, across every surface:
@@ -11,8 +19,7 @@ It ships as an agent skill (`skills/ui/SKILL.md`) with everything it needs:
 deep reference guides, a zero-dependency CSS kit, original icons and generative
 art, fifteen digital and eleven print examples, and gates that keep the rules honest.
 
-> No third-party code, fonts, CDNs or build step. Plain HTML, CSS, SVG and a
-> little JavaScript, under a strict `default-src 'self'` Content Security Policy.
+> The web kit bundles no third-party runtime code or fonts and needs no CDN or build step. Plain HTML, CSS, SVG and a little JavaScript; designed for a strict `default-src 'self'` Content Security Policy that your deployment must enforce. Optional browser, print and platform tooling have separate dependencies.
 
 ## Solid-colour design: no gradients
 
@@ -91,7 +98,7 @@ skills/ui/
     art.md                 page art, illustrations, icons, marks
     review.md              render, look, interact, run the gates
   assets/
-    css/                   the kit: tokens, themes, reset, base, objects, 19 component files, utilities
+    css/                   the kit: tokens, themes, reset, base, objects, 20 component files, utilities
     js/theme.js            no-flash theme loader
     js/ui.js               progressive enhancement (tabs, menus, dialogs, toasts, copy, tilt…)
     js/orb.js              a simulated globe of points: satellites, links, beams
@@ -114,7 +121,7 @@ skills/ui/
 **As a Claude Code plugin** (this repository is a plugin marketplace):
 
 ```
-/plugin marketplace add <url-or-owner/name-of-this-repository>
+/plugin marketplace add ifinsta/ui-skill
 /plugin install ui-skill
 ```
 
@@ -138,11 +145,11 @@ For production, bundle to one file: `python3 skills/ui/scripts/bundle.py --out s
 Serve the skill folder (sprites and masks are blocked on `file://`):
 
 ```bash
-python3 -m http.server -d skills/ui 8000
+python3 -m http.server 8000 --bind 127.0.0.1 --directory skills/ui
 ```
 
 Open <http://localhost:8000/examples/>. Switch themes from the picker, shrink
-the window to phone width, tab through the pages.
+the window to phone width, tab through the pages. All examples are illustrative; do not use real credentials or payment information. Browser speech recognition may use a remote speech service; use the scripted demo or synthetic input.
 
 ## Print media
 
@@ -161,7 +168,7 @@ python3 skills/ui/scripts/print_verify.py --out-dir dist/print --strict-images
 
 ## Gates
 
-All scripts need only Python 3.9+ (screenshots also need a local Chrome or Chromium).
+Core source gates need Python 3.9+. Browser proofs need a local Chrome or Chromium; optional print verification also needs PyMuPDF.
 
 ```bash
 python3 skills/ui/scripts/check.py           # CSS architecture + HTML accessibility + contrast
@@ -190,3 +197,9 @@ accountable trust before release** · **never use gradients**.
 ## Design system v2 foundation
 
 See [Android](skills/ui/platforms/android/README.md), [design profiles](skills/ui/profiles/README.md), [task routing](skills/ui/references/task-routing.md), and [agent evaluations](skills/ui/evaluations/README.md). The native Android guidance complements rather than replaces the web kit. Contrast checks without a test contract exit 2 (not verified); explicitly use `--no-contrast` for a deliberately scoped structural audit. Release review requires hashes of the reviewed artifacts and their dependencies.
+
+## License and community
+
+[Apache License 2.0](LICENSE) · [NOTICE](NOTICE) · [Asset provenance](ASSET_PROVENANCE.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+
+The license applies to contributions for which the licensors hold the necessary rights; it does not grant trademark permissions. See [public-release readiness](RELEASE_READINESS.md) for outstanding ownership and review gates.
