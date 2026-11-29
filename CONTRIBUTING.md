@@ -47,4 +47,4 @@ Work in a focused branch and submit a pull request with the problem, rationale, 
 
 By intentionally submitting a contribution, you agree that it may be distributed under the repository's Apache-2.0 license and confirm that you have the necessary rights. See [LICENSE](LICENSE). Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Maintainers review contributions for fit, rights, security and evidence. A passing CI run is necessary but not sufficient for production acceptance.
+CI also runs a redacted Gitleaks history and working-tree scan. Never add a real secret or bypass a finding; investigate and remove/rotate it. Maintainers review contributions for fit, rights, security and evidence. A passing CI run is necessary but not sufficient for production acceptance.

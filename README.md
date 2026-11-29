@@ -2,7 +2,7 @@
 
 **Design governance and verification for AI-assisted software engineering.**
 
-[Design gates](https://github.com/ifinsta/ui-skill/actions/workflows/check.yml) · [Getting started](#install) · [Examples](#see-the-examples) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Apache-2.0](LICENSE)
+[Design gates](https://github.com/ifinsta/ui-skill/actions/workflows/check.yml) · [Changelog](CHANGELOG.md) · [Getting started](#install) · [Examples](#see-the-examples) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Apache-2.0](LICENSE)
 
 UI Skill is developed by [ifinsta](https://github.com/ifinsta). It combines agent guidance, reusable design primitives, example experiences and inspectable quality gates. Use it with coding agents or directly as a small web design kit.
 
@@ -98,7 +98,7 @@ skills/ui/
     art.md                 page art, illustrations, icons, marks
     review.md              render, look, interact, run the gates
   assets/
-    css/                   the kit: tokens, themes, reset, base, objects, 20 component files, utilities
+    css/                   the kit: tokens, themes, reset, base, objects, 19 component files, utilities
     js/theme.js            no-flash theme loader
     js/ui.js               progressive enhancement (tabs, menus, dialogs, toasts, copy, tilt…)
     js/orb.js              a simulated globe of points: satellites, links, beams

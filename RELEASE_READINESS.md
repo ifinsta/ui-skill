@@ -16,7 +16,7 @@ The baseline hosted design-gates workflow [46253918182](https://github.com/ifins
 - [x] Reserved example addresses and non-collecting static sign-in/checkout fields.
 - [ ] Rights holder confirms permission to license every contribution and asset under Apache-2.0.
 - [ ] Repository owner reviews historical contact examples, internal references, author metadata, discussions and attachments.
-- [ ] Dedicated secret scan of all refs/history and review of any past CI artifacts or published examples; rotate any exposed credentials if found.
+- [ ] Review successful dedicated Gitleaks history and working-tree scan (the workflow is added; fetched refs only), plus past CI artifacts or published examples; rotate any exposed credentials if found. Do not whitelist real secrets or bypass a failing scan.
 - [ ] Confirm private vulnerability reporting and a private conduct-reporting channel.
 - [ ] Verify CI on the release candidate; review visual evidence and independently check public installation instructions.
 - [ ] Owner explicitly approves making the repository public and selects release/tag policy.
