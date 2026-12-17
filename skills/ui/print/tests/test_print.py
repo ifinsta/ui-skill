@@ -52,7 +52,7 @@ class PrintTests(unittest.TestCase):
     def test_all_examples_have_valid_page_contract(self):
         examples = SKILL / "print" / "examples"
         for path in examples.glob("*.html"):
-            preset = next(p for p in presets() if f'data-print-preset="{p}"' in path.read_text())
+            preset = next(p for p in presets() if f'data-print-preset="{p}"' in path.read_text(encoding="utf-8"))
             with self.subTest(path=path.name):
                 self.assertGreaterEqual(validate_source(path, SKILL, preset), 1)
 

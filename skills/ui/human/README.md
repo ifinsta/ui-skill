@@ -7,7 +7,8 @@ a requirement to display faces on every screen.
 ## For every new design
 
 1. Copy `templates/brief.json` and replace **every** illustrative value.
-2. Write the human's actual job, real-world context, emotional risks and
+2. Write the human's actual job, real-world context, emotional risks,
+   variable physical/sensory/cognitive capacity, privacy sensitivity and
    intended outcome before starting visual composition.
 3. Decide if the design needs human photography; record the reason.
    Meaningful people imagery requires provenance and an appropriate
@@ -53,15 +54,20 @@ A real product release must run both structural checks and human review.
 
 - `path`: relative path to the designed asset or page within `--root`
 - `surface`: intended medium (web, mobile, print, system, voice, terminal, ...)
-- `audience`: who, job, concrete constraints
+- `audience`: who, job, concrete constraints including access needs or variable capacity
 - `situation`: physical/social context, stakes, initial uncertainty
 - `intent`: primary action, intended emotion and emotion to avoid
 - `content`: first-use explanation, waiting, failure/recovery and success plan
 - `visual`: presence type, why, image asset provenance
-- `trust`: claims, privacy/consent, uncertain-state treatment
+- `trust`: claims, privacy/consent (including health or sensitive-data exposure), uncertain-state treatment
+- `health_inclusive` (optional but expected for health-adjacent or
+  variable-capacity work): variable capacity, interaction cost, interruption
+  recovery, independent and supported completion, sensitive exposure and consequences
 - `evidence`: proof links and truthful research/testing status
 - `review`: unreviewed/agent-reviewed/human-approved with accountable details
 
+The checker validates structure, provenance, coverage, optional
+health-inclusive fields, release evidence and revision-bound artifact hashes.
 Because a style guide can never prove empathy by itself, validation reports
 explicitly distinguish `structure_valid` from `human_approved`
 and `release_valid`. In release mode, an otherwise complete brief can remain

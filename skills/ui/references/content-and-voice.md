@@ -26,6 +26,16 @@ fabricated confidence and vague brand slogans.
 10. Voice interfaces and agent responses must disclose uncertainty, who
     initiated actions and when explicit human approval is needed.
 
+## Illness, disability and care language
+
+Do not frame people only as suffering, broken, brave or burdensome. Use the
+community's preferred person-first or identity-first terms where known, and
+focus on access needs rather than diagnosis. Avoid compliance judgement,
+productivity moralising, pity, inspiration framing and false cheerfulness.
+Health-related claims need evidence, uncertainty and review state; crisis or
+emergency language needs jurisdictional and clinical ownership. Never use a
+health condition as a metaphor for bad design, broken behaviour or moral failure.
+
 ## Phrase patterns
 
 | Instead of | Use when accurate |

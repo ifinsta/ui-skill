@@ -3,7 +3,9 @@
 **Required for every surface**: websites, Android/native, transactional flows,
 enterprise consoles, agent interfaces, voice, CLI, print, editorial, packaging,
 illustration and marketing. Being accessible and visually attractive is necessary
-but not sufficient. Design for a real person facing a real task in a real context.
+but not sufficient. Design for a real person facing a real task in a real
+context, including changing health, energy, pain, cognition, sensory capacity
+and support arrangements.
 
 **Never substitute human imagery for human-centred design.** A payment console
 may be more humane without a single face: legible uncertainty, recoverable
@@ -16,15 +18,19 @@ Before composing visual elements, write a brief covering:
 
 1. **Who**: the people involved; real goal, not a demographic stereotype.
    Include expertise, language, device, constraints, relevant accessibility
-   needs, and affected people who are not the primary user.
+   needs, variable capacity, health-related privacy concerns, and affected
+   people who are not the primary user.
 2. **Situation**: where and when the work happens, available attention,
-   connectivity, pressure, consequences and competing obligations.
+   connectivity, pressure, consequences, interruptions, symptoms or treatment
+   side effects, and competing care obligations.
 3. **Emotional arc**: what someone might feel before, during and after;
    what the experience should support, and what it must never exploit.
 4. **Agency**: a clear next step, informed choices, easy exit, undo or safe
-   recovery, understandable permissions and consequences.
-5. **Trust**: plain language, truthful claims, meaningful feedback, privacy,
-   uncertainty, no fake social proof or overpromised outcomes.
+   recovery, flexible pacing where possible, understandable permissions and
+   consequences.
+5. **Trust**: plain language, truthful claims, meaningful feedback, privacy
+   (especially sensitive health exposure), uncertainty, no fake social proof
+   or overpromised outcomes.
 6. **Human expression**: suitable writing, imagery, illustration, motion
    and warmth for the *context*, not a generic demand for smiling faces.
 7. **Evidence**: actual references, observations, screenshots or usability
@@ -78,11 +84,13 @@ and trust the experience.
 - [ ] Every visible claim, testimonial, person or outcome is authentic and sourced.
 - [ ] Empty, waiting, failure and success have truthful content and next actions.
 - [ ] People retain informed agency; privacy and consent do not hide behind UI.
-- [ ] Accessibility, language needs and connectivity are considered.
+- [ ] Accessibility, variable capacity, language needs and connectivity are considered.
+- [ ] Interruption, fatigue, pain, cognitive load and sensitive-data exposure have explicit design responses.
+- [ ] Supported or caregiver completion preserves the person's authority, visibility and privacy.
 - [ ] Warmth is appropriate, not theatrical or patronising.
 - [ ] Visual proof has been reviewed at actual device or print size.
 - [ ] A real reviewer approves the release against `human/review-rubric.md`.
 - [ ] Any missing research or untested claim is described honestly as unknown.
 
-Related: `emotional-design.md`, `human-photography.md`,
+Related: `health-inclusive-design.md`, `emotional-design.md`, `human-photography.md`,
 `content-and-voice.md`, `review.md`.

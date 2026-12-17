@@ -8,8 +8,9 @@ test cannot prove that a design feels human.
 
 Read `human-experience.md`. For every design, create a human brief using
 `human/templates/brief.json` and document who, context, emotions, safety,
-language, image choice and rights. Review all states through a human lens:
-first impression, waiting, failure, recovery, success and exit.
+language, image choice, rights, variable capacity and sensitive-data exposure.
+Review all states through a human lens: first impression, waiting, failure,
+recovery, interruption, resume, success and exit.
 
 A design without meaningful context must be revised even if the technical
 checks are green. For human images, check honesty, provenance, permission,
@@ -91,6 +92,12 @@ Look at a few pages side by side, light next to dark, desktop next to phone.
 - A screen reader skim: headings, landmarks, form labels, live regions.
 - Slow network (DevTools > Network > Slow 3G) and JavaScript off: the page
   still renders and core tasks still work.
+- Interruption pass: stop halfway, reload, time out or return later. Progress,
+  context, privacy and a safe next step survive.
+- Low-energy pass: count repeated typing, memory dependencies, scrolling,
+  precision actions and nonessential decisions.
+- Sensitive-context pass: inspect notification previews, shared-device state,
+  print/export output and supporter/proxy visibility where relevant.
 
 ## 4. Run the technical and human gates
 
@@ -126,12 +133,13 @@ user consent or the authenticity of a reviewer's identity.
 
 ## Human review: questions the automation cannot answer
 
-- Does the person recognise their real job and circumstances here?
+- Does the person recognise their real job, circumstances and changing capacity here?
 - Does language remain respectful when they fail, wait or need help?
 - Can they tell what is verified, what is unknown, and what is reversible?
 - Would the portrayal of real people feel authentic and dignified to them?
 - Does photography contribute meaning, or is it stock decoration?
-- Can the person opt out, leave and correct a mistake without penalty?
+- Can the person opt out, leave, pause, resume and correct a mistake without penalty?
+- Can someone complete the task without disclosing a diagnosis or surrendering control to a caregiver?
 - Is any claimed user testing, approval or proof actually documented?
 
 Use `human/review-rubric.md` for six 0–3 review dimensions. Any dimension
@@ -143,6 +151,7 @@ objective measurement of emotion.
 - [ ] Rendered and read in light, dark, dim, contrast at desktop and phone.
 - [ ] Every state designed.
 - [ ] Keyboard, zoom, reduced motion, forced colours checked.
+- [ ] Interruption, low-energy, sensitive privacy and supported-access states checked where relevant.
 - [ ] `check.py` passes with zero errors.
 - [ ] No third-party requests in the network panel.
 - [ ] Human brief exists for this design and `human_check.py` passes.

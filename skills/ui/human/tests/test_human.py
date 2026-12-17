@@ -85,6 +85,14 @@ class HumanGateTests(unittest.TestCase):
         self.assertTrue(any("desired_feeling" in e for e in report["errors"]))
         self.assertTrue(any("photography requires" in e for e in report["errors"]))
 
+    def test_health_inclusive_extension_is_validated_when_present(self):
+        design = self.brief["designs"][0]
+        design["health_inclusive"]["interruption_recovery"] = "TBD"
+        report = self.check()
+        self.assertTrue(any("health_inclusive.interruption_recovery" in e for e in report["errors"]))
+        design["health_inclusive"]["interruption_recovery"] = "Interrupted work preserves the reference, pending state and safe next step."
+        self.assertEqual(self.check()["errors"], [])
+
     def test_generated_person_requires_disclosure_and_rights_record(self):
         design = self.brief["designs"][0]
         design["visual"]["presence"] = "human-photography"
@@ -132,7 +140,8 @@ class HumanGateTests(unittest.TestCase):
         catalog = json.loads((SKILL / "human" / "designs.json").read_text(encoding="utf-8"))
         result = validate_catalog(catalog, SKILL, check_examples=True)
         self.assertTrue(result["structure_valid"], result["errors"])
-        self.assertEqual(result["checked"], 26)
+        self.assertEqual(result["checked"], len(catalog["designs"]))
+        self.assertEqual(result["errors"], [])
         self.assertEqual(result["human_approved"], 0)
 
 

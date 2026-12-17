@@ -1,7 +1,7 @@
 {
   "name": "ui-skill",
   "version": "1.3.0",
-  "description": "Human-centred, gradient-free cross-surface design skill for web, Android, editorial and print, diagrams and agents. Includes emotional design, authentic human photography guidelines, truthful UX language, review contracts, optional print preflight, and technical/aesthetic quality gates.",
+  "description": "Human-centred, health-inclusive, gradient-free cross-surface design skill for web, Android, editorial and print, diagrams and agents. Includes accessibility and illness-aware guidance, emotional design, authentic human photography guidelines, truthful UX language, review contracts, optional print preflight, and technical/aesthetic quality gates.",
   "keywords": [
     "design",
     "ui",
@@ -34,7 +34,11 @@
     "trustworthy-ux",
     "flat-design",
     "no-gradients",
-    "solid-colours"
+    "solid-colours",
+    "health-inclusive",
+    "illness-aware",
+    "caregiver-access",
+    "cognitive-accessibility"
   ],
   "license": "Apache-2.0",
   "homepage": "https://github.com/ifinsta/ui-skill",

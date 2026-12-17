@@ -1222,6 +1222,62 @@
         "scores": {},
         "notes": ""
       }
+    },
+    {
+      "path": "examples/health-inclusive.html",
+      "surface": "web",
+      "audience": {
+        "who": "A person preparing for care while their energy, pain, dexterity, cognition and support needs fluctuate",
+        "job": "Finish essential preparation in pieces, control sensitive information and accept support without losing authority",
+        "constraints": "Possible fatigue, brain fog, tremor, light sensitivity, shared devices, interruptions and changing ability across the day"
+      },
+      "situation": {
+        "where": "On a personal or shared phone or tablet at home, in bed, in a clinic waiting area or with a supporter nearby",
+        "stakes": "high",
+        "initial_uncertainty": "The person may not know whether their draft was preserved, what remains, or who can see sensitive details"
+      },
+      "intent": {
+        "primary_action": "Resume preparation at the exact unfinished step or safely save and exit",
+        "desired_feeling": "In control, unpressured and able to finish independently or with transparent support",
+        "avoid_feeling": "Exposed, blamed, rushed, surveilled or forced to disclose a diagnosis"
+      },
+      "content": {
+        "first_use": "Show the next smallest task, remaining sections and comfort choices before asking for more effort",
+        "waiting": "Explain that work is preserved and avoid false urgency, exact countdowns or motivational pressure",
+        "failure_recovery": "Preserve drafts through interruption, timeout, offline failure or a supporter handoff and explain safe resume options",
+        "success": "Confirm only what is complete, what remains private, what happens next and how to save an offline copy"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "The example focuses on interaction recovery, privacy and adaptable effort; decorative patient imagery would risk stereotyping illness rather than improving understanding",
+        "assets": []
+      },
+      "trust": {
+        "claims": "The static example does not store data, monitor health or provide medical advice; all people and care details are fictional",
+        "privacy": "Sensitive appointment and note details use discreet previews, and delegated access is granular, attributed and revocable",
+        "uncertainty": "Joining details and completion states are not implied before they are available; saved, remaining and unknown states stay distinct"
+      },
+      "health_inclusive": {
+        "variable_capacity": "Energy, pain, dexterity, vision, attention, memory and support availability can change across the day",
+        "interaction_cost": "Use short sections, visible context, skipped optional channels, low-effort input and no repeated answers",
+        "interruption_recovery": "The draft is preserved after section 3; the person can resume the exact section, review answers or save and exit",
+        "independent_completion": "The person controls comfort choices, notes, notification privacy and completion without sharing a password",
+        "supported_completion": "Sam may help with forms and appointment preparation only; messages, results and settings stay private, with actions attributed and sharing revocable",
+        "sensitive_exposure": "Appointment type, symptoms, notes and medication questions are hidden from lock screens, watch previews and shared-device labels",
+        "consequences": "Failure can mean repeated effort during a flare, missed preparation, unwanted disclosure or loss of control over care decisions"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
     }
   ]
 }

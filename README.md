@@ -9,7 +9,7 @@ UI Skill is developed by [ifinsta](https://github.com/ifinsta). It combines agen
 **Status:** development toolkit with working examples, not certified production UI. Static checks do not establish full accessibility, privacy, security or human approval. Android examples are illustrative; controlled agent evaluation results are not yet available. See [release readiness](RELEASE_READINESS.md).
 
 A dedicated design skill for building interfaces that are **powerful,
-human-centred, trustworthy, accessible, responsive, themeable, compact where density matters, and
+human-centred, trustworthy, accessible, health-inclusive, responsive, themeable, compact where density matters, and
 maintainable**, across every surface:
 web apps and dashboards, checkouts and sign-in, marketing and docs sites,
 diagrams and charts, terminal and CLI output, voice assistants and dictation, agentic platforms,
@@ -17,7 +17,7 @@ motion graphics and 3D, and professional editorial / print production.
 
 It ships as an agent skill (`skills/ui/SKILL.md`) with everything it needs:
 deep reference guides, a zero-dependency CSS kit, original icons and generative
-art, fifteen digital and eleven print examples, and gates that keep the rules honest.
+art, sixteen digital and eleven print examples, and gates that keep the rules honest.
 
 > The web kit bundles no third-party runtime code or fonts and needs no CDN or build step. Plain HTML, CSS, SVG and a little JavaScript; designed for a strict `default-src 'self'` Content Security Policy that your deployment must enforce. Optional browser, print and platform tooling have separate dependencies.
 
@@ -62,6 +62,23 @@ claims. See [the foundation](skills/ui/references/human-experience.md),
 [content and voice](skills/ui/references/content-and-voice.md), and
 [human design gate](skills/ui/human/README.md).
 
+## Health-inclusive and illness-aware design
+
+Interfaces are often used while people are ill, in pain, fatigued, dizzy,
+interrupted, recovering, anxious, medicated, caring for someone or using
+assistive technology. UI Skill now includes a dedicated
+[health-inclusive design guide](skills/ui/references/health-inclusive-design.md)
+and a [worked care-day example](skills/ui/examples/health-inclusive.html).
+The guidance focuses on fluctuating capacity, interaction cost, interruption
+recovery, sensitive-data privacy, caregiver/proxy control, trauma-informed
+language and clinical-content boundaries. It is not medical advice and does
+not replace research with people who have lived experience.
+
+The repository also includes [1,000 improvement opportunities](IMPROVEMENT_CATALOG.md),
+including 240 prompts across 40 representative sensory, motor, cognitive,
+neurological, mental-health, chronic and palliative situations (not an
+exhaustive list of illnesses or disabilities).
+
 ```bash
 python3 skills/ui/scripts/human_check.py --root skills/ui --check-examples
 python3 -m unittest discover -s skills/ui/human/tests -v
@@ -78,6 +95,7 @@ skills/ui/
     architecture.md        layers (ITCSS), BEM naming, token tiers, adding components
     theming.md             light, dark, dim, contrast, forced colours, brands, densities
     accessibility.md       WCAG 2.2 AA patterns and testing routine
+    health-inclusive-design.md fluctuating capacity, illness-aware privacy, support and verification
     responsive.md          intrinsic layout, container queries, the phone layout, RTL
     components.md          the catalogue: what each component is for and when not to use it
     ux-patterns.md         flows, states, forms, dashboards, checkout, writing
@@ -106,10 +124,10 @@ skills/ui/
     art/                   generated patterns, spot illustrations, a sample mark
   examples/                index (style guide), dashboard, checkout, signin, landing,
                            docs, diagrams, terminal, motion, 3d, states, assistant, console,
-                           mobile, agent,
+                           mobile, agent, health-inclusive,
                            cli/demo.py
   print/                   physical page presets, editorial guides, templates and print CSS
-  human/                   26 example human briefs, review rubric, source template and tests
+  human/                   27 example human briefs, review rubric, source template and tests
   scripts/                 check.py, contrast.py, shots.py, art.py, bundle.py, new_component.py
                            print_export.py, print_preflight.py, print_proof.py
                            human_check.py (human context and accountable review)
@@ -193,8 +211,8 @@ heavy lines · flat in-flow surfaces · one grouped surface per section · one
 accent means interactive · status is a word on a tint · data is mono and
 tabular · restrained corners · quiet type · accessible by construction ·
 intrinsic responsive layout · motion explains change · art is decoration ·
-BEM, layered, dependency-free · **human connection, credible expression and
-accountable trust before release** · **never use gradients**.
+BEM, layered, dependency-free · **human connection, credible expression,
+health-inclusive recovery and accountable trust before release** · **never use gradients**.
 
 ## Design system v2 foundation
 
