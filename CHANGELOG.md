@@ -4,6 +4,9 @@ This file records user-facing changes from the public-release preparation onward
 
 ## Unreleased
 
+- Added a 1,000-item improvement catalog with illness- and disability-inclusive design opportunities across fluctuating capacity, privacy, caregiver support, tooling and governance.
+- Added a health-inclusive design reference, care-day example, evaluation case and brief/routing guidance for interruption recovery, low-effort interaction, sensitive-data privacy and supported access; human briefs can now carry a validated `health_inclusive` extension.
+- Improved example fidelity and privacy: scoped list/header icons, matched static progress fills to their announced values, and made the illustrative health note read-only and unsubmitted.
 - Hardened known false-pass cases in HTML names and external-resource checks, CSS layer inspection, gradient and screenshot auditing.
 - Preserved strings, local URL suffixes and repeated layered imports in the bundler; unsupported conditional imports fail closed. Ad-hoc contrast checks now enforce an explicit minimum.
 - Corrected agent activity-list semantics and added an agent verification/evidence contract and adversarial regression tests.

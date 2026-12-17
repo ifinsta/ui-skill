@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <meta name="description" content="A health-inclusive interface example for fluctuating energy, cognition, dexterity, privacy and supported access.">
+  <title>Health-inclusive care day — UI Skill example</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to content</a>
+  <header class="c-site-header">
+    <div class="o-container c-site-header__inner">
+      <a class="c-site-header__brand" href="index.html"><svg class="c-site-header__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-left"/></svg>Examples</a>
+      <span class="u-push-end"></span>
+      <fieldset class="c-segmented" data-ui="theme-picker" hidden>
+        <legend class="u-visually-hidden">Theme</legend>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="auto"><span class="c-segmented__label">Auto</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="light"><span class="c-segmented__label">Light</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="dark"><span class="c-segmented__label">Dark</span></label>
+        <label class="c-segmented__option"><input type="radio" name="theme" value="contrast"><span class="c-segmented__label">Contrast</span></label>
+      </fieldset>
+    </div>
+  </header>
+
+  <main id="main" class="o-container c-band c-band--tight o-stack o-stack--xl">
+    <div class="c-page-head">
+      <div class="c-page-head__text">
+        <p class="c-page-head__kicker">Health-inclusive design</p>
+        <h1 class="c-page-head__title">A care day you can finish in pieces</h1>
+        <p class="c-page-head__aside">A fictional interface for changing energy, pain, dexterity, attention, vision and support needs. It preserves progress, reduces effort, protects sensitive details and keeps the person in control. This static example does not store data or give medical advice.</p>
+      </div>
+      <div class="c-page-head__actions">
+        <a class="c-button" href="#preferences"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-accessibility"/></svg>Adjust comfort</a>
+        <a class="c-button" href="#resume"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg>Resume preparation</a>
+      </div>
+    </div>
+
+    <section class="c-panel" aria-labelledby="today-title" id="today">
+      <div class="c-panel__head">
+        <h2 class="c-panel__title" id="today-title">Today at a glance</h2>
+        <span class="c-status c-status--ok">Draft preserved</span>
+      </div>
+      <div class="c-panel__body">
+        <ul class="c-list" role="list">
+          <li class="c-list__item">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-clock"/></svg>
+            <span class="c-list__main"><strong>Preparation can wait</strong><span class="u-muted">Two sections remain. Nothing is due in the next hour.</span></span>
+          </li>
+          <li class="c-list__item">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-eye"/></svg>
+            <span class="c-list__main"><strong>Discreet notifications are on</strong><span class="u-muted">Appointment type and notes do not appear on the lock screen.</span></span>
+          </li>
+          <li class="c-list__item">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-users"/></svg>
+            <span class="c-list__main"><strong>Support is visible, not hidden</strong><span class="u-muted">Sam can help with forms but cannot read messages or results.</span></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="o-grid o-grid--lg o-grid--gap-lg">
+      <section class="c-panel" aria-labelledby="resume-title" id="resume">
+        <div class="c-panel__head">
+          <h2 class="c-panel__title" id="resume-title">Finish registration</h2>
+          <span class="c-status c-status--warn">2 sections left</span>
+        </div>
+        <div class="c-panel__body o-stack">
+          <p>You stopped after section 3. Your answers are still here, so you can continue now or come back later.</p>
+          <div class="c-progress c-progress--sixty" role="progressbar" aria-label="Registration completion" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+          <ul class="c-list" role="list">
+            <li class="c-list__item"><span class="c-list__main"><strong>Next: contact preferences</strong><span class="u-muted">Three short questions. You can skip the phone option.</span></span></li>
+            <li class="c-list__item"><span class="c-list__main"><strong>Then: review</strong><span class="u-muted">Check your answers before anything is sent.</span></span></li>
+          </ul>
+        </div>
+        <div class="c-panel__foot o-cluster">
+          <button class="c-button c-button--primary" type="button">Resume section 4</button>
+          <button class="c-button" type="button">Review answers</button>
+          <button class="c-button c-button--quiet" type="button">Save and exit</button>
+        </div>
+      </section>
+
+      <section class="c-panel" aria-labelledby="preferences-title" id="preferences">
+        <div class="c-panel__head">
+          <h2 class="c-panel__title" id="preferences-title">Make today easier</h2>
+          <span class="c-status c-status--info">Chosen by you</span>
+        </div>
+        <div class="c-panel__body o-stack">
+          <p class="u-muted">These checked states are illustrative. In a real product, each choice works independently. Nobody needs to disclose a diagnosis to use them.</p>
+          <label class="c-check"><input type="checkbox" checked><span class="c-check__text"><strong>Low-energy path</strong><br><span class="u-muted">Fewer questions per screen, automatic drafts, no streaks or pressure.</span></span></label>
+          <label class="c-check"><input type="checkbox" checked><span class="c-check__text"><strong>Reduce motion and visual noise</strong><br><span class="u-muted">No decorative movement, autoplay or flashing feedback.</span></span></label>
+          <label class="c-check"><input type="checkbox"><span class="c-check__text"><strong>Larger text and touch targets</strong><br><span class="u-muted">Useful for low vision, tremor, pain or one-handed use.</span></span></label>
+          <label class="c-check"><input type="checkbox" checked><span class="c-check__text"><strong>Read aloud and typed replies</strong><br><span class="u-muted">Use listening, speaking, reading or typing in the way that works today.</span></span></label>
+        </div>
+      </section>
+    </div>
+
+    <div class="o-grid o-grid--lg o-grid--gap-lg">
+      <section class="c-panel" aria-labelledby="appointment-title" id="appointment">
+        <div class="c-panel__head">
+          <h2 class="c-panel__title" id="appointment-title">Video appointment preparation</h2>
+          <span class="c-status c-status--info">Fictional example</span>
+        </div>
+        <div class="c-panel__body o-stack">
+          <p><strong>Friday 19 December, 14:30</strong> · Joining details appear here when available.</p>
+          <ol class="c-list" role="list">
+            <li class="c-list__item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check-circle"/></svg><span class="c-list__main">Test the joining link before the day.</span></li>
+            <li class="c-list__item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check-circle"/></svg><span class="c-list__main">Ask for captions or a typed summary if helpful.</span></li>
+            <li class="c-list__item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-edit"/></svg><span class="c-list__main">Write down questions in pieces; you do not need to finish in one sitting.</span></li>
+          </ol>
+        </div>
+        <div class="c-panel__foot o-cluster">
+          <button class="c-button" type="button"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-download"/></svg>Save offline copy</button>
+          <button class="c-button" type="button">Change accessibility request</button>
+        </div>
+      </section>
+
+      <section class="c-panel" aria-labelledby="draft-title" id="draft">
+        <div class="c-panel__head">
+          <h2 class="c-panel__title" id="draft-title">Notes you control</h2>
+          <span class="c-status c-status--ok">Private by default</span>
+        </div>
+        <div class="c-panel__body">
+          <div class="c-field">
+            <label class="c-field__label" for="care-note">Questions or symptoms to remember</label>
+            <p class="c-field__hint" id="care-note-hint">This read-only example does not store text. A real product should state where drafts are stored, when they sync and who can see them.</p>
+            <textarea class="c-textarea" id="care-note" aria-describedby="care-note-hint" readonly>Ask whether captions can stay on. Mention that mornings are harder this week.</textarea>
+          </div>
+        </div>
+        <div class="c-panel__foot o-cluster">
+          <button class="c-button" type="button" data-ui="copy" data-copy-target="#care-note" hidden><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-copy"/></svg>Copy for later</button>
+          <button class="c-button c-button--danger" type="button">Delete draft</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="c-panel" aria-labelledby="privacy-title" id="privacy">
+      <div class="c-panel__head">
+        <h2 class="c-panel__title" id="privacy-title">Sensitive details stay discreet</h2>
+        <span class="c-status c-status--ok">Lock-screen safe</span>
+      </div>
+      <div class="c-table-wrap" tabindex="0" role="region" aria-labelledby="privacy-title">
+        <table class="c-table">
+          <thead>
+            <tr><th scope="col">Where it appears</th><th scope="col">Detailed preview</th><th scope="col">Discreet choice</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Phone lock screen</td><td class="c-table__muted">“Endocrinology video visit at 14:30”</td><td>“Appointment at 14:30”</td></tr>
+            <tr><td>Watch notification</td><td class="c-table__muted">“New endocrinology message”</td><td>“New message”</td></tr>
+            <tr><td>Shared tablet</td><td class="c-table__muted">“Questions about medication”</td><td>“Saved notes”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c-panel__foot o-cluster">
+        <button class="c-button" type="button"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-bell"/></svg>Review notification previews</button>
+        <button class="c-button" type="button"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-lock"/></svg>Privacy settings</button>
+      </div>
+    </section>
+
+    <section class="c-panel" aria-labelledby="proxy-title" id="proxy">
+      <div class="c-panel__head">
+        <h2 class="c-panel__title" id="proxy-title">Supported access without disappearing the person</h2>
+        <span class="c-status c-status--info">Granular permission</span>
+      </div>
+      <div class="c-panel__body o-stack">
+        <p><strong>Record:</strong> Alex Morgan (fictional) · <strong>Acting now:</strong> Sam Lee, supporter</p>
+        <ul class="c-list" role="list">
+          <li class="c-list__item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check-circle"/></svg><span class="c-list__main">Sam can help complete forms and see appointment preparation.</span></li>
+          <li class="c-list__item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-x"/></svg><span class="c-list__main">Sam cannot read private messages, change settings or see results.</span></li>
+          <li class="c-list__item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-shield"/></svg><span class="c-list__main">Every action is attributed to Sam and visible to Alex where safe.</span></li>
+        </ul>
+      </div>
+      <div class="c-panel__foot o-cluster">
+        <button class="c-button" type="button">Review permissions</button>
+        <button class="c-button c-button--quiet" type="button">Stop sharing</button>
+      </div>
+    </section>
+
+    <section class="c-panel" aria-labelledby="principles-title" id="principles">
+      <div class="c-panel__head"><h2 class="c-panel__title" id="principles-title">What this example demonstrates</h2></div>
+      <div class="c-panel__body">
+        <ul class="c-list" role="list">
+          <li class="c-list__item"><strong>Preserve progress:</strong>&nbsp;interruption is normal, not failure.</li>
+          <li class="c-list__item"><strong>Reduce effort:</strong>&nbsp;short paths, memory support, no repeated input.</li>
+          <li class="c-list__item"><strong>Offer control:</strong>&nbsp;comfort settings are independent and reversible.</li>
+          <li class="c-list__item"><strong>Protect privacy:</strong>&nbsp;sensitive details are hidden in shared contexts.</li>
+          <li class="c-list__item"><strong>Support care:</strong>&nbsp;help is transparent, granular and reversible.</li>
+        </ul>
+        <p class="u-muted u-text-sm">Use <a href="../references/health-inclusive-design.md">the health-inclusive design guide</a> before adapting this pattern to a real product.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

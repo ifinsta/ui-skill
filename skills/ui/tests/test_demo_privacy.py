@@ -10,6 +10,7 @@ class Inputs(HTMLParser):
     def __init__(self):
         super().__init__()
         self.inputs = {}
+        self.fields = {}
         self.forms = []
         self.named = []
 
@@ -21,6 +22,8 @@ class Inputs(HTMLParser):
             self.named.append((tag, attrs))
         if tag == "input" and "id" in attrs:
             self.inputs[attrs["id"]] = attrs
+        if tag in {"input", "textarea"} and "id" in attrs:
+            self.fields[attrs["id"]] = attrs
 
 
 class DemoPrivacyTests(unittest.TestCase):
@@ -41,6 +44,19 @@ class DemoPrivacyTests(unittest.TestCase):
                     self.assertIn("readonly", attrs)
                     self.assertNotIn("name", attrs)
                     self.assertEqual(attrs.get("autocomplete"), "off")
+
+    def test_health_note_is_illustrative_readonly_and_not_submitted(self):
+        parser = Inputs()
+        parser.feed((EXAMPLES / "health-inclusive.html").read_text(encoding="utf-8"))
+        self.assertEqual(parser.forms, [])
+        sensitive_named = [item for item in parser.named if not (
+            item[0] == "input" and item[1].get("type") == "radio" and item[1].get("name") == "theme"
+        )]
+        self.assertEqual(sensitive_named, [])
+        note = parser.fields.get("care-note")
+        self.assertIsNotNone(note)
+        self.assertIn("readonly", note)
+        self.assertNotIn("name", note)
 
     def test_demo_email_addresses_use_reserved_domains(self):
         for filename in ("signin.html", "checkout.html", "mobile.html", "dashboard.html", "index.html"):

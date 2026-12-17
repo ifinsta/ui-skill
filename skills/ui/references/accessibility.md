@@ -106,6 +106,17 @@ element that already does the job.
   hoverable, persistent while hovered (1.4.13). Never the only place a
   piece of information lives. Icon-only buttons still need `aria-label`.
 
+## Fluctuating ability and cognitive access
+
+WCAG conformance is the floor. People may also be using the interface while
+fatigued, in pain, dizzy, interrupted, medicated, anxious, recovering or
+supporting someone else. For those journeys, follow `health-inclusive-design.md`:
+preserve progress, reduce interaction cost, avoid memory-only authentication,
+provide flexible input and output, make timeouts non-destructive and protect
+sensitive information. Do not infer a condition or force disclosure in exchange
+for flexibility. Accommodations can conflict, so independent user control is
+safer than a single presumed "accessibility mode".
+
 ## Testing routine (10 minutes per page)
 
 1. Tab through everything. Is the order logical? Is focus always visible? Can you
@@ -116,7 +127,9 @@ element that already does the job.
 4. Turn on reduced motion (DevTools > Rendering).
 5. Screen reader pass with the one built into your system, or NVDA. Headings
    list, landmarks list, form labels, live announcements.
-6. `python3 scripts/check.py` for the mechanical rules.
+6. Interruption pass: stop halfway, reload or return later. Work, context and
+   dignity should survive without forcing disclosure or repeated effort.
+7. `python3 scripts/check.py` for the mechanical rules.
 
 ## What the gate checks and what it can't
 

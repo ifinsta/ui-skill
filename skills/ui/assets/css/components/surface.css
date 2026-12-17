@@ -152,6 +152,7 @@
     min-inline-size: 0;
   }
   .c-list__item:last-child { border-block-end: 0; }
+  .c-list__item > svg { inline-size: var(--density-icon); block-size: var(--density-icon); flex-shrink: 0; color: var(--color-fg-muted); }
   .c-list__main { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--space-0-5); }
   .c-list__title { font-weight: var(--weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .c-list__meta { font-size: var(--text-sm); color: var(--color-fg-muted); }

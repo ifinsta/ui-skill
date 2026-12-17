@@ -182,6 +182,7 @@
   .c-site-header__inner > * { min-inline-size: 0; }
   .c-site-header__brand { flex-shrink: 0; }
   .c-site-header__brand { display: flex; align-items: center; gap: var(--space-2); color: var(--color-fg-brand); font-weight: var(--weight-semibold); font-size: var(--text-lg); text-decoration: none; letter-spacing: var(--tracking-tight); }
+  .c-site-header__icon { inline-size: var(--size-icon); block-size: var(--size-icon); flex-shrink: 0; }
   .c-site-header__nav { display: flex; gap: var(--space-1); margin-inline-end: auto; }
   .c-site-header__link { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--color-fg-soft); text-decoration: none; font-size: var(--text-md); }
   .c-site-header__link:hover { color: var(--color-fg-default); background-color: var(--color-bg-hover); }

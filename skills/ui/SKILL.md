@@ -1,12 +1,12 @@
 ---
 name: ui
-description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility and responsive fixes, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, agentic platforms (agent runs, tool calls, approvals), motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art, print media, editorial layouts, brochures, newsletters, stationery, packaging planning, prepress validation, human-centred design, human photography, emotional design, trustworthy content, and compassionate interface language, flat visual design, no gradients, and expressive solid-colour composition. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, fifteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "mobile", "app", "touch", "bottom sheet", "seed colour", "dynamic colour", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "agent", "agentic", "AI agent", "tool calls", "approval", "human in the loop", "illustration", "empty state", "looks dull", "polish", "human feel", "human-centred", "human-centered", "authentic", "emotion", "empathetic", "storytelling", "photography", "editorial voice", "trustworthy".
+description: Use for any visual or interaction design work - web pages and apps, dashboards, checkouts, sign-in, marketing and landing pages, docs sites, design systems and tokens, CSS architecture, themes (light, dark, dim, high contrast, brand), accessibility, responsive fixes and health-inclusive/illness-aware interfaces, diagrams and charts, terminal/CLI/TUI output, voice assistants and dictation, agentic platforms (agent runs, tool calls, approvals), motion graphics and animation, 3D (CSS 3D, WebGL), illustrations and page art, print media, editorial layouts, brochures, newsletters, stationery, packaging planning, prepress validation, human-centred design, human photography, emotional design, trustworthy content, and compassionate interface language, flat visual design, no gradients, and expressive solid-colour composition. Ships a zero-dependency BEM/ITCSS kit, generative art, an icon sprite, sixteen worked examples and gates for contrast, CSS architecture and HTML accessibility. Triggers on "design", "redesign", "UI", "UX", "page", "component", "style", "CSS", "theme", "dark mode", "tokens", "accessible", "WCAG", "responsive", "mobile layout", "dashboard", "landing page", "checkout", "form", "diagram", "flowchart", "architecture diagram", "chart", "terminal", "CLI output", "TUI", "animation", "motion", "transition", "3D", "WebGL", "mobile", "app", "touch", "bottom sheet", "seed colour", "dynamic colour", "compact", "dense", "density", "admin", "console", "back office", "voice", "voice assistant", "speech", "dictation", "conversational", "agent", "agentic", "AI agent", "tool calls", "approval", "human in the loop", "illustration", "empty state", "looks dull", "polish", "human feel", "human-centred", "human-centered", "authentic", "emotion", "empathetic", "storytelling", "photography", "editorial voice", "trustworthy", "health", "healthcare", "illness", "chronic illness", "symptom", "fatigue", "brain fog", "tremor", "migraine", "caregiver", "medical", "patient", "inclusive health".
 ---
 
 # UI: one system for every surface
 
 This skill makes experiences that are **human-centred, trustworthy, calm,
-legible, accessible, themeable and maintainable**, on the web, in diagrams, in the terminal, in motion and in 3D.
+legible, accessible, health-inclusive, themeable and maintainable**, on the web, in diagrams, in the terminal, in motion and in 3D.
 It carries its own kit (`assets/`), worked examples (`examples/`), deep guides
 (`references/`) and gates (`scripts/`). Everything is plain HTML, CSS, SVG and a
 little JavaScript: **no third-party code, fonts, CDNs or build step.**
@@ -33,9 +33,10 @@ not a constructed gradient; artificial image overlays remain prohibited.
 
 Before any layout, copy or imagery, read `references/human-experience.md`.
 Create a truthful human-context brief for **every design**, whether it contains
-people or not. State the user's job and circumstances, intended emotional
-experience, constraints, truthful recovery, and whether human imagery genuinely
-serves the story. Run `scripts/human_check.py` on its brief; a screenshot
+people or not. State the user's job and circumstances, variable physical,
+sensory, cognitive and emotional capacity, intended emotional experience,
+constraints, truthful recovery, and whether human imagery genuinely serves the
+story. Run `scripts/human_check.py` on its brief; a screenshot
 without human context is incomplete. Do not fabricate real customers, research,
 reviews, permissions, photographs or approval. Agents prepare drafts; humans
 must sign off release reviews. See `human/README.md` and
@@ -63,6 +64,7 @@ must sign off release reviews. See `human/README.md` and
 | Tokens, themes, dark mode, brands | `references/theming.md`, `references/foundations.md` | `examples/index.html#themes` |
 | CSS structure, naming, adding components | `references/architecture.md` | `assets/css/` |
 | Accessibility or responsive review | `references/accessibility.md`, `references/responsive.md` | `references/review.md` |
+| Health-adjacent, illness-aware or caregiver-supported experience | `references/health-inclusive-design.md` | `examples/health-inclusive.html`, `references/accessibility.md` |
 
 Always finish with `references/review.md`: render, look, run the technical
 and human-context gates, and obtain human review before release.
@@ -76,7 +78,10 @@ Read `references/task-routing.md` and select a scope. For native Android, use `p
 0. **Write the human-experience brief first.** Who is this for, what is
    happening in their world, what could go wrong, what must they understand
    and feel? Choose meaningful (or no) human imagery with an explicit
-   reason and source/rights record. See `human/README.md`.
+   reason and source/rights record. See `human/README.md`. For health-adjacent,
+   illness-aware or caregiver-supported work, answer the additional brief
+   questions in `references/health-inclusive-design.md` and record them in the
+   brief's `health_inclusive` extension.
 1. **Choose the density for the platform** (`references/density.md`):
    compact for data-dense tools, default for everyday apps, comfortable for
    public and transactional pages. Set `data-density` once and let people
@@ -98,7 +103,8 @@ Read `references/task-routing.md` and select a scope. For native Android, use `p
    `scripts/new_component.py`.
 5. **Anticipate every theme and size from the start**, not at the end: light,
    dark, dim, high contrast, forced colours, a 320 px phone, 200% zoom, a
-   keyboard, a screen reader, reduced motion, right-to-left.
+   keyboard, a screen reader, reduced motion, right-to-left, interrupted
+   completion and fluctuating user capacity.
 6. **Look at it.** `scripts/shots.py` renders every page in every theme and
    width. Read the images. Fix what looks heavy, flat, cramped or off.
 7. **Run the gates.** `python3 scripts/check.py` (CSS architecture, HTML
@@ -150,7 +156,9 @@ Read `references/task-routing.md` and select a scope. For native Android, use `p
     gaps; visible focus always; every control labelled; targets at least 24 px
     (44 px on touch); a skip link; works without JavaScript where it can; works
     at 200% zoom and 320 px wide; honours reduced motion, more contrast, forced
-    colours and reduced transparency.
+    colours and reduced transparency. For health-inclusive work, also preserve
+    progress across interruption, reduce interaction effort, provide flexible
+    input/output and protect sensitive information by default.
 12. **Responsive without breakpoint soup**: intrinsic layouts (`o-grid`,
     `o-split`, `o-switcher`) and container queries first; one phone breakpoint
     (`48rem`) for shell changes. Logical properties only, so RTL just works.
@@ -180,8 +188,9 @@ Read `references/task-routing.md` and select a scope. For native Android, use `p
     requests of any kind; a strict CSP (`default-src 'self'`) must hold: no
     inline `<style>`, `<script>` or `style=""`.
 18. **Design for human connection on every surface.** Start with the actual
-    person, task, context and consequences. Use truthful, respectful language,
-    accessible recovery, agency and appropriate emotional expression. Choose
+    person, task, context, consequences and changing capacity. Use truthful,
+    respectful language, accessible recovery, agency and appropriate emotional
+    expression. Choose
     documentary people imagery only when it adds meaning, with permission and
     provenance. Never simulate trust with fake people or promises. A structural
     brief gate is required; a human reviewer owns final emotional assessment.

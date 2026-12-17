@@ -101,6 +101,10 @@
   .c-duration__bar--slow { inline-size: 26.6%; } .c-duration__bar--slower { inline-size: 40%; }
   .c-duration__bar--story { inline-size: 100%; }
 
+  /* Static progress specimens: the visible fill must match aria-valuenow. */
+  .c-progress--sixty { --progress: 60%; }
+  .c-progress--sixty-four { --progress: 64%; }
+
   /* Motion graphic: a payment travels a path, lands, and is confirmed. */
   .c-mograph { --loop: 4.8s; }
   .c-mograph__track { fill: none; stroke: var(--color-border-strong); stroke-width: 2; stroke-dasharray: 4 6; }

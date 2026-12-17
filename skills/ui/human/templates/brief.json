@@ -7,10 +7,10 @@
       "audience": {
         "who": "A person completing a purchase on a shared Android phone",
         "job": "Pay for a confirmed item without accidental duplicate charges",
-        "constraints": "Limited connectivity, shared device, possible interruption"
+        "constraints": "Limited connectivity, shared device, possible interruption, and variable energy, pain, cognition or dexterity"
       },
       "situation": {
-        "where": "On a mobile device at a merchant counter",
+        "where": "On a mobile device at a merchant counter, with the possibility of interruption or a symptom flare",
         "stakes": "high",
         "initial_uncertainty": "Unsure whether an interrupted payment has completed"
       },
@@ -32,8 +32,17 @@
       },
       "trust": {
         "claims": "Never say funds moved until the provider confirms final state",
-        "privacy": "Only show essential transaction data on shared devices",
+        "privacy": "Only show essential transaction data on shared devices and never require disclosure of health or access needs",
         "uncertainty": "Maintain a distinct pending state until a final provider response is known"
+      },
+      "health_inclusive": {
+        "variable_capacity": "Pain, fatigue, tremor, low vision, attention and emotional capacity may fluctuate during checkout",
+        "interaction_cost": "Minimize typing, memory, precise movement and repeated status checks",
+        "interruption_recovery": "If interrupted by symptoms, a call or connectivity loss, preserve the payment reference and pending state",
+        "independent_completion": "The person can check status and recover without sharing a password or handing over the device",
+        "supported_completion": "A trusted person may help read or enter information while the payer keeps control and visibility",
+        "sensitive_exposure": "Do not expose health access needs or unnecessary payment details in notifications or shared-device views",
+        "consequences": "Duplicate payment, financial loss, panic or loss of dignity are high-consequence failure modes"
       },
       "evidence": {
         "research_status": "not_conducted",

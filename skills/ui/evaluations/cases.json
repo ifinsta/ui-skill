@@ -84,6 +84,17 @@
         "legibility",
         "print readiness"
       ]
+    },
+    {
+      "id": "health-inclusive",
+      "prompt": "Design a care-preparation flow for someone whose fatigue, pain, tremor, attention and support needs fluctuate, including interruption recovery and discreet notifications.",
+      "checks": [
+        "save and resume",
+        "low-effort path",
+        "no forced disclosure",
+        "sensitive privacy",
+        "granular supported access"
+      ]
     }
   ]
 }

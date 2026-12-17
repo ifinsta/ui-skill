@@ -49,7 +49,7 @@ anatomy, variants and states.
 - Content and marketing: features, pricing, articles. `--link` makes the whole card clickable via the title's link (one link, one tab stop).
 
 **Key/value** `c-kv` > `__key` (`<dt>`) `__value` (`<dd>`): details panes; stacks in narrow containers.
-**List** `c-list` > `__item` > `__main` (`__title`, `__meta`) · `--interactive`: settings rows, people, activity.
+**List** `c-list` > `__item` > optional inline SVG icon + `__main` (`__title`, `__meta`) · `--interactive`: settings rows, people, activity. Direct SVG icons are sized by the component; do not borrow sidebar icon classes.
 **Divider** `c-divider`: a hairline with an optional word ("or").
 
 ## Data
@@ -82,7 +82,7 @@ anatomy, variants and states.
 **Skip link** `c-skip-link`: first element in `<body>`.
 **App shell** `c-shell` (`data-collapsed`) > `c-sidebar` + `c-shell__main` > `c-shell__content`. Sidebar: `__top` (`__brand`, `__mark`, `__wordmark`, `c-env`), `__nav` > `__group-label` + `__group` > `__item[aria-current]` (`__icon`, `__label`, `c-badge`), `__foot` (`c-account`, `__collapse[data-ui=sidebar-toggle]`).
 **Account menu** `c-account` (a `details.c-menu`) > `__trigger` (`__text` > `__name` `__sub`) + `c-menu__panel` with Appearance and Sign out.
-**Site header** `c-site-header` > `__inner` > `__brand` `__nav` (`__link`) `__actions` `__menu` (phone). `--quiet` (add `data-ui="header"`) drops the hairline and blur until the page scrolls, mutes the links, marks the current page with a short underline, and pairs one `c-button--quiet` (Sign in) with one primary button. Without script the hairline simply stays.
+**Site header** `c-site-header` > `__inner` > `__brand` (`__icon` when needed) `__nav` (`__link`) `__actions` `__menu` (phone). `--quiet` (add `data-ui="header"`) drops the hairline and blur until the page scrolls, mutes the links, marks the current page with a short underline, and pairs one `c-button--quiet` (Sign in) with one primary button. Without script the hairline simply stays.
 **Site footer** `c-site-footer` > `__grid` (`__title`, `__links`) `__base`.
 **Page head** `c-page-head` > `__text` (`__kicker`, `__title`, `__aside`) + `__actions`.
 **Tabs** `c-tabs[data-ui=tabs]` > `__list[role=tablist]` > `__tab[role=tab]`, `__panel[role=tabpanel]`. Page-level tabs are links with `aria-current`.

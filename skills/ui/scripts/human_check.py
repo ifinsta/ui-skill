@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Structural human-experience design gate (Python 3.9+, standard library only).
 
-Validates design briefs, example coverage, rights records and review evidence.
+Validates design briefs, example coverage, rights records, optional
+health-inclusive context and review evidence.
 Cannot establish that a design feels human or authenticate a human reviewer.
 Use --release only after a real human review, not as an automated self-signoff.
 
@@ -22,6 +23,9 @@ from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
 REQUIRED_SCORES = ("context", "clarity", "trust", "agency", "inclusion", "expression")
+HEALTH_FIELDS = ("variable_capacity", "interaction_cost", "interruption_recovery",
+                 "independent_completion", "supported_completion", "sensitive_exposure",
+                 "consequences")
 SURFACES = {"web", "mobile", "transactional", "marketing", "editorial", "print",
             "system", "agent", "voice", "terminal", "diagram", "motion", "illustration"}
 PRESENCES = {"none", "contextual", "illustration", "photography", "human-photography"}
@@ -156,6 +160,16 @@ def validate_catalog(data, root, release=False, check_examples=False, strict_boi
         trust = entry.get("trust", {})
         for field in ("claims", "privacy", "uncertainty"):
             need(trust, field, 16)
+
+        health = entry.get("health_inclusive")
+        if health is not None:
+            if not isinstance(health, dict):
+                errors.append(f"{label}: health_inclusive must be an object when present")
+            else:
+                for field in HEALTH_FIELDS:
+                    if not meaningful(health.get(field), 16):
+                        errors.append(
+                            f"{label}: health_inclusive.{field} needs a specific, meaningful description")
 
         visual = entry.get("visual", {})
         presence = visual.get("presence")
