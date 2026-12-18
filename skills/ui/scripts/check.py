@@ -42,6 +42,7 @@ CSS
   css/shadow         no blurred box-shadow except var(--shadow-overlay) and var(--focus-halo)
   css/z-index        z-index uses var(--z-*) or -1/0/1
   css/outline-none   never remove focus outlines
+  css/min-text       no text smaller than 12 px / 0.75rem (meaningful text is never fine print)
   css/outline-offset focus rings hug the element: no positive outline-offset (0 or an inset negative only)
   css/important      no !important outside reset/utilities
   css/physical       logical properties only (margin-inline, inset-inline-start, text-align: start)
@@ -210,6 +211,10 @@ def check_css(files, rep: Report, *, brownfield: bool = False, prefixes: tuple[s
                 v = m.group(1).strip()
                 if not literal and not (v == "0" or v.startswith("-") or v.startswith("var(--focus-offset")):
                     rep.error(where, "css/outline-offset", f"outline-offset `{v}`; focus rings hug the element (use 0 or an inset negative)")
+            for m in re.finditer(r"(?:^|[;\s])(font-size|--text-[\w-]+)\s*:\s*([\d.]+)(px|rem)\b", decl):
+                px = float(m.group(2)) * (16 if m.group(3) == "rem" else 1)
+                if not literal and px < 12 - 1e-6:
+                    rep.error(where, "css/min-text", f"{m.group(1)}: {m.group(2)}{m.group(3)} is under 12 px; meaningful text is never smaller than 0.75rem")
             if not brownfield and "!important" in decl and not literal and name not in FREE_FILES and "utilities" not in name:
                 rep.error(where, "css/important", "!important outside reset/utilities")
             if not brownfield and not literal:

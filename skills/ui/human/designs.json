@@ -1278,6 +1278,53 @@
         "scores": {},
         "notes": ""
       }
+    },
+    {
+      "path": "examples/appearance.html",
+      "surface": "web",
+      "audience": {
+        "who": "Any ifinsta customer, including people with low vision, colour blindness, age-related change or eye strain",
+        "job": "Make the interface comfortable to read and use without explaining why",
+        "constraints": "Bright or dim rooms, small phones, enlarged text, shared devices, no disclosure of any condition"
+      },
+      "situation": {
+        "where": "In a settings screen on a phone or desktop, often outdoors or late in the day",
+        "stakes": "medium",
+        "initial_uncertainty": "Whether a change is saved, whether it affects other devices, and how to undo it"
+      },
+      "intent": {
+        "primary_action": "Choose comfortable colour, text size, spacing, contrast and motion and see the result immediately",
+        "desired_feeling": "Respected, in control, nothing clinical",
+        "avoid_feeling": "Singled out, tested, or forced to justify a need"
+      },
+      "content": {
+        "first_use": "Show the controls and a live preview together, with Auto as the starting point",
+        "waiting": "Changes apply instantly; there is no save step to wait for",
+        "failure_recovery": "Reset appearance returns every choice to the device settings; storage failures leave the choice active for the page",
+        "success": "The preview updates at once and the choice persists on this device"
+      },
+      "visual": {
+        "presence": "none",
+        "reason": "A settings and verification page: the preview, status shapes and chart are the evidence; decoration would compete with them",
+        "assets": []
+      },
+      "trust": {
+        "claims": "Fictional payments data; the simulations approximate colour blindness and do not replace testing with people",
+        "privacy": "Preferences are stored locally on the device and never ask for a reason",
+        "uncertainty": "The page says simulation is approximate and that user testing is still needed"
+      },
+      "evidence": {
+        "research_status": "not_conducted",
+        "research_refs": [],
+        "proofs": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "scores": {},
+        "notes": ""
+      }
     }
   ]
 }

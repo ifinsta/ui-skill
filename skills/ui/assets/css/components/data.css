@@ -114,8 +114,8 @@
   .c-chart { display: flex; flex-direction: column; gap: var(--space-3); }
   .c-chart__svg { inline-size: 100%; block-size: auto; overflow: visible; font-family: var(--font-sans); }
   .c-chart__grid { stroke: var(--color-border-default); stroke-width: 1; shape-rendering: crispEdges; vector-effect: non-scaling-stroke; }
-  .c-chart__axis { fill: var(--color-fg-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
-  .c-chart__line { fill: none; stroke: var(--series, var(--color-viz-1)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .c-chart__axis { fill: var(--color-fg-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .c-chart__line { fill: none; stroke: var(--series, var(--color-viz-1)); stroke-dasharray: var(--dash, none); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .c-chart__area { fill: var(--series, var(--color-viz-1)); opacity: 0.12; }
   .c-chart__bar { fill: var(--series, var(--color-viz-1)); }
   .c-chart__bar:hover { opacity: 0.8; }
@@ -124,11 +124,12 @@
   .c-chart--s2 { --series: var(--color-viz-2); }
   .c-chart__legend { display: flex; flex-wrap: wrap; gap: var(--space-4); font-size: var(--text-sm); color: var(--color-fg-muted); list-style: none; padding: 0; }
   .c-chart__key { display: inline-flex; align-items: center; gap: var(--space-1-5); }
-  .c-chart__key::before { content: ""; inline-size: 0.75rem; block-size: 3px; border-radius: var(--radius-2xs); background-color: var(--series, var(--color-viz-1)); }
+  .c-chart__key::before { content: ""; inline-size: 1.25rem; block-size: 0; border-block-start: 3px var(--key-line, solid) var(--series, var(--color-viz-1)); }
   .c-chart__s1 { --series: var(--color-viz-1); }
-  .c-chart__s2 { --series: var(--color-viz-2); }
-  .c-chart__s3 { --series: var(--color-viz-3); }
-  .c-chart__s4 { --series: var(--color-viz-4); }
+  /* Series differ by line style as well as hue: solid, dashed, dotted, dash-dot. */
+  .c-chart__s2 { --series: var(--color-viz-2); --dash: 7 5; --key-line: dashed; }
+  .c-chart__s3 { --series: var(--color-viz-3); --dash: 1 5; --key-line: dotted; }
+  .c-chart__s4 { --series: var(--color-viz-4); --dash: 10 4 2 4; --key-line: double; }
   @media (forced-colors: active) { .c-chart__line, .c-chart__point { stroke: CanvasText; } .c-chart__bar { fill: CanvasText; } }
 
   /* Sparkline: a tiny trend inline with a figure. */

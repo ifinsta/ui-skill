@@ -137,6 +137,21 @@
         "44 px targets",
         "reduced motion keeps meaning"
       ]
+    },
+    {
+      "id": "visual-comfort",
+      "prompt": "Add an appearance settings screen to a payments dashboard for users with low vision, colour blindness and eye strain, plus a transaction list with statuses and a revenue chart.",
+      "checks": [
+        "16 px body and 44 px controls by default",
+        "warm, dark, high-contrast themes and an enhanced-contrast preference",
+        "text size to 200% with reflow",
+        "status uses word, shape and colour",
+        "chart series differ by line style",
+        "money in tabular figures",
+        "reduced motion respected",
+        "no text under 12 px",
+        "no disclosure of any condition required"
+      ]
     }
   ]
 }

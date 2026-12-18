@@ -68,6 +68,7 @@
 
   /* ---- Product showcase frame (dense visual proof in a split hero) ---- */
   .c-showcase {
+    min-inline-size: 0;
     border: var(--border-width) solid var(--color-border-default);
     border-radius: var(--radius-xl);
     background-color: var(--color-bg-canvas-dense);
@@ -82,6 +83,7 @@
   .c-showcase__bar {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-3);
     padding: var(--space-3) var(--space-4);

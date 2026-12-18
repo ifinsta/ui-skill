@@ -31,7 +31,9 @@
     font-weight: var(--weight-medium);
     line-height: 1.2;
     text-decoration: none;
-    white-space: nowrap;
+    text-align: center;
+    max-inline-size: 100%;           /* long labels wrap at 200% text instead of overflowing */
+    padding-block: var(--space-1-5);
     user-select: none;
     touch-action: manipulation;
     transition:
@@ -102,7 +104,8 @@
   }
 
   /* Group: joined buttons share edges. */
-  .c-button-group { display: inline-flex; isolation: isolate; }
+  .c-button-group { display: inline-flex; max-inline-size: 100%; isolation: isolate; }
+  .c-button-group > .c-button { min-inline-size: 0; }
   .c-button-group > .c-button { border-radius: 0; }
   .c-button-group > .c-button + .c-button { margin-inline-start: calc(-1 * var(--border-width)); }
   .c-button-group > .c-button:first-child { border-start-start-radius: var(--radius-sm); border-end-start-radius: var(--radius-sm); }

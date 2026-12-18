@@ -67,15 +67,17 @@
 
           <h2 id="brand">3. Make it yours</h2>
           <p>Change primitives in <code>tokens.css</code>, never in components. Add a brand as a <code>data-brand</code> block that re-points the accent tokens, then run the contrast gate.</p>
-          <table>
+          <div class="c-table-wrap" tabindex="0" role="region" aria-label="Attribute reference"><table class="c-table">
             <thead><tr><th scope="col">Attribute</th><th scope="col">Values</th><th scope="col">Where</th></tr></thead>
             <tbody>
-              <tr><td><code>data-theme</code></td><td>light, dark, dim, contrast</td><td><code>&lt;html&gt;</code> or any element</td></tr>
+              <tr><td><code>data-theme</code></td><td>light, dark, dim, warm, contrast</td><td><code>&lt;html&gt;</code> or any element</td></tr>
               <tr><td><code>data-brand</code></td><td>violet, forest, ember, yours</td><td>Same</td></tr>
-              <tr><td><code>data-density</code></td><td>compact, comfortable</td><td>Same</td></tr>
+              <tr><td><code>data-density</code></td><td>compact, comfortable (default), spacious</td><td>Same</td></tr>
+              <tr><td><code>data-text</code></td><td>125, 150, 200 (percent of the root size)</td><td><code>&lt;html&gt;</code></td></tr>
+              <tr><td><code>data-contrast</code></td><td>enhanced (7:1 text)</td><td><code>&lt;html&gt;</code></td></tr>
               <tr><td><code>data-motion</code></td><td>reduce, full</td><td><code>&lt;html&gt;</code></td></tr>
             </tbody>
-          </table>
+          </table></div>
 
           <h2 id="check">4. Keep it honest</h2>
           <p>Run the gate in CI. It fails on literal colours, heavy shadows, non-BEM classes, physical properties, missing labels, third-party requests and any text pair under 4.5:1.</p>

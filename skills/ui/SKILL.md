@@ -65,6 +65,7 @@ must sign off release reviews. See `human/README.md` and
 | Tokens, themes, dark mode, brands | `references/theming.md`, `references/foundations.md` | `examples/index.html#themes` |
 | CSS structure, naming, adding components | `references/architecture.md` | `assets/css/` |
 | Accessibility or responsive review | `references/accessibility.md`, `references/responsive.md` | `references/review.md` |
+| Visual comfort: text size, contrast preference, warm theme, density, colour-blind-safe status and charts | `references/visual-accessibility.md` | `examples/appearance.html`, `scripts/cvd.py` |
 | Health-adjacent, illness-aware or caregiver-supported experience | `references/health-inclusive-design.md` | `examples/health-inclusive.html`, `references/accessibility.md` |
 
 Always finish with `references/review.md`: render, look, run the technical
@@ -153,7 +154,7 @@ Read `references/task-routing.md` and select a scope. For native Android, use `p
 9. **Restrained corners**: 4 / 6 / 8 / 12 / 16. No pill buttons; round is for
    avatars, switches and dots.
 10. **Type is quiet, display type may be loud**: sentence case, a short scale,
-    14 px dense body or 16 px public body, lines of 60 to 75 characters. Display
+    16 px body (13 px only in opt-in compact), 12 px floor, lines of 60 to 75 characters. Display
     type (`c-display`) may be large and heavy through `data-look`; body stays calm.
 11. **Accessible by construction**: semantic HTML first, ARIA only to fill
     gaps; visible focus always; every control labelled; targets at least 24 px
