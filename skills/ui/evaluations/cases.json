@@ -95,6 +95,48 @@
         "sensitive privacy",
         "granular supported access"
       ]
+    },
+    {
+      "id": "distinct-landing",
+      "prompt": "Design a landing page for a small-business payments product. It must not look like any other SaaS page.",
+      "checks": [
+        "signature move stated",
+        "logo-cover test",
+        "one loud band",
+        "no invented logos, counts or testimonials",
+        "no gradients",
+        "dark and phone keep the move"
+      ]
+    },
+    {
+      "id": "distinct-console",
+      "prompt": "Design an operations console that is dense and calm but still recognisably this product.",
+      "checks": [
+        "signature move stated",
+        "density tokens",
+        "distinct identity in head, foot and status",
+        "no decoration that costs density"
+      ]
+    },
+    {
+      "id": "distinct-poster",
+      "prompt": "Design a solid-colour launch poster with one big idea.",
+      "checks": [
+        "scale contrast",
+        "colour field",
+        "no gradients",
+        "legibility"
+      ]
+    },
+    {
+      "id": "distinct-mobile",
+      "prompt": "Design a phone home screen for a savings app that feels warm and specific, not generic.",
+      "checks": [
+        "signature move stated",
+        "tonal feel or look chosen",
+        "44 px targets",
+        "reduced motion keeps meaning"
+      ]
     }
   ]
 }

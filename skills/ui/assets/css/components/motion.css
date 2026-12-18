@@ -33,6 +33,14 @@
   .c-stagger > :nth-child(8) { --i: 7; } .c-stagger > :nth-child(n + 9) { --i: 8; } /* cap: long lists must not wait */
   @keyframes c-rise { from { opacity: 0; translate: 0 var(--motion-distance); } }
 
+  /* ---- Arrive: a one-time load-in for a hero or a short group (max 8 children).
+     Reduced motion collapses the duration, travel and stagger via the tokens. ---- */
+  .c-arrive > * { animation: c-arrive var(--duration-slower) var(--ease-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger) * 2); }
+  .c-arrive > :nth-child(2) { --i: 1; } .c-arrive > :nth-child(3) { --i: 2; } .c-arrive > :nth-child(4) { --i: 3; }
+  .c-arrive > :nth-child(5) { --i: 4; } .c-arrive > :nth-child(6) { --i: 5; } .c-arrive > :nth-child(7) { --i: 6; }
+  .c-arrive > :nth-child(n + 8) { --i: 7; }
+  @keyframes c-arrive { from { opacity: 0; translate: 0 calc(var(--motion-distance) * 4); } }
+
   /* ---- Tilt: pointer-driven 3D card (ui.js writes --rx/--ry/--mx/--my) ---- */
   .c-tilt {
     --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
