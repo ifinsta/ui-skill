@@ -33,7 +33,7 @@
   .c-diagram__node--ghost { fill: none; stroke: var(--color-border-strong); stroke-dasharray: 4 4; }
 
   .c-diagram__group { fill: color-mix(in srgb, var(--color-bg-sunken) 60%, transparent); stroke: var(--color-border-default); stroke-width: 1; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
-  .c-diagram__group-label { fill: var(--color-fg-muted); font-size: 11px; font-weight: var(--weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; }
+  .c-diagram__group-label { fill: var(--color-fg-muted); font-size: 12px; font-weight: var(--weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; }
 
   .c-diagram__edge { fill: none; stroke: var(--color-fg-faint); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .c-diagram__edge--accent { stroke: var(--color-bg-accent); stroke-width: 2; }
@@ -44,17 +44,17 @@
   .c-diagram__arrowhead--accent { fill: var(--color-bg-accent); }
 
   .c-diagram__label { fill: var(--color-fg-default); font-size: 13px; font-weight: var(--weight-medium); dominant-baseline: middle; }
-  .c-diagram__label--sm { font-size: 11px; font-weight: var(--weight-regular); fill: var(--color-fg-muted); }
+  .c-diagram__label--sm { font-size: 12px; font-weight: var(--weight-regular); fill: var(--color-fg-muted); }
   .c-diagram__label--muted { fill: var(--color-fg-muted); }
   .c-diagram__label--accent { fill: var(--color-fg-accent); }
   .c-diagram__label--on-accent { fill: var(--color-fg-on-accent); }
-  .c-diagram__label--mono { font-family: var(--font-mono); font-size: 11px; }
-  .c-diagram__label--edge { font-size: 11px; fill: var(--color-fg-muted); paint-order: stroke; stroke: var(--color-bg-surface); stroke-width: 4px; stroke-linejoin: round; }
+  .c-diagram__label--mono { font-family: var(--font-mono); font-size: 12px; }
+  .c-diagram__label--edge { font-size: 12px; fill: var(--color-fg-muted); paint-order: stroke; stroke: var(--color-bg-surface); stroke-width: 4px; stroke-linejoin: round; }
 
   .c-diagram__lifeline { stroke: var(--color-border-strong); stroke-dasharray: 3 4; stroke-width: 1; vector-effect: non-scaling-stroke; }
   .c-diagram__activation { fill: var(--color-bg-selected); stroke: var(--color-bg-accent); stroke-width: 1; }
   .c-diagram__step { fill: var(--color-bg-accent); }
-  .c-diagram__step-text { fill: var(--color-fg-on-accent); font-size: 10px; font-weight: var(--weight-bold); text-anchor: middle; dominant-baseline: central; }
+  .c-diagram__step-text { fill: var(--color-fg-on-accent); font-size: 12px; font-weight: var(--weight-bold); text-anchor: middle; dominant-baseline: central; }
   .c-diagram__icon { stroke: var(--color-fg-muted); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .c-diagram__icon--accent { stroke: var(--color-fg-accent); }
 

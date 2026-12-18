@@ -30,6 +30,12 @@
     .c-agent { grid-template-columns: minmax(0, 1fr); }
     .c-agent__run { order: -1; }
   }
+  /* Media queries measure rem from the BROWSER's font size, not from the
+     app's text-scale preference, so at 150% and 200% the layout stacks by
+     attribute instead. (Browser zoom and browser text size still use the
+     media queries above.) */
+  :root:is([data-text="150"], [data-text="200"]) .c-agent { grid-template-columns: minmax(0, 1fr); }
+  :root:is([data-text="150"], [data-text="200"]) .c-agent__run { order: -1; }
   /* Fill the screen on large viewports: each pane scrolls inside itself. */
   @media (min-width: 80rem) and (min-height: 40rem) {
     .c-shell__content--fill > .c-agent { flex: 1; min-block-size: 0; align-items: stretch; grid-template-rows: minmax(0, 1fr); }

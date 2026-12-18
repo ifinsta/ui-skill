@@ -92,6 +92,9 @@
     .c-workspace { grid-template-columns: minmax(0, 1fr); }
     .c-workspace__detail { position: static; }
   }
+  /* rem media queries ignore the app's text-scale preference: stack by attribute. */
+  :root:is([data-text="150"], [data-text="200"]) .c-workspace { grid-template-columns: minmax(0, 1fr); }
+  :root:is([data-text="150"], [data-text="200"]) .c-workspace__detail { position: static; }
 
   /* Fill the screen: on large viewports the queue and the record fill the
      remaining height and scroll inside, so the page itself never scrolls. */

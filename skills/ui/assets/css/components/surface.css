@@ -5,6 +5,7 @@
           surface divided by hairlines (opt out with --keep).          */
 @layer components {
   .c-panel {
+    min-inline-size: 0;
     --panel-pad: var(--density-pad);
     border: var(--border-width) solid var(--color-border-default);
     border-radius: var(--radius-md);
