@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="ui-sprite" content="../assets/icons/sprite.svg">
+  <meta name="description" content="Appearance and accessibility preferences: theme, text size, density, contrast and motion, with colour-independent status and a live contrast checker.">
+  <title>Appearance and accessibility — UI Skill example</title>
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="examples.css">
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="js/contrast-lab.js" defer></script>
+</head>
+<body>
+  <a class="c-skip-link" href="#main">Skip to content</a>
+  <header class="c-site-header">
+    <div class="o-container c-site-header__inner">
+      <a class="c-site-header__brand" href="index.html"><svg class="c-site-header__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-left"/></svg>Examples</a>
+      <span class="u-push-end"></span>
+    </div>
+  </header>
+
+  <main id="main" class="o-container c-band c-band--tight o-stack o-stack--xl">
+    <div class="c-page-head">
+      <div class="c-page-head__text">
+        <p class="c-page-head__kicker">Accessibility by default</p>
+        <h1 class="c-page-head__title">Appearance and accessibility</h1>
+        <p class="c-page-head__aside">Every ifinsta app ships these controls. Nobody has to say why they want larger text or stronger contrast, and every change shows at once. A fictional payments dashboard stands in for the product.</p>
+      </div>
+    </div>
+
+    <div class="o-grid o-grid--lg o-grid--gap-lg">
+      <!-- ================================================= Preferences -->
+      <section class="c-panel" aria-labelledby="prefs-title" id="preferences">
+        <div class="c-panel__head">
+          <h2 class="c-panel__title" id="prefs-title">Appearance</h2>
+        </div>
+        <div class="c-panel__body o-stack">
+          <noscript><p class="c-alert c-alert--neutral">These controls need JavaScript. Without it, your device's own light, dark, text size and contrast settings still apply.</p></noscript>
+          <fieldset class="o-stack o-stack--xs" data-ui="theme-picker" hidden>
+            <legend class="c-demo-label">Colour</legend>
+            <div class="c-segmented c-segmented--block">
+              <label class="c-segmented__option"><input type="radio" name="theme" value="auto"><span class="c-segmented__label">Auto</span></label>
+              <label class="c-segmented__option"><input type="radio" name="theme" value="light"><span class="c-segmented__label">Light</span></label>
+              <label class="c-segmented__option"><input type="radio" name="theme" value="dark"><span class="c-segmented__label">Dark</span></label>
+              <label class="c-segmented__option"><input type="radio" name="theme" value="warm"><span class="c-segmented__label">Warm</span></label>
+              <label class="c-segmented__option"><input type="radio" name="theme" value="contrast"><span class="c-segmented__label">High contrast</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="o-stack o-stack--xs" data-ui="pref" data-axis="text" hidden>
+            <legend class="c-demo-label">Text size</legend>
+            <div class="c-segmented c-segmented--block">
+              <label class="c-segmented__option"><input type="radio" name="text" value="default" checked><span class="c-segmented__label">100%</span></label>
+              <label class="c-segmented__option"><input type="radio" name="text" value="125"><span class="c-segmented__label">125%</span></label>
+              <label class="c-segmented__option"><input type="radio" name="text" value="150"><span class="c-segmented__label">150%</span></label>
+              <label class="c-segmented__option"><input type="radio" name="text" value="200"><span class="c-segmented__label">200%</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="o-stack o-stack--xs" data-ui="pref" data-axis="density" hidden>
+            <legend class="c-demo-label">Spacing</legend>
+            <div class="c-segmented c-segmented--block">
+              <label class="c-segmented__option"><input type="radio" name="density" value="compact"><span class="c-segmented__label">Compact</span></label>
+              <label class="c-segmented__option"><input type="radio" name="density" value="default" checked><span class="c-segmented__label">Comfortable</span></label>
+              <label class="c-segmented__option"><input type="radio" name="density" value="spacious"><span class="c-segmented__label">Spacious</span></label>
+            </div>
+          </fieldset>
+          <div class="o-stack o-stack--sm">
+            <label class="c-switch"><input type="checkbox" role="switch" data-ui="pref-toggle" data-axis="contrast" data-on="enhanced" disabled><span>Enhanced contrast</span></label>
+            <label class="c-switch"><input type="checkbox" role="switch" data-ui="pref-toggle" data-axis="motion" data-on="reduce" disabled><span>Reduce animations</span></label>
+          </div>
+          <p class="u-muted">Changes apply as you make them and stay on this device. They follow your device settings until you choose otherwise.</p>
+        </div>
+        <div class="c-panel__foot o-cluster">
+          <button class="c-button" type="button" data-ui="prefs-reset">Reset appearance</button>
+        </div>
+      </section>
+
+      <!-- ================================================= Live preview -->
+      <section class="c-panel" aria-labelledby="preview-title" id="preview">
+        <div class="c-panel__head">
+          <h2 class="c-panel__title" id="preview-title">Live preview</h2>
+          <span class="c-status c-status--ok">Updated today</span>
+        </div>
+        <div class="c-panel__body o-stack">
+          <p class="u-muted">Total revenue</p>
+          <p class="c-money c-big"><span class="c-money__currency">KES</span>84,500</p>
+          <p>12 transactions</p>
+          <ul class="c-list" role="list">
+            <li class="c-list__item"><span class="c-list__main"><strong>Invoice <span class="u-ident">INV-0O1l</span></strong><span class="u-muted">Wanjiru Traders</span></span><span class="c-status c-status--ok">Successful</span></li>
+            <li class="c-list__item"><span class="c-list__main"><strong>Invoice <span class="u-ident">INV-1I0O</span></strong><span class="u-muted">Kamau Hardware</span></span><span class="c-status c-status--bad">Failed</span></li>
+            <li class="c-list__item"><span class="c-list__main"><strong>Invoice <span class="u-ident">INV-7721</span></strong><span class="u-muted">Otieno Foods</span></span><span class="c-status c-status--pending">Pending</span></li>
+          </ul>
+        </div>
+        <div class="c-panel__foot o-cluster">
+          <a class="c-button c-button--primary" href="#preferences">View report</a>
+          <button class="c-button" type="button">Export</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================= Colour independence -->
+    <section class="c-panel" aria-labelledby="status-title" id="status">
+      <div class="c-panel__head">
+        <h2 class="c-panel__title" id="status-title">Colour is never the only signal</h2>
+      </div>
+      <div class="c-panel__body c-sim">
+        <p>Every status has a word and a shape as well as a colour: a tick in a ring, a triangle, an octagon with a cross, an <em>i</em>, a clock. Chart lines differ by dash. Pick a simulation to check.</p>
+        <fieldset class="o-stack o-stack--xs">
+          <legend class="c-demo-label">Simulate</legend>
+          <div class="c-segmented c-segmented--block">
+            <label class="c-segmented__option"><input type="radio" name="sim" data-sim="normal" checked><span class="c-segmented__label">Normal</span></label>
+            <label class="c-segmented__option"><input type="radio" name="sim" data-sim="protan"><span class="c-segmented__label">Protanopia</span></label>
+            <label class="c-segmented__option"><input type="radio" name="sim" data-sim="deutan"><span class="c-segmented__label">Deuteranopia</span></label>
+            <label class="c-segmented__option"><input type="radio" name="sim" data-sim="tritan"><span class="c-segmented__label">Tritanopia</span></label>
+            <label class="c-segmented__option"><input type="radio" name="sim" data-sim="gray"><span class="c-segmented__label">Greyscale</span></label>
+          </div>
+        </fieldset>
+        <div class="c-sim__stage o-stack">
+          <div class="o-cluster o-cluster--lg">
+            <span class="c-status c-status--ok">Successful</span>
+            <span class="c-status c-status--bad">Failed</span>
+            <span class="c-status c-status--warn">Needs review</span>
+            <span class="c-status c-status--info">Refunded</span>
+            <span class="c-status c-status--pending">Pending</span>
+            <span class="c-status">Draft</span>
+          </div>
+          <figure class="c-chart">
+            <svg class="c-chart__svg" viewBox="0 0 640 220" role="img" aria-labelledby="sim-chart-title sim-chart-desc">
+              <title id="sim-chart-title">Weekly payments by channel</title>
+              <desc id="sim-chart-desc">Four channels over six weeks. Card payments rise steadily, mobile money rises fastest, bank transfers stay flat, cash declines.</desc>
+              <g class="c-chart__grid"><line x1="40" y1="30" x2="620" y2="30"/><line x1="40" y1="90" x2="620" y2="90"/><line x1="40" y1="150" x2="620" y2="150"/><line x1="40" y1="200" x2="620" y2="200"/></g>
+              <text class="c-chart__axis" x="8" y="34">80</text><text class="c-chart__axis" x="8" y="94">40</text><text class="c-chart__axis" x="8" y="154">20</text><text class="c-chart__axis" x="16" y="204">0</text>
+              <polyline class="c-chart__line c-chart__s1" points="60,160 160,140 260,120 360,100 460,84 560,64"/>
+              <polyline class="c-chart__line c-chart__s2" points="60,150 160,126 260,100 360,70 460,52 560,34"/>
+              <polyline class="c-chart__line c-chart__s3" points="60,120 160,122 260,118 360,121 460,119 560,120"/>
+              <polyline class="c-chart__line c-chart__s4" points="60,90 160,100 260,118 360,140 460,158 560,176"/>
+            </svg>
+            <figcaption>
+              <ul class="c-chart__legend">
+                <li class="c-chart__key c-chart__s1">Card</li>
+                <li class="c-chart__key c-chart__s2">Mobile money</li>
+                <li class="c-chart__key c-chart__s3">Bank transfer</li>
+                <li class="c-chart__key c-chart__s4">Cash</li>
+              </ul>
+            </figcaption>
+          </figure>
+        </div>
+        <svg class="c-sim__defs" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="cvd-protan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+            <filter id="cvd-deutan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+            <filter id="cvd-tritan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+          </defs>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ================================================= Typography -->
+    <section class="c-panel" aria-labelledby="type-title" id="type">
+      <div class="c-panel__head">
+        <h2 class="c-panel__title" id="type-title">Readable by default</h2>
+      </div>
+      <div class="c-panel__body c-compare">
+        <div class="c-compare__col">
+          <p class="c-compare__tag">Avoid</p>
+          <p class="u-muted c-caps">ACCOUNT BALANCE</p>
+          
+          <p class="u-muted">Last updated today</p>
+        </div>
+        <div class="c-compare__col">
+          <p class="c-compare__tag">Prefer</p>
+          <p class="u-muted">Account balance</p>
+          <p class="c-money c-big"><span class="c-money__currency">KES</span>24,500</p>
+          <p class="u-muted">Last updated today</p>
+        </div>
+        <div class="c-compare__col">
+          <p class="c-compare__tag">Tell look-alikes apart</p>
+          <p>Body text: <span>0 O 1 I l</span></p>
+          <p>Codes and ids: <span class="u-ident">0 O 1 I l</span></p>
+          <p class="u-muted">16 px body, 1.5 line height, tabular figures for money, a slashed zero for ids.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================= Contrast checker -->
+    <section class="c-panel" aria-labelledby="lab-title" id="contrast-lab">
+      <div class="c-panel__head">
+        <h2 class="c-panel__title" id="lab-title">Contrast checker</h2>
+      </div>
+      <form class="c-panel__body c-ratio" data-contrast-lab>
+        <div class="o-stack">
+          <div class="c-field">
+            <label class="c-field__label" for="lab-fg">Text colour (hex)</label>
+            <input class="c-input u-mono" id="lab-fg" data-lab-fg type="text" value="#5f6773" maxlength="7" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="c-field">
+            <label class="c-field__label" for="lab-bg">Background colour (hex)</label>
+            <input class="c-input u-mono" id="lab-bg" data-lab-bg type="text" value="#ffffff" maxlength="7" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="o-stack">
+          <div class="c-ratio__sample" data-lab-sample>
+            <h3>Payment successful</h3>
+            <p>Your transaction has been processed successfully.</p>
+          </div>
+          <p class="c-ratio__value" data-lab-ratio aria-live="polite">5.72:1</p>
+          <ul class="c-ratio__checks" role="list">
+            <li><span class="c-status c-status--ok" data-lab-normal>Pass: normal text, 4.5:1</span></li>
+            <li><span class="c-status c-status--ok" data-lab-large>Pass: large text, 3:1</span></li>
+            <li><span class="c-status c-status--ok" data-lab-ui>Pass: icons and control edges, 3:1</span></li>
+            <li><span class="c-status c-status--bad" data-lab-enhanced>Fail: enhanced (AAA), 7:1</span></li>
+          </ul>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================================================= Themes -->
+    <section class="o-stack" aria-labelledby="themes-title" id="themes">
+      <h2 class="c-demo-section__title" id="themes-title">Themes are designed, not inverted</h2>
+      <div class="o-grid o-grid--gap-lg">
+        <div class="c-theme-tile" data-theme="light"><span class="c-theme-tile__name">light</span><p class="u-muted">Total revenue</p><p class="c-money"><span class="c-money__currency">KES</span>84,500</p><p>12 transactions</p><a href="#themes">View report</a></div>
+        <div class="c-theme-tile" data-theme="dark"><span class="c-theme-tile__name">dark</span><p class="u-muted">Total revenue</p><p class="c-money"><span class="c-money__currency">KES</span>84,500</p><p>12 transactions</p><a href="#themes">View report</a></div>
+        <div class="c-theme-tile" data-theme="warm"><span class="c-theme-tile__name">warm</span><p class="u-muted">Total revenue</p><p class="c-money"><span class="c-money__currency">KES</span>84,500</p><p>12 transactions</p><a href="#themes">View report</a></div>
+        <div class="c-theme-tile" data-theme="contrast"><span class="c-theme-tile__name">high contrast</span><p class="u-muted">Total revenue</p><p class="c-money"><span class="c-money__currency">KES</span>84,500</p><p>12 transactions</p><a href="#themes">View report</a></div>
+        <div class="c-theme-tile" data-theme="light" data-contrast="enhanced"><span class="c-theme-tile__name">light + enhanced contrast</span><p class="u-muted">Total revenue</p><p class="c-money"><span class="c-money__currency">KES</span>84,500</p><p>12 transactions</p><a href="#themes">View report</a></div>
+        <div class="c-theme-tile" data-theme="warm" data-density="spacious"><span class="c-theme-tile__name">warm + spacious</span><p class="u-muted">Total revenue</p><p class="c-money"><span class="c-money__currency">KES</span>84,500</p><p>12 transactions</p><a href="#themes">View report</a></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

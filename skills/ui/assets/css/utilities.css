@@ -14,7 +14,9 @@
     border: 0;
   }
 
-  .u-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
+  /* Identifiers and codes: monospace with a slashed zero so 0/O and 1/I/l never blur. */
+  .u-ident { font-family: var(--font-mono); font-feature-settings: "zero" 1; font-variant-ligatures: none; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+  .u-mono { overflow-wrap: anywhere; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
   .u-num { font-variant-numeric: tabular-nums; }
   .u-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-inline-size: 0; }
   .u-clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }

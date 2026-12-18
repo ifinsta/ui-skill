@@ -9,10 +9,13 @@ Usage
 
 How it works
   Token files declare colours once with light-dark(). This script evaluates
-  them the way a browser would for each mode (light, dark, dim, contrast) and
+  them the way a browser would for each mode (light, dark, dim, warm, contrast) and
   each brand listed in an `@brand` comment, resolving var(), light-dark(),
   hex, rgb() and color-mix(in srgb, ...). It then checks every
   `@contrast <fg> <bg> <min>` line found in the files' comments.
+  `@contrast-enhanced <fg> <bg> <min>` lines are the AAA (7:1) contract; they
+  are checked again with data-contrast="enhanced" applied in every mode but
+  the high-contrast theme, which already exceeds it.
   `@surface <a> <b> <min>` lines are advisory (card vs page separation) and
   only warn.
 
@@ -27,7 +30,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_CSS = [HERE.parent / "assets/css/tokens.css", HERE.parent / "assets/css/themes.css"]
-MODES = {"light": "light", "dark": "dark", "dim": "dark", "contrast": "dark"}
+MODES = {"light": "light", "dark": "dark", "dim": "dark", "warm": "light", "contrast": "dark"}
 
 
 # --------------------------------------------------------------------------- colour maths
@@ -178,7 +181,8 @@ def oklch_to_srgb(L, C, H, alpha=1.0):
 
 
 class Theme:
-    def __init__(self, blocks, mode: str, brand: str | None, feel: str | None = None, seed: str | None = None):
+    def __init__(self, blocks, mode: str, brand: str | None, feel: str | None = None, seed: str | None = None,
+                 enhanced: bool = False):
         self.scheme = MODES[mode]
         self.vars: dict[str, str] = {}
         for ctx, prelude, decls in blocks:
@@ -205,6 +209,13 @@ class Theme:
                     if f':not([data-theme="{mode}"])' in sel or (sel != f'[data-feel="{feel}"]' and ":not(" not in sel):
                         continue
                     self.vars.update({k: v for k, v in decls.items() if k.startswith("--")})
+        if enhanced and mode != "contrast":
+            # the data-contrast="enhanced" preference, then its per-mode refinement
+            for target in ('[data-contrast="enhanced"]:not([data-theme="contrast"])',
+                           f'[data-theme="{mode}"][data-contrast="enhanced"]'):
+                for ctx, prelude, decls in blocks:
+                    if not in_media(ctx) and target in selector_list(prelude):
+                        self.vars.update({k: v for k, v in decls.items() if k.startswith("--")})
         if brand and mode == "contrast":
             for ctx, prelude, decls in blocks:
                 if not in_media(ctx) and '[data-theme="contrast"][data-brand]' in selector_list(prelude):
@@ -354,6 +365,7 @@ def main(argv=None) -> int:
     if not pairs and not args.table:
         print("NOT VERIFIED: no @contrast pairs found", file=sys.stderr)
         return 2
+    enhanced_pairs = re.findall(r"@contrast-enhanced\s+([\w-]+)\s+([\w-]+)\s+([\d.]+)", raw)
     surfaces = re.findall(r"@surface\s+([\w-]+)\s+([\w-]+)\s+([\d.]+)", raw)
     brands = [None] + sum((m.split() for m in re.findall(r"@brand\s+([\w ]+)", raw)), [])
     feels = [None] + sum((m.split() for m in re.findall(r"@feel\s+([\w ]+)", raw)), [])
@@ -372,39 +384,45 @@ def main(argv=None) -> int:
         return 0
 
     failures, warnings, checked = 0, 0, 0
-    for mode in MODES:
-        for (brand, seed), feel in [(c, f) for c in combos for f in feels]:
-            th = Theme(blocks, mode, brand, feel, seed)
-            label = mode + (f"+{brand}" if brand else "") + (f":{seed}" if seed else "") + (f"/{feel}" if feel else "")
-            for fg_n, bg_n, minimum in pairs:
-                try:
-                    bg = th.color(token(bg_n))
-                    if bg[3] < 1:
-                        bg = over(bg, th.color("--color-bg-canvas"))
-                    fg = over(th.color(token(fg_n)), bg)
-                except (KeyError, ValueError) as exc:
-                    print(f"ERROR {label:16} {fg_n} on {bg_n}: {exc}")
-                    failures += 1
-                    continue
-                if fg[3] == 0 or (mode == "contrast" and fg_n.startswith("viz")):
-                    continue
-                checked += 1
-                ratio = wcag_ratio(fg, bg)
-                ok = ratio + 1e-9 >= float(minimum)
-                if not ok:
-                    failures += 1
-                if not ok or not args.quiet:
-                    mark = "ok  " if ok else "FAIL"
-                    print(f"{mark} {label:16} {fg_n:14} on {bg_n:16} {ratio:5.2f}:1 "
-                          f"(min {minimum})  Lc {apca_lc(fg, bg):6.1f}  {fmt(fg)} / {fmt(bg)}")
-            if brand is None:
-                for a_n, b_n, minimum in surfaces:
-                    a, b = th.color(token(a_n)), th.color(token(b_n))
-                    ratio = wcag_ratio(a, b)
-                    if ratio < float(minimum) and mode != "contrast":
-                        warnings += 1
-                        print(f"warn {label:16} {a_n} vs {b_n} {ratio:.2f}:1 (advise {minimum}): "
-                              "surfaces may merge in a bright room; rely on the hairline")
+    runs = [(False, pairs)] + ([(True, enhanced_pairs)] if enhanced_pairs else [])
+    for enhanced, run_pairs in runs:
+        for mode in MODES:
+            if enhanced and mode == "contrast":
+                continue  # the high-contrast theme already exceeds 7:1 and ignores the preference
+            for (brand, seed), feel in [(c, f) for c in combos for f in feels]:
+                th = Theme(blocks, mode, brand, feel, seed, enhanced)
+                label = mode + (f"+{brand}" if brand else "") + (f":{seed}" if seed else "") + (f"/{feel}" if feel else "")
+                if enhanced:
+                    label += "+AAA"
+                for fg_n, bg_n, minimum in run_pairs:
+                    try:
+                        bg = th.color(token(bg_n))
+                        if bg[3] < 1:
+                            bg = over(bg, th.color("--color-bg-canvas"))
+                        fg = over(th.color(token(fg_n)), bg)
+                    except (KeyError, ValueError) as exc:
+                        print(f"ERROR {label:16} {fg_n} on {bg_n}: {exc}")
+                        failures += 1
+                        continue
+                    if fg[3] == 0 or (mode == "contrast" and fg_n.startswith("viz")):
+                        continue
+                    checked += 1
+                    ratio = wcag_ratio(fg, bg)
+                    ok = ratio + 1e-9 >= float(minimum)
+                    if not ok:
+                        failures += 1
+                    if not ok or not args.quiet:
+                        mark = "ok  " if ok else "FAIL"
+                        print(f"{mark} {label:16} {fg_n:14} on {bg_n:16} {ratio:5.2f}:1 "
+                              f"(min {minimum})  Lc {apca_lc(fg, bg):6.1f}  {fmt(fg)} / {fmt(bg)}")
+                if brand is None and not enhanced:
+                    for a_n, b_n, minimum in surfaces:
+                        a, b = th.color(token(a_n)), th.color(token(b_n))
+                        ratio = wcag_ratio(a, b)
+                        if ratio < float(minimum) and mode != "contrast":
+                            warnings += 1
+                            print(f"warn {label:16} {a_n} vs {b_n} {ratio:.2f}:1 (advise {minimum}): "
+                                  "surfaces may merge in a bright room; rely on the hairline")
     print(f"\n{checked} pairs checked, {failures} failed, {warnings} advisory warnings")
     if not checked and not failures:
         print("NOT VERIFIED: no applicable contrast pairs", file=sys.stderr)
