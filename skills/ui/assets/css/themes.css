@@ -3,9 +3,11 @@
 
    Three independent axes, each a data attribute on <html> or any subtree:
 
-     data-theme    auto (absent) | light | dark | dim | contrast   (mode)
+     data-theme    auto (absent) | light | dark | dim | warm | contrast  (mode)
      data-brand    absent (blue)  | violet | forest | ember         (accent hue)
-     data-density  absent         | compact | comfortable          (size)
+     data-density  absent (comfortable) | compact | spacious       (size)
+     data-text     absent (100%)  | 125 | 150 | 200                (text scale)
+     data-contrast absent         | enhanced                       (7:1 text)
 
    They compose: <html data-theme="dim" data-brand="forest"> works because
    brands only re-point accent tokens with light-dark(), and modes only set
@@ -39,6 +41,42 @@
     --color-bg-bad: #3f2427;
     --color-bg-info: #22314f;
     --color-term-bg: #1b2029;
+  }
+
+  /* Warm: a paper-toned light mode for long reading and evening use. Neutrals
+     lean amber so less blue light reaches the eye; white glare is gone, text
+     stays dark brown-black. A comfort preference, never a medical one. */
+  [data-theme="warm"] {
+    color-scheme: light;
+    --color-bg-canvas: #f4ecdf;
+    --color-bg-canvas-dense: #f8f1e6;
+    --color-bg-surface: #fffaf1;
+    --color-bg-sunken: #ece2d2;
+    --color-bg-hover: #f1e7d6;
+    --color-bg-selected: #e7ecf8;
+    --color-bg-accent-wash: #f3ecdf;
+    --color-bg-inverse: #2a2118;
+    --color-bg-ok: #e5f1e1;
+    --color-bg-warn: #fbecd0;
+    --color-bg-bad: #fae3dc;
+    --color-bg-info: #e4ebf6;
+    --color-fg-default: #2a2118;
+    --color-fg-soft: #43382b;
+    --color-fg-muted: #594c3b;
+    --color-fg-faint: #6a5c49;
+    --color-fg-inverse: #fffaf1;
+    --color-fg-ok: #046c49;
+    --color-fg-warn: #964008;
+    --color-fg-bad: #b01a1a;
+    --color-fg-info: #1e40af;
+    --color-border-default: #ddd0ba;
+    --color-border-strong: #85775f;
+    --color-surface-1: #fffaf1;
+    --color-surface-2: #fbf4e8;
+    --color-surface-3: #f6eee0;
+    --color-surface-4: #f0e6d5;
+    --color-surface-5: #eadfcb;
+    --color-term-bg: #fbf5ea;
   }
 
   /* Contrast: maximum legibility. Black ground, white ink, white edges, a
@@ -151,6 +189,35 @@
     --color-selection: light-dark(oklch(from var(--seed) 0.5 min(c, 0.2) h / 0.18), oklch(from var(--seed) 0.8 min(c, 0.12) h / 0.3));
   }
 
+  /* ---- Enhanced contrast: a preference, not a theme -------------------
+     Text reaches 7:1 (WCAG AAA) on every ground, edges get firmer, and the
+     accent is re-derived from --seed so it keeps 7:1 with its own text.
+     Layout, hue and look are unchanged, so it composes with every mode,
+     brand and density. The high-contrast THEME above is the stronger,
+     black-and-yellow option. Both are offered without asking why. */
+  [data-contrast="enhanced"]:not([data-theme="contrast"]) {
+    --color-fg-soft: light-dark(#1f2937, #f3f6fa);
+    --color-fg-muted: light-dark(#2b3544, #e6eaf1);
+    --color-fg-faint: light-dark(#374151, #d6dde7);
+    --color-fg-ok: light-dark(#064e3b, #a7f3d0);
+    --color-fg-warn: light-dark(#6b2f0c, #fde68a);
+    --color-fg-bad: light-dark(#7f1d1d, #fecaca);
+    --color-fg-info: light-dark(#1e3a8a, #cfe0ff);
+    --color-fg-brand: light-dark(#0f2b5b, #e1ebfb);
+    --color-bg-accent: light-dark(oklch(from var(--seed) 0.40 min(c, 0.16) h), oklch(from var(--seed) 0.86 min(c, 0.1) h));
+    --color-bg-accent-hover: light-dark(oklch(from var(--seed) 0.32 min(c, 0.14) h), oklch(from var(--seed) 0.92 min(c, 0.07) h));
+    --color-fg-accent: light-dark(oklch(from var(--seed) 0.40 min(c, 0.16) h), oklch(from var(--seed) 0.86 min(c, 0.1) h));
+    --color-focus: light-dark(oklch(from var(--seed) 0.40 min(c, 0.16) h), oklch(from var(--seed) 0.86 min(c, 0.1) h));
+    --color-border-default: light-dark(#858fa1, #5f6b7f);
+    --color-border-strong: light-dark(#4b5563, #a3adbc);
+  }
+  [data-theme="warm"][data-contrast="enhanced"] {
+    --color-fg-soft: #251c12;
+    --color-fg-muted: #32271a;
+    --color-fg-faint: #43362a;
+    --color-border-default: #85775f;
+    --color-border-strong: #5a4c38;
+  }
   /* ---- Feels: material and touch character ---------------------------- */
   /* glass: light and quiet. Translucent materials for bars and floating
      controls, softer continuous corners, a gentle press that dims and
@@ -207,7 +274,7 @@
     --press-scale: 1;
     --press-dim: 1;
   }
-  [data-feel="tonal"]:not([data-theme="dim"]):not([data-theme="contrast"]) {
+  [data-feel="tonal"]:not([data-theme="dim"]):not([data-theme="warm"]):not([data-theme="contrast"]) {
     --color-bg-canvas: light-dark(oklch(from var(--seed) 0.965 0.012 h), oklch(from var(--seed) 0.17 0.014 h));
     --color-bg-canvas-dense: light-dark(oklch(from var(--seed) 0.975 0.009 h), oklch(from var(--seed) 0.19 0.014 h));
     --color-bg-surface: light-dark(oklch(from var(--seed) 0.995 0.004 h), oklch(from var(--seed) 0.225 0.016 h));
@@ -238,47 +305,50 @@
 
   /* ---- Densities --------------------------------------------------------- */
   /* Density is a platform decision, not a page decoration:
-       compact      data-dense tools: consoles, admin, trading, monitoring,
-                    logs, back office. 13 px text, 28 px controls, 28 px rows.
-       (default)    everyday apps: 14 px text, 36 px controls, 44 px rows.
-       comfortable  public, transactional and reading pages: 16 px, 44 px.
+       compact      opt-in, data-dense tools: consoles, admin, trading, logs.
+                    13 px text, 28 px controls, 28 px rows. Pointer devices
+                    only: touch always gets 44 px (below).
+       (default)    comfortable: 16 px text, 1.5 leading, 44 px controls.
+                    Everyone gets this unless a product opts out.
+       spacious     reading, POS, outdoor and low-vision comfort: 18 px
+                    text, 1.6 leading, 48 px controls.
      Every component reads these tokens, so one attribute re-flows a whole
      screen (or one panel). See references/density.md. */
-  :root {
-    --density-text: var(--text-md);
-    --density-text-sm: var(--text-sm);
-    --density-leading: var(--leading-normal);
-    --density-control-base: var(--size-control);
-    --density-control-min: 0px;
-    --density-pad: var(--space-4);
-    --density-row: var(--space-3);
-    --density-gap: var(--space-6);        /* between sections */
-    --density-gap-sm: var(--space-3);     /* between items in a group */
-    --density-title: var(--text-2xl);     /* page title */
-    --density-figure: var(--text-xl);     /* stat values */
-    --density-item: 2rem;                 /* nav items, menu items */
-    --density-tab: 2.5rem;
-    --density-chip: 1.75rem;
-    --density-icon: var(--size-icon-sm);
-    --density-sidebar: var(--size-sidebar);
-    --density-hero: var(--text-4xl);
-  }
-  [data-density="comfortable"] {
+  :root, [data-density="comfortable"] {
     --density-text: var(--text-base);
     --density-text-sm: var(--text-md);
-    --density-leading: var(--leading-relaxed);
+    --density-leading: var(--leading-normal);
     --density-control-base: var(--size-control-lg);
-    --density-pad: var(--space-6);
+    --density-control-min: 0px;
+    --density-pad: var(--space-5);
     --density-row: var(--space-4);
-    --density-gap: var(--space-10);
-    --density-gap-sm: var(--space-4);
-    --density-title: var(--text-3xl);
-    --density-figure: var(--text-2xl);
-    --density-item: 2.5rem;
-    --density-tab: 3rem;
+    --density-gap: var(--space-8);        /* between sections */
+    --density-gap-sm: var(--space-4);     /* between items in a group */
+    --density-title: var(--text-3xl);     /* page title */
+    --density-figure: var(--text-2xl);    /* stat values */
+    --density-item: 2.75rem;              /* nav items, menu items */
+    --density-tab: 2.75rem;
     --density-chip: 2rem;
     --density-icon: var(--size-icon);
     --density-sidebar: 15rem;
+    --density-hero: var(--text-4xl);
+  }
+  [data-density="spacious"] {
+    --density-text: var(--text-lg);
+    --density-text-sm: var(--text-base);
+    --density-leading: var(--leading-relaxed);
+    --density-control-base: var(--size-control-xl);
+    --density-pad: var(--space-6);
+    --density-row: var(--space-5);
+    --density-gap: var(--space-12);
+    --density-gap-sm: var(--space-5);
+    --density-title: var(--text-3xl);
+    --density-figure: var(--text-3xl);
+    --density-item: 3rem;
+    --density-tab: 3rem;
+    --density-chip: 2.25rem;
+    --density-icon: var(--size-icon);
+    --density-sidebar: 16rem;
     --density-hero: var(--text-4xl);
   }
   [data-density="compact"] {
@@ -308,6 +378,39 @@
     --density-control: max(var(--density-control-min), var(--density-control-base));
   }
 }
+
+/* ---- Enhanced contrast contract (7:1, AAA), read by scripts/contrast.py ----
+   Checked in light, dark, dim and warm for every brand and feel, with
+   data-contrast="enhanced" applied.
+   @contrast-enhanced fg-default   bg-surface      7
+   @contrast-enhanced fg-default   bg-canvas       7
+   @contrast-enhanced fg-default   bg-sunken       7
+   @contrast-enhanced fg-soft      bg-surface      7
+   @contrast-enhanced fg-soft      bg-canvas       7
+   @contrast-enhanced fg-muted     bg-surface      7
+   @contrast-enhanced fg-muted     bg-canvas       7
+   @contrast-enhanced fg-muted     bg-canvas-dense 7
+   @contrast-enhanced fg-muted     bg-hover        7
+   @contrast-enhanced fg-muted     bg-sunken       7
+   @contrast-enhanced fg-faint     bg-surface      7
+   @contrast-enhanced fg-faint     bg-canvas       7
+   @contrast-enhanced fg-faint     bg-hover        7
+   @contrast-enhanced fg-accent    bg-surface      7
+   @contrast-enhanced fg-accent    bg-canvas       7
+   @contrast-enhanced fg-accent    bg-selected     7
+   @contrast-enhanced fg-accent    bg-accent-wash  7
+   @contrast-enhanced fg-on-accent bg-accent       7
+   @contrast-enhanced fg-on-accent bg-accent-hover 7
+   @contrast-enhanced fg-ok        bg-ok           7
+   @contrast-enhanced fg-warn      bg-warn         7
+   @contrast-enhanced fg-bad       bg-bad          7
+   @contrast-enhanced fg-info      bg-info         7
+   @contrast-enhanced fg-ok        bg-surface      7
+   @contrast-enhanced fg-warn      bg-surface      7
+   @contrast-enhanced fg-bad       bg-surface      7
+   @contrast-enhanced fg-info      bg-surface      7
+   @contrast-enhanced border-strong bg-surface     4.5
+   ------------------------------------------------------------------------- */
 
 /* ---- Contrast contract for brands (read by scripts/contrast.py) ----------
    @brand violet forest ember

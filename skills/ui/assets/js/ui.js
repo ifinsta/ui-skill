@@ -3,8 +3,10 @@
    Every page must work without it; this file only makes things nicer.
 
    Hooks are data attributes (never classes, which are for styling):
-     data-ui="theme-picker"     radio group named "theme" (auto|light|dark|dim|contrast)
-     data-ui="pref"             any radio group; its name is the axis (brand, density, motion)
+     data-ui="theme-picker"     radio group named "theme" (auto|light|dark|dim|warm|contrast)
+     data-ui="pref"             any radio group; data-axis is the axis (brand, density, text, motion)
+     data-ui="pref-toggle"      a checkbox: data-axis + data-on (reduce motion, enhanced contrast)
+     data-ui="prefs-reset"      a button that clears every saved appearance choice
      data-ui="tabs"             ARIA tabs: roving focus, arrows, Home/End
      data-ui="sidebar-toggle"   collapses the closest .c-shell to the rail
      data-ui="nav-open"         phone: opens the sidebar drawer (data-ui="nav-close" closes it)
@@ -76,6 +78,38 @@
   }
   each('[data-ui="theme-picker"]', function (g) { bindPref(g, "theme"); });
   each('[data-ui="pref"]', function (g) { bindPref(g, g.getAttribute("data-axis")); });
+
+  /* On/off preferences: a checkbox that sets data-<axis>="<data-on>" or removes it. */
+  each('[data-ui="pref-toggle"]', function (box) {
+    var axis = box.getAttribute("data-axis");
+    var on = box.getAttribute("data-on");
+    box.checked = root.getAttribute("data-" + axis) === on;
+    box.addEventListener("change", function () {
+      if (box.checked) { root.setAttribute("data-" + axis, on); store("ui:" + axis, on); }
+      else { root.removeAttribute("data-" + axis); store("ui:" + axis, null); }
+    });
+    box.disabled = false;
+  });
+
+  /* Reset: forget every saved choice and return to the system defaults. */
+  var PREF_AXES = ["theme", "brand", "feel", "density", "text", "contrast", "motion", "look"];
+  each('[data-ui="prefs-reset"]', function (button) {
+    button.addEventListener("click", function () {
+      PREF_AXES.forEach(function (axis) {
+        root.removeAttribute("data-" + axis);
+        store("ui:" + axis, null);
+      });
+      root.style.removeProperty("--seed");
+      store("ui:seed", null);
+      each('[data-ui="theme-picker"], [data-ui="pref"]', function (group) {
+        each("input[type=radio]", function (input) {
+          input.checked = input.value === "auto" || input.value === "default";
+        }, group);
+      });
+      each('[data-ui="pref-toggle"]', function (box) { box.checked = false; });
+      if (window.ui && window.ui.toast) window.ui.toast("Appearance reset to your device settings", { tone: "ok" });
+    });
+  });
 
   /* ---- Tabs (WAI-ARIA Authoring Practices: automatic activation) -------- */
   each('[data-ui="tabs"]', function (tabs) {

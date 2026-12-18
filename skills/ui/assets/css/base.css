@@ -15,6 +15,13 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Text scale: a user preference on the root. Everything is rem, so type,
+     spacing, targets and rem breakpoints all scale together and the layout
+     reflows instead of clipping. 200% must stay fully usable. */
+  html[data-text="125"] { font-size: 125%; }
+  html[data-text="150"] { font-size: 150%; }
+  html[data-text="200"] { font-size: 200%; }
+
   @media (prefers-reduced-motion: no-preference) {
     html:focus-within { scroll-behavior: smooth; }
   }
@@ -34,6 +41,7 @@
   ::selection { background-color: var(--color-selection); }
 
   /* ---- Type ---- */
+  h1, h2, h3, h4, h5, h6, p, li, dt, dd, figcaption, label { overflow-wrap: break-word; }
   h1, h2, h3, h4 { color: var(--color-fg-default); font-weight: var(--weight-semibold); line-height: var(--leading-snug); }
   h1 { font-size: var(--text-2xl); letter-spacing: var(--tracking-tight); }
   h2 { font-size: var(--text-xl); letter-spacing: var(--tracking-tight); }

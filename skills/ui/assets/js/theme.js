@@ -1,19 +1,22 @@
 /* theme.js — load synchronously in <head>, before any stylesheet paints:
      <script src="/assets/js/theme.js"></script>
-   Applies the saved mode, brand, density and motion choices to <html> so
+   Applies the saved mode, brand, density, text-scale, contrast and motion choices to <html> so
    the first paint is already correct (no flash of the wrong theme).
    A query string overrides storage for previews and screenshots:
-     ?theme=dark&brand=forest&density=compact&motion=reduce&feel=tonal&seed=e11d48
+     ?theme=warm&brand=forest&density=spacious&text=150&contrast=enhanced&motion=reduce
+     (also feel=tonal, seed=e11d48)
    Storage can be unavailable (private mode, blocked cookies): every access
    is wrapped and the page still renders in auto mode. */
 (function () {
   "use strict";
   var root = document.documentElement;
   var axes = {
-    theme: ["light", "dark", "dim", "contrast"],
+    theme: ["light", "dark", "dim", "warm", "contrast"],
     brand: ["violet", "forest", "ember", "seed"],
     feel: ["glass", "tonal"],
-    density: ["compact", "comfortable"],
+    density: ["compact", "comfortable", "spacious"],
+    text: ["125", "150", "200"],
+    contrast: ["enhanced"],
     motion: ["reduce", "full"]
   };
   var params;

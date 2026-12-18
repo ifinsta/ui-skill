@@ -13,12 +13,16 @@ Reference: `examples/console.html` (a risk review queue), and the
 
 | Platform | Density | Text | Controls / rows | Example |
 |---|---|---|---|---|
-| Consoles, admin, back office, trading, monitoring, logs, BI | **compact** | 13 px (12 px secondary) | 28 px | `console.html` |
-| Everyday product apps, settings, dashboards for many roles | default | 14 px | 36 px controls, ~44 px rows | `dashboard.html` |
-| Public, transactional, onboarding, reading | comfortable | 16 px | 44 px | `checkout.html`, `landing.html` |
+| Consoles, admin, back office, trading, monitoring, logs, BI (opt in) | **compact** | 13 px (12 px secondary) | 28 px on pointer devices, 44 px on touch | `console.html` |
+| Everything else: product apps, dashboards, public, transactional, reading | **comfortable (default)** | 16 px | 44 px | `dashboard.html`, `checkout.html` |
+| Reading-heavy, POS, outdoor, low-vision comfort | **spacious** | 18 px | 48 px | `appearance.html` |
+
+The default changed from 14 px / 36 px to 16 px / 44 px so that readable text and
+generous targets need no opt-in (`references/visual-accessibility.md`). `data-density="comfortable"`
+still works and means the default.
 
 Set it once on `<html data-density="compact">` (or on one panel). Let people
-change it: offer Compact / Default / Roomy in the account menu
+change it: offer Compact / Comfortable / Spacious in the account menu
 (`data-ui="pref" data-axis="density"`), remember the choice, and default to
 the platform's density.
 
@@ -26,15 +30,15 @@ the platform's density.
 
 | Token | Default | Compact | Used by |
 |---|---|---|---|
-| `--density-text` / `-sm` | 14 / 13 px | 13 / 12 px | body, table cells, buttons, labels |
-| `--density-control` | 36 px | 28 px | buttons, inputs, selects, search |
+| `--density-text` / `-sm` | 16 / 14 px | 13 / 12 px | body, table cells, buttons, labels |
+| `--density-control` | 44 px | 28 px | buttons, inputs, selects, search |
 | `--density-row` | 12 px | 4 px | table cell, list and key/value padding (28 px rows) |
 | `--density-pad` | 16 px | 12 px | panel and cell side padding |
 | `--density-gap` / `-sm` | 24 / 12 px | 16 / 8 px | between sections / items |
 | `--density-title` | 22 px | 18 px | page titles |
 | `--density-figure`, `--density-hero` | 20, 44 px | 18, 24 px | stat strips, the hero figure |
 | `--density-item`, `--density-tab`, `--density-chip` | 32, 40, 28 px | 28, 32, 24 px | nav and menu items, tabs, chips |
-| `--density-sidebar`, `--density-icon` | 208, 16 px | 192, 14 px | the shell |
+| `--density-sidebar`, `--density-icon` | 240, 16 px | 192, 14 px | the shell |
 
 Components read these tokens; nothing in a page should hard-code a smaller
 size to "make it compact". If a component does not shrink, fix the component.
