@@ -14,7 +14,13 @@
 <body>
   <a class="c-skip-link" href="#main">Skip to the queue</a>
   <div class="c-shell">
-    <aside class="c-sidebar" aria-label="Sidebar">
+    <header class="c-shell__bar">
+      <a class="c-shell__menu" href="#nav" data-ui="nav-open" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-menu"/></svg></a>
+      <a class="c-shell__bar-brand" href="index.html"><svg class="c-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="28" height="28" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg><span>Risk ops</span></a>
+      <span class="c-status c-status--ok">Live</span>
+    </header>
+    <aside id="nav" class="c-sidebar" aria-label="Sidebar">
+      <a class="c-sidebar__close" href="#main" data-ui="nav-close" aria-label="Close menu"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-x"/></svg></a>
       <div class="c-sidebar__top">
         <a class="c-sidebar__brand" href="index.html">
           <svg class="c-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="32" height="32" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg>
@@ -70,6 +76,7 @@
         <button class="c-sidebar__collapse" type="button" data-ui="sidebar-toggle" aria-label="Collapse sidebar" hidden><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevrons-left"/></svg></button>
       </div>
     </aside>
+    <a class="c-shell__scrim" href="#main" data-ui="nav-close" tabindex="-1" aria-label="Close menu"></a>
 
     <main class="c-shell__main" id="main">
       <div class="c-shell__content c-shell__content--fluid c-shell__content--fill">

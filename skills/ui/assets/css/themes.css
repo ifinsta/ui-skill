@@ -155,6 +155,30 @@
   /* glass: light and quiet. Translucent materials for bars and floating
      controls, softer continuous corners, a gentle press that dims and
      settles, 44 px touch targets. */
+  /* Looks: a typographic and corner voice, chosen before markup. They never
+     touch colour, so the contrast gate holds for every look x mode x brand.
+       (absent)   the neutral kit
+       editorial  serif display, light weight, soft corners; warm and literate
+       poster     heavy tight display, square corners; loud and graphic
+     Display weights above 600 belong to display type only. */
+  [data-look="editorial"] {
+    --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --weight-display: var(--weight-medium);
+    --tracking-display: -0.015em;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+  }
+  [data-look="poster"] {
+    --weight-display: 800;
+    --tracking-display: -0.055em;
+    --radius-xs: 2px;
+    --radius-sm: 2px;
+    --radius-md: 2px;
+    --radius-lg: 4px;
+    --radius-xl: 4px;
+  }
   [data-feel="glass"] {
     --radius-sm: 8px;
     --radius-md: 12px;

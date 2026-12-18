@@ -3,7 +3,7 @@
    c-breadcrumb, c-pagination, c-steps, c-env.
    Rules  The current location is aria-current="page" on an accent tint.
           The sidebar works with no script (collapse is an enhancement).
-          On phones the sidebar becomes a slim head over a scrolling strip. */
+          On phones the sidebar is an off-canvas drawer opened from c-shell__bar. */
 @layer components {
   /* ---- Skip link: first focusable element on every page ---- */
   .c-skip-link {
@@ -92,42 +92,95 @@
   .c-sidebar__collapse:hover { background-color: var(--color-bg-hover); color: var(--color-fg-default); }
   .c-sidebar__collapse > svg { inline-size: var(--size-icon-sm); block-size: var(--size-icon-sm); }
 
-  /* Rail (collapsed) */
-  .c-shell[data-collapsed="true"] .c-sidebar__label,
-  .c-shell[data-collapsed="true"] .c-sidebar__group-label,
-  .c-shell[data-collapsed="true"] .c-sidebar__wordmark,
-  .c-shell[data-collapsed="true"] .c-sidebar__item .c-badge,
-  .c-shell[data-collapsed="true"] .c-account__text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .c-shell[data-collapsed="true"] .c-sidebar__item { justify-content: center; padding-inline: 0; }
-  .c-shell[data-collapsed="true"] .c-sidebar__foot { flex-direction: column; }
-  .c-shell[data-collapsed="true"] .c-env { padding: 0; inline-size: 0.5rem; block-size: 0.5rem; font-size: 0; border-radius: var(--radius-round); align-self: center; }
-  .c-shell[data-collapsed="true"] .c-sidebar__collapse > svg { scale: -1 1; }
+  /* Rail (collapsed): wide screens only. On a phone the sidebar is a drawer. */
+  @media (min-width: 48rem) {
+    .c-shell[data-collapsed="true"] .c-sidebar__label,
+    .c-shell[data-collapsed="true"] .c-sidebar__group-label,
+    .c-shell[data-collapsed="true"] .c-sidebar__wordmark,
+    .c-shell[data-collapsed="true"] .c-sidebar__item .c-badge,
+    .c-shell[data-collapsed="true"] .c-account__text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .c-shell[data-collapsed="true"] .c-sidebar__item { justify-content: center; padding-inline: 0; }
+    .c-shell[data-collapsed="true"] .c-sidebar__foot { flex-direction: column; }
+    .c-shell[data-collapsed="true"] .c-env { padding: 0; inline-size: 0.5rem; block-size: 0.5rem; font-size: 0; border-radius: var(--radius-round); align-self: center; }
+    .c-shell[data-collapsed="true"] .c-sidebar__collapse > svg { scale: -1 1; }
+  }
 
-  /* Phone: slim head over a scrolling tab strip. */
+  /* Phone: the sidebar is an off-canvas drawer opened from the shell bar.
+     No script: the menu link targets #nav and :target opens the drawer.
+     With script (ui.js, data-ui="nav-open"): focus moves in, the page behind
+     is inert, Escape, the scrim and any link close it, focus returns. */
+  .c-shell__bar, .c-shell__scrim, .c-sidebar__close { display: none; }
   @media (max-width: 47.99rem) {
     .c-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; background-color: var(--color-bg-surface); }
-    .c-sidebar {
+    .c-shell__bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
       position: sticky;
+      inset-block-start: 0;
       z-index: var(--z-sticky);
-      block-size: auto;
-      border-inline-end: 0;
+      padding: var(--space-1-5) var(--space-3);
       border-block-end: var(--border-width) solid var(--color-border-default);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      overflow: visible;
-      background-color: color-mix(in srgb, var(--color-bg-surface) 88%, transparent);
-      backdrop-filter: blur(12px) saturate(1.4);
+      background-color: var(--color-bg-surface);
     }
-    .c-sidebar__top { flex-direction: row; align-items: center; padding: var(--space-2) var(--space-3); }
-    .c-sidebar__foot { grid-column: 2; grid-row: 1; border: 0; padding: var(--space-2) var(--space-3); }
+    .c-shell__menu, .c-sidebar__close {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border-radius: var(--radius-sm);
+      color: var(--color-fg-soft);
+      flex-shrink: 0;
+    }
+    .c-shell__menu:hover, .c-sidebar__close:hover { background-color: var(--color-bg-hover); color: var(--color-fg-default); }
+    .c-shell__menu > svg, .c-sidebar__close > svg { inline-size: var(--size-icon-lg); block-size: var(--size-icon-lg); }
+    .c-shell__bar-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-inline-end: auto;
+      color: var(--color-fg-brand);
+      font-size: var(--text-lg);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-tight);
+      text-decoration: none;
+    }
+    .c-shell__bar-brand .c-mark { inline-size: 1.75rem; block-size: 1.75rem; }
+
+    .c-sidebar {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      z-index: var(--z-modal);
+      inline-size: min(20rem, 86vw);
+      block-size: 100dvh;
+      border-inline-end: var(--border-width) solid var(--color-border-default);
+      box-shadow: var(--shadow-overlay);
+      translate: -100% 0;
+      visibility: hidden;
+      transition: translate var(--duration-slow) var(--ease-exit), visibility 0s linear var(--duration-slow);
+    }
+    .c-sidebar:dir(rtl) { translate: 100% 0; }
+    .c-shell[data-nav="open"] .c-sidebar,
+    .c-sidebar:target { translate: 0 0; visibility: visible; transition: translate var(--duration-slow) var(--ease-enter), visibility 0s; }
+    .c-sidebar__close { display: inline-grid; position: absolute; inset-block-start: var(--space-2); inset-inline-end: var(--space-2); }
+    .c-sidebar__top { padding-inline-end: 3.75rem; }
     .c-sidebar__collapse { display: none; }
-    .c-sidebar__nav { grid-column: 1 / -1; display: flex; gap: var(--space-1); overflow-x: auto; padding: 0 var(--space-3) var(--space-2); scrollbar-width: none; }
-    .c-sidebar__group { flex-direction: row; gap: var(--space-1); }
-    .c-sidebar__group-label { display: none; }
-    .c-sidebar__item { min-block-size: 2.25rem; padding-inline: var(--space-3); }
-    .c-sidebar__icon { display: none; }
+
+    .c-shell__scrim {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-overlay);
+      background-color: var(--color-bg-backdrop);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--duration-slow) var(--ease-standard), visibility 0s linear var(--duration-slow);
+    }
+    .c-shell[data-nav="open"] .c-shell__scrim,
+    .c-sidebar:target ~ .c-shell__scrim { opacity: 1; visibility: visible; transition: opacity var(--duration-slow) var(--ease-standard), visibility 0s; }
+
     .c-shell__main { padding-block-start: var(--space-4); }
-    .c-account__text { display: none; }
   }
 
   /* ---- Account menu in the sidebar foot (works with no script) ---- */
@@ -147,10 +200,6 @@
   .c-account__sub { font-size: var(--text-xs); color: var(--color-fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .c-account > .c-menu__panel { inset-block-end: calc(100% + var(--space-2)); inset-inline-start: 0; inset-block-start: auto; inline-size: max-content; min-inline-size: 15rem; max-inline-size: min(20rem, calc(100vw - 2 * var(--space-4))); }
   .c-shell[data-collapsed="true"] .c-account > .c-menu__panel { inset-inline-start: calc(100% + var(--space-2)); inset-block-end: 0; }
-  @media (max-width: 47.99rem) {
-    .c-account > .c-menu__panel { inset-block: calc(100% + var(--space-2)) auto; inset-inline: auto 0; }
-    .c-account__text { display: none; }
-  }
 
   /* ---- Environment chip: safety information, always shown ---- */
   .c-env {
@@ -284,7 +333,7 @@
   .c-tabs__tab[aria-selected="true"]::after, .c-tabs__tab[aria-current="page"]::after { scale: 1 1; }
   .c-tabs__tab:focus-visible { outline-offset: -2px; }
   .c-tabs__panel { padding-block-start: var(--space-4); }
-  .c-tabs__panel:focus-visible { outline-offset: var(--space-1); }
+  .c-tabs__panel:focus-visible { outline-offset: 0; }
 
   /* ---- Segmented control (radio group; also the theme picker) ---- */
   .c-segmented {
@@ -321,7 +370,7 @@
     color: var(--color-fg-default);
     box-shadow: 0 0 0 1px var(--color-border-default);
   }
-  .c-segmented__option > input:focus-visible + .c-segmented__label { outline: var(--focus-width) solid var(--color-focus); outline-offset: 1px; }
+  .c-segmented__option > input:focus-visible + .c-segmented__label { outline: var(--focus-width) solid var(--color-focus); outline-offset: 0; }
   .c-segmented--block { display: flex; }
   .c-segmented--block > .c-segmented__option { flex: 1; }
   .c-segmented--block .c-segmented__label { flex: 1; justify-content: center; }

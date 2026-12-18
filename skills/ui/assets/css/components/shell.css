@@ -1,0 +1,92 @@
+/* Shell parts for consoles and admin tools: a branded sidebar head with the
+   collapse control, a pinned head/foot, a roomy sidebar density, a top bar
+   (breadcrumb, command button, connection status), a page head with an
+   identity row and a provenance row, and the data note.
+   Rules  The sidebar head and foot never scroll; only the nav does.
+          Scroll is signalled by a clipped row and hairlines, never a fade.
+          The data note says what the totals cover and what a zero or a dash means.
+          Provenance (source, updated, time basis) is stated, never implied. */
+@layer components {
+  /* ---- Sidebar head: large brand, collapse control on the right ---- */
+  .c-sidebar__top--bar { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-2); }
+  .c-sidebar__brand--lg { font-size: var(--text-xl); gap: var(--space-2); }
+  .c-sidebar__brand--lg .c-mark { inline-size: 2rem; block-size: 2rem; flex-shrink: 0; }
+  .c-sidebar--pinned .c-sidebar__top { border-block-end: var(--border-width) solid var(--color-border-default); padding-block-end: var(--space-3); }
+  .c-sidebar--pinned .c-sidebar__nav { padding-block-start: var(--space-2); }
+  @media (min-width: 48rem) {
+    .c-shell[data-collapsed="true"] .c-sidebar__top--bar { flex-direction: column; }
+    .c-shell[data-collapsed="true"] .c-sidebar__top--bar .c-sidebar__collapse > svg { scale: -1 1; }
+  }
+
+  /* ---- Roomy sidebar: larger rows for mixed and touch audiences ---- */
+  .c-sidebar--roomy .c-sidebar__item { min-block-size: 2.75rem; font-size: var(--text-base); gap: var(--space-3); }
+  .c-sidebar--roomy .c-sidebar__icon { inline-size: var(--size-icon-lg); block-size: var(--size-icon-lg); }
+  .c-sidebar--roomy .c-sidebar__group-label {
+    padding-block-start: var(--space-4);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+  }
+
+  /* ---- Account block: role in mono, menu opens upward ---- */
+  .c-account__sub--mono { font-family: var(--font-mono); }
+  .c-account__chevron { inline-size: var(--size-icon-sm); block-size: var(--size-icon-sm); flex-shrink: 0; margin-inline-start: auto; color: var(--color-fg-muted); }
+  .c-account__trigger[aria-expanded="true"] .c-account__chevron,
+  .c-account[open] .c-account__chevron { rotate: 180deg; }
+  @media (min-width: 48rem) { .c-shell[data-collapsed="true"] .c-account__chevron { display: none; } }
+
+  /* ---- Top bar ---- */
+  .c-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    padding-block-end: var(--space-3);
+    border-block-end: var(--border-width) solid var(--color-border-default);
+  }
+  .c-topbar__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .c-command {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 2rem;
+    padding-inline: var(--space-3) var(--space-2);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-surface);
+    color: var(--color-fg-muted);
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+  }
+  .c-command:hover { background-color: var(--color-bg-hover); color: var(--color-fg-default); }
+  .c-command > svg { inline-size: var(--size-icon-sm); block-size: var(--size-icon-sm); flex-shrink: 0; }
+  .c-command__key { margin-inline-start: var(--space-4); }
+
+  /* ---- Page head: identity row and provenance row ---- */
+  .c-page-head__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); font-size: var(--text-sm); color: var(--color-fg-muted); }
+  .c-page-head__id { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); }
+  .c-page-head__prov { display: flex; flex-wrap: wrap; gap: var(--space-1) 0; margin: 0; font-size: var(--text-sm); }
+  .c-page-head__prov > div { display: flex; gap: var(--space-1-5); padding-inline-end: var(--space-4); margin-inline-end: var(--space-4); border-inline-end: var(--border-width) solid var(--color-border-default); }
+  .c-page-head__prov > div:last-child { padding-inline-end: 0; margin-inline-end: 0; border-inline-end: 0; }
+  .c-page-head__prov dt { color: var(--color-fg-muted); }
+  .c-page-head__prov dd { margin: 0; color: var(--color-fg-default); }
+
+  /* ---- Data note: what the numbers cover ---- */
+  .c-datanote {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-sunken);
+    color: var(--color-fg-default);
+    font-size: var(--text-sm);
+  }
+  .c-datanote__title { display: block; font-weight: var(--weight-medium); }
+  /* ---- Phone: provenance stacks, no stray dividers; the topbar status moves to the shell bar ---- */
+  @media (max-width: 47.99rem) {
+    .c-page-head__prov { flex-direction: column; }
+    .c-page-head__prov > div { padding-inline-end: 0; margin-inline-end: 0; border-inline-end: 0; }
+    .c-topbar__tools .c-status { display: none; }
+  }
+}

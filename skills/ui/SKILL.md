@@ -50,7 +50,8 @@ must sign off release reviews. See `human/README.md` and
 | A console, admin, back office, trading, monitoring or any data-dense tool | `references/density.md` | `examples/console.html` |
 | An app screen, dashboard, settings, table | `references/components.md`, `references/ux-patterns.md` | `examples/dashboard.html` |
 | A checkout, payment, sign-in or any single-task flow | `references/ux-patterns.md` (transactional) | `examples/checkout.html`, `examples/signin.html` |
-| A marketing, landing page or website revamp | `references/art-direction.md`, `references/ux-patterns.md` (marketing) | `examples/landing.html` |
+| A marketing, landing page or website revamp | `references/art-direction.md`, `references/distinctiveness.md`, `references/ux-patterns.md` (marketing) | `examples/landing.html` |
+| Anything that "looks dull": a signature move, a look, solid-colour composition | `references/distinctiveness.md` | `examples/landing.html` (`data-look="poster"`) |
 | Print media: newsletters, reports, books, marketing collateral, cards, certificates | `print/README.md`, `print/references/foundations.md` | `print/examples/`, `scripts/print_export.py`, `scripts/print_preflight.py` |
 | Docs or long-form reading | `references/foundations.md` (type) | `examples/docs.html` |
 | Empty, loading, error, success states | `references/ux-patterns.md` (states) | `examples/states.html` |
@@ -90,7 +91,8 @@ Read `references/task-routing.md` and select a scope. For native Android, use `p
    Pick a surface temperature, hero composition archetype (asymmetric split,
    editorial typographic lead, product-first workspace, or justified centered
    focal statement—never blindly default to a centered pill + 6-card grid),
-   and real visual evidence. If the project already has tokens or a stylesheet,
+   and real visual evidence. Name a **signature move** in one line (`references/distinctiveness.md`)
+   and pass the logo-cover test; consoles may stay quiet, public surfaces may not. If the project already has tokens or a stylesheet,
    follow them and run `check.py --brownfield` (or `--prefix <name>-`); do not
    fork a second system. If it has nothing, vendor `assets/` into the project
    (see `examples/docs.html` for the three lines that load it).
@@ -150,8 +152,9 @@ Read `references/task-routing.md` and select a scope. For native Android, use `p
    receipts and table numbers use `--font-mono`, right-aligned with currency.
 9. **Restrained corners**: 4 / 6 / 8 / 12 / 16. No pill buttons; round is for
    avatars, switches and dots.
-10. **Type is quiet**: sentence case, a short scale, 14 px dense body or 16 px
-    public body, lines of 60 to 75 characters.
+10. **Type is quiet, display type may be loud**: sentence case, a short scale,
+    14 px dense body or 16 px public body, lines of 60 to 75 characters. Display
+    type (`c-display`) may be large and heavy through `data-look`; body stays calm.
 11. **Accessible by construction**: semantic HTML first, ARIA only to fill
     gaps; visible focus always; every control labelled; targets at least 24 px
     (44 px on touch); a skip link; works without JavaScript where it can; works
@@ -162,7 +165,7 @@ Read `references/task-routing.md` and select a scope. For native Android, use `p
 12. **Responsive without breakpoint soup**: intrinsic layouts (`o-grid`,
     `o-split`, `o-switcher`) and container queries first; one phone breakpoint
     (`48rem`) for shell changes. Logical properties only, so RTL just works.
-13. **Motion explains change** and uses the motion tokens: transform and opacity,
+13. **Motion explains change** (and one orchestrated load-in, `c-arrive`, may set the tone) and uses the motion tokens: transform and opacity,
     under 300 ms for anything a person triggers, nothing that loops past five
     seconds without a pause control. Reduced motion keeps meaning, drops travel.
 14. **Decorative pattern art is decoration**, tinted by `--color-art` and
@@ -226,6 +229,7 @@ assets/
                         touch (app bar, large title, grouped lists, tab bar, fab, sheets, ripple)
                         agent (agent runs: run list, plan, activity, approval gates, diffs, citations)
                         orb (a simulated globe of points; drawn by js/orb.js)
+                        shell (sidebar head/foot/drawer parts, top bar, page-head provenance, data note)
   js/theme.js           no-flash theme loader (blocking, in <head>)
   js/orb.js             the orb: a simulated globe (satellites, links, beams)
   js/ui.js              enhancements: theme picker, tabs, menus, dialogs,

@@ -34,8 +34,17 @@ Breakpoints are in `rem` so they scale with the user's font size. Prefer
 - **Tables scroll inside their own box**, never the page. Keep ids and money
   unbroken (`white-space: nowrap`); let prose cells wrap. For tables people
   scan rather than compare, consider a list layout instead.
-- **The app sidebar becomes a slim head** (brand, environment, account) over a
-  horizontally scrolling tab strip. No hamburger needed for 4-7 destinations.
+- **The app sidebar becomes an off-canvas drawer by default.** A sticky
+  `c-shell__bar` (menu button, brand, status) replaces it on a phone; the
+  menu opens the same sidebar (head, scrolling nav, pinned account foot) from
+  the inline start edge over a scrim. Markup: `c-shell__bar` with
+  `a.c-shell__menu[href="#nav"][data-ui="nav-open"]`, `aside#nav`, a
+  `c-sidebar__close` link as the drawer's first child and a `c-shell__scrim`
+  link after it. Without script `:target` opens it; with `ui.js` focus moves
+  in, the page behind is inert, Escape, the scrim and any link close it, and
+  focus returns to the menu button. The rail (collapsed) state is wide-screen
+  only. Use a bottom tab bar (`c-tabbar`) instead for 3-5 top-level
+  destinations in a consumer app.
 - **Public headers** collapse links into a `<details>` menu (works without JS).
   They collapse earlier, below 60rem, because a brand, four or five links and
   two buttons need that much room; a header label never wraps.
