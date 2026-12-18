@@ -51,6 +51,9 @@
     --button-bg-hover: var(--color-bg-accent-hover);
     --button-border-hover: transparent;
   }
+  /* A filled control cannot show an accent ring against its own accent fill and
+     the ring has no offset, so it sits flush inside the edge in the text colour. */
+  .c-button--primary:focus-visible { outline-color: var(--button-fg); outline-offset: -2px; }
   .c-button--quiet {
     --button-bg: transparent;
     --button-fg: var(--color-fg-accent);

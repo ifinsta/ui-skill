@@ -113,6 +113,7 @@ skills/ui/
     voice.md               voice assistants: turn-taking, captions, barge-in, dictation
     agents.md              agentic platforms: runs, plans, tool calls, approval gates, steering
     art-direction.md       visual direction, anti-slop composition archetypes, brownfield revamps
+    distinctiveness.md     signature move, looks (data-look), solid-colour composition, motion with a point
     art.md                 page art, illustrations, icons, marks
     review.md              render, look, interact, run the gates
   assets/

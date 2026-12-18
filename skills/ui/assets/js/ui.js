@@ -7,6 +7,7 @@
      data-ui="pref"             any radio group; its name is the axis (brand, density, motion)
      data-ui="tabs"             ARIA tabs: roving focus, arrows, Home/End
      data-ui="sidebar-toggle"   collapses the closest .c-shell to the rail
+     data-ui="nav-open"         phone: opens the sidebar drawer (data-ui="nav-close" closes it)
      data-ui="copy"             copies data-copy-target's text (or data-copy-text)
      data-ui="menu"             a <details> menu: closes on Escape / outside click
      data-ui="tilt"             pointer-driven 3D tilt (.c-tilt)
@@ -127,6 +128,43 @@
       shell.setAttribute("data-collapsed", next);
       store("ui:sidebar", next);
       sync();
+    });
+  });
+
+  /* ---- Phone navigation drawer ----------------------------------------- */
+  /* Without script the menu link targets #nav and :target opens the drawer.
+     This adds focus management, an inert page behind, Escape, and closing on
+     link click or when the screen grows past the phone width. */
+  each('[data-ui="nav-open"]', function (opener) {
+    var shell = opener.closest(".c-shell");
+    var drawer = shell && shell.querySelector(".c-sidebar");
+    if (!drawer) return;
+    var behind = Array.prototype.filter.call(shell.children, function (el) { return el !== drawer && !el.classList.contains("c-shell__scrim"); });
+    var wide = window.matchMedia("(min-width: 48rem)");
+    function setOpen(open, restore) {
+      shell.setAttribute("data-nav", open ? "open" : "closed");
+      opener.setAttribute("aria-expanded", open ? "true" : "false");
+      behind.forEach(function (el) { if (open) el.setAttribute("inert", ""); else el.removeAttribute("inert"); });
+      if (open) {
+        var first = drawer.querySelector("[aria-current=page]") || drawer.querySelector(".c-sidebar__close");
+        if (first) first.focus();
+      } else if (restore) {
+        opener.focus();
+      }
+    }
+    opener.addEventListener("click", function (e) { e.preventDefault(); setOpen(true); });
+    each('[data-ui="nav-close"]', function (el) {
+      el.addEventListener("click", function (e) { e.preventDefault(); setOpen(false, true); });
+    }, shell);
+    drawer.addEventListener("click", function (e) {
+      var link = e.target.closest && e.target.closest("a.c-sidebar__item");
+      if (link && shell.getAttribute("data-nav") === "open") setOpen(false, false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && shell.getAttribute("data-nav") === "open") { setOpen(false, true); }
+    });
+    (wide.addEventListener ? wide.addEventListener.bind(wide, "change") : wide.addListener.bind(wide))(function () {
+      if (wide.matches) setOpen(false, false);
     });
   });
 

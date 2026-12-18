@@ -1,7 +1,8 @@
 /* Public & transactional surfaces: c-band (page section), c-masthead
    (marketing hero), c-feature, c-pricing, c-logo-cloud, c-cta,
    c-sheet (the one-column transactional card: checkout, sign-in),
-   c-who (who is asking), c-amount, c-receipt.
+   c-who (who is asking), c-amount, c-receipt, and the expressive solid-colour
+   set: c-display, c-masthead--type, c-band--brand / --ink, c-figures, c-geo.
    Rules  Public pages use data-density="comfortable". One message and one
           primary action per band. The transactional column is 440 px,
           phone first, and works with no script.                     */
@@ -239,4 +240,55 @@
   .c-result--draw > svg path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: c-draw var(--duration-slower) var(--ease-enter) var(--duration-base) forwards; }
   @keyframes c-draw { to { stroke-dashoffset: 0; } }
   @media (prefers-reduced-motion: reduce) { .c-result--draw > svg path { stroke-dashoffset: 0; animation: none; } }
+  /* ---- Expressive solid-colour composition (never a gradient) ---- */
+  /* Display type: the loud, tight voice of the page. Weight and tracking come
+     from the look (data-look); size is fluid and never vw alone. */
+  .c-display {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 1.5rem + 7vw, 7.5rem);
+    font-weight: var(--weight-display);
+    letter-spacing: var(--tracking-display);
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+  .c-display em { font-style: normal; color: var(--color-fg-accent); }
+
+  /* Full-bleed colour fields. brand = the accent as a solid block (white or
+     near-black text, chosen by the theme); ink = inverted, the strongest
+     contrast on the page. Buttons invert so they stay visible. */
+  .c-band--brand { background-color: var(--color-bg-accent); color: var(--color-fg-on-accent); border: 0; }
+  .c-band--brand .c-display em { color: inherit; }
+  .c-band--brand .c-button--primary { --button-bg: var(--color-fg-on-accent); --button-fg: var(--color-fg-accent); --button-bg-hover: var(--color-bg-accent-wash); }
+  .c-band--ink { background-color: var(--color-fg-default); color: var(--color-bg-canvas); border: 0; }
+  .c-band--ink .c-display em { color: inherit; }
+  /* Headings carry their own colour from base.css; inside a colour field they take the band's. */
+  .c-band--brand :is(h1, h2, h3, h4), .c-band--ink :is(h1, h2, h3, h4) { color: inherit; }
+  .c-band--brand .c-lede, .c-band--ink .c-lede { color: inherit; }
+  .c-band--brand .c-overline, .c-band--ink .c-overline { color: inherit; }
+
+  /* Masthead, type first: a left-aligned display statement and a flat
+     geometric composition instead of a boxed product preview. */
+  .c-masthead--type { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) clamp(3rem, 2rem + 4vw, 6rem); border-block-end: var(--border-width) solid var(--color-border-default); }
+  .c-masthead--type .c-masthead__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
+  .c-masthead--type .c-masthead__copy .c-display { max-inline-size: 11ch; }
+  @media (max-width: 59.99rem) { .c-masthead--type .c-masthead__grid { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Big figures: three claims the product can truthfully make, as numerals. */
+  .c-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8) var(--space-10); margin: 0; padding: 0; list-style: none; }
+  .c-figures__item { display: flex; flex-direction: column; gap: var(--space-2); padding-block-start: var(--space-4); border-block-start: var(--border-width) solid currentColor; }
+  .c-figures__value { font-family: var(--font-display); font-size: clamp(3rem, 1.75rem + 5vw, 6rem); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); line-height: 1; font-variant-numeric: tabular-nums; }
+  .c-figures__label { font-size: var(--text-base); max-inline-size: 28ch; }
+  @media (max-width: 47.99rem) { .c-figures { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Flat geometry: shapes painted from tokens. The data palette (viz) is the
+     illustration palette; it holds 3:1 on surfaces in every theme. */
+  .c-geo { display: block; inline-size: 100%; block-size: auto; }
+  .c-geo__ink { fill: var(--color-fg-default); }
+  .c-geo__accent { fill: var(--color-bg-accent); }
+  .c-geo__wash { fill: var(--color-bg-selected); }
+  .c-geo__teal { fill: var(--color-viz-2); }
+  .c-geo__amber { fill: var(--color-viz-3); }
+  .c-geo__violet { fill: var(--color-viz-4); }
+  .c-geo__paper { fill: var(--color-bg-surface); stroke: var(--color-fg-default); stroke-width: 2; }
+  .c-geo__line { fill: none; stroke: var(--color-fg-default); stroke-width: 2; }
 }

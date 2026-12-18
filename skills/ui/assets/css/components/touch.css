@@ -153,6 +153,7 @@
     font-weight: var(--weight-semibold);
     box-shadow: var(--shadow-overlay);
   }
+  .c-fab:focus-visible { outline-color: var(--color-fg-on-accent); outline-offset: -2px; } /* flush inside the accent fill */
   .c-fab > svg { inline-size: 1.4rem; block-size: 1.4rem; }
   .c-fab:hover { background-color: var(--color-bg-accent-hover); }
   .c-fab--column { inset-inline-end: max(var(--space-4), calc(50vw - var(--size-column) / 2 + var(--space-4))); }

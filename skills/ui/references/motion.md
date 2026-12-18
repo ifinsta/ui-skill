@@ -78,6 +78,7 @@ zero. Continuous loops (marquee, spin, drift, flow) stop. That means:
 | Accordion | `::details-content` block-size transition | `.c-disclosure` |
 | Switch | spring translate of the knob | `.c-switch` |
 | Stagger | `.c-stagger` on the parent, index from `:nth-child` | lists |
+| Arrive | `.c-arrive` on a hero group, one load-in, reduced-motion safe | masthead copy |
 | Scroll reveal | `animation-timeline: view()` | `.c-reveal` |
 | View transitions | same-document `startViewTransition`, cross-document `@view-transition` | theme switch, page links |
 | Skeleton loading | solid opacity pulse, off when reduced | `.c-skeleton` |
@@ -126,7 +127,7 @@ See `examples/motion.html` (`.c-mograph`).
 
 ## Checklist
 
-- [ ] Every animation explains a change; nothing animates on page load just to look busy.
+- [ ] Every animation explains a change. The one exception is a single orchestrated load-in (`c-arrive`, 8 children max) on a hero; no other element animates on load.
 - [ ] Durations and easings come from tokens.
 - [ ] Only transform/opacity animate per frame.
 - [ ] Reduced motion tested: meaning kept, travel gone, loops stopped.

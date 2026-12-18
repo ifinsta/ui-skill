@@ -161,6 +161,8 @@
     --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono",
                  Menlo, Consolas, "Liberation Mono", monospace;
     --font-display: var(--font-sans);
+    --weight-display: var(--weight-semibold);  /* display type voice: see data-look */
+    --tracking-display: -0.04em;
 
     --text-2xs: 0.6875rem; /* 11 — legal only */
     --text-xs:  0.75rem;   /* 12 — overlines, table heads, captions */
@@ -244,7 +246,7 @@
     --shadow-overlay: 0 12px 32px -12px light-dark(rgb(15 23 42 / 0.22), rgb(0 0 0 / 0.65)),
                       0 2px 6px -2px light-dark(rgb(15 23 42 / 0.10), rgb(0 0 0 / 0.40));
     --focus-width: 2px;
-    --focus-offset: 2px;
+    --focus-offset: 0;
 
     /* ---- Layers ----------------------------------------------------------- */
     --z-base: 0;

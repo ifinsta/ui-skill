@@ -108,3 +108,21 @@ class AdversarialTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OutlineOffsetTests(unittest.TestCase):
+    def _errors(self, decl):
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+            path = Path(d) / "style.css"
+            path.write_text("@layer components { .c-x:focus-visible { %s } }" % decl)
+            rep = check.Report()
+            check.check_css([path], rep)
+            return rep.errors
+
+    def test_positive_offsets_fail(self):
+        for v in ("2px", "1px", "var(--space-1)", "0.25rem"):
+            self.assertGreater(self._errors("outline-offset: %s;" % v), 0, v)
+
+    def test_zero_inset_and_token_pass(self):
+        for v in ("0", "-2px", "var(--focus-offset)"):
+            self.assertEqual(self._errors("outline-offset: %s;" % v), 0, v)

@@ -42,6 +42,7 @@ CSS
   css/shadow         no blurred box-shadow except var(--shadow-overlay) and var(--focus-halo)
   css/z-index        z-index uses var(--z-*) or -1/0/1
   css/outline-none   never remove focus outlines
+  css/outline-offset focus rings hug the element: no positive outline-offset (0 or an inset negative only)
   css/important      no !important outside reset/utilities
   css/physical       logical properties only (margin-inline, inset-inline-start, text-align: start)
   css/third-party    no url()/@import pointing at another origin
@@ -205,6 +206,10 @@ def check_css(files, rep: Report, *, brownfield: bool = False, prefixes: tuple[s
                     rep.error(where, "css/z-index", f"z-index `{v}`; use var(--z-*)")
             if re.search(r"outline\s*:\s*(none|0)\b", decl) and not literal:
                 rep.error(where, "css/outline-none", "focus outline removed; keep :focus-visible visible")
+            for m in re.finditer(r"outline-offset\s*:\s*([^;]+)", decl):
+                v = m.group(1).strip()
+                if not literal and not (v == "0" or v.startswith("-") or v.startswith("var(--focus-offset")):
+                    rep.error(where, "css/outline-offset", f"outline-offset `{v}`; focus rings hug the element (use 0 or an inset negative)")
             if not brownfield and "!important" in decl and not literal and name not in FREE_FILES and "utilities" not in name:
                 rep.error(where, "css/important", "!important outside reset/utilities")
             if not brownfield and not literal:

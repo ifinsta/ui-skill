@@ -122,6 +122,7 @@
 
   /* ---- Controls ---- */
   .c-voice__controls { display: flex; align-items: center; justify-content: center; gap: var(--space-4); flex-wrap: wrap; }
+  .c-voice__mic:focus-visible { outline-color: var(--color-fg-on-accent); outline-offset: -3px; } /* flush inside the accent fill */
   .c-voice__mic {
     position: relative;
     display: grid;
