@@ -35,6 +35,13 @@ source detail at the actual display size and DPR; a vector wrapper
 does not upgrade a low-resolution bitmap. Review individual assets,
 not one collage of outputs.
 
+## Distinctiveness gate
+
+Passing the gates does not make a design memorable. Before sign-off, read
+`distinctiveness.md` section 5 and answer in writing: the signature move in one
+line, the logo-cover test, the single loud band, and whether dark and phone keep
+the move. A design with no signature move is revised, not released.
+
 ## 1. Render everything
 
 ```bash

@@ -15,8 +15,9 @@ element that already does the job.
 4. **Keyboard**: everything works with Tab, Shift+Tab, Enter, Space, Escape and
    arrows where the pattern expects them. No keyboard traps. No positive
    `tabindex`.
-5. **Focus is always visible**: 2 px outline in `--color-focus` at 3:1, offset
-   2 px. Never `outline: none` without an equal replacement. Focus is not
+5. **Focus is always visible**: 2 px outline in `--color-focus` at 3:1, with no
+   offset (the ring hugs the element; inset `-1px`/`-2px` only where a clipping
+   container would hide it). Never `outline: none` without an equal replacement. Focus is not
    obscured by sticky headers (`scroll-margin`, WCAG 2.4.11).
 6. **Contrast**: 4.5:1 text, 3:1 large text, control edges, focus and meaningful
    graphics, in every theme (`contrast.py`).

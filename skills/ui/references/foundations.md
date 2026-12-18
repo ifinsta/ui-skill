@@ -71,7 +71,8 @@ you can extend them without breaking them.
   display 36-64. Fluid sizes use `clamp()` so they grow with the viewport
   without breakpoints; never with `vw` alone (breaks zoom).
 - **Weights**: 400 body, 500 labels and buttons, 600 headings. Avoid 700+ except
-  in tiny badges. Never synthesise bold.
+  in tiny badges and display type (`c-display`, set by `data-look`). Never
+  synthesise bold.
 - **Line height**: 1.5 dense body, 1.65 reading, 1.3 headings, 1.05-1.15 display.
 - **Measure**: 60-75 characters (`--measure: 68ch`).
 - **Case**: sentence case everywhere: titles, buttons, labels, menus. UPPERCASE
@@ -144,7 +145,21 @@ button.
   app shell, panels and tables; everything else adapts intrinsically or by
   container queries (`.o-query` + `@container`). Breakpoints are in rem so they
   respect zoom.
-- **App shell**: a 208 px sidebar that folds to a 52 px rail; no top bar. On
-  phones it becomes a slim head over a scrolling tab strip.
+- **App shell**: a 208 px sidebar that folds to a 52 px rail. Simple apps have no
+  top bar. Consoles and admin tools add a slim `c-topbar` (breadcrumb, a
+  `c-command` jump-to-screen button with a `/` key hint, and a connection
+  status word). On phones the sidebar is an off-canvas drawer by default
+  (see `responsive.md`).
+- **Sidebar parts** (`components/shell.css`): head (`c-sidebar__top--bar` with a
+  `c-sidebar__brand--lg` brand and the collapse button on the right), a nav that
+  is the only part that scrolls, and a foot with the account block (name, role
+  in mono via `c-account__sub--mono`, a chevron, the menu opening upward with
+  the theme picker). `c-sidebar--pinned` adds the hairline under the head;
+  `c-sidebar--roomy` gives 44 px rows. Scroll is signalled by a clipped row and
+  hairlines, never a fade (no gradients).
+- **Page head for data screens**: title, an identity row (`c-page-head__meta`:
+  mono screen id, status word, policy tags), a provenance row
+  (`c-page-head__prov`: source, updated in local and UTC, time basis), and a
+  `c-datanote` saying what the totals cover and what a 0 or a dash means.
 - **Reading order = visual order.** Never reorder with `order` or grid placement
   in a way that changes meaning.

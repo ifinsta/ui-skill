@@ -14,13 +14,19 @@
   <a class="c-skip-link" href="#main">Skip to content</a>
 
   <div class="c-shell">
-    <aside class="c-sidebar" aria-label="Sidebar">
-      <div class="c-sidebar__top">
-        <a class="c-sidebar__brand" href="index.html">
-          <svg class="c-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="32" height="32" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg>
+    <header class="c-shell__bar">
+      <a class="c-shell__menu" href="#nav" data-ui="nav-open" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-menu"/></svg></a>
+      <a class="c-shell__bar-brand" href="index.html"><svg class="c-mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="28" height="28" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg><span>Halden</span></a>
+      <span class="c-status c-status--ok">Online</span>
+    </header>
+    <aside id="nav" class="c-sidebar c-sidebar--pinned c-sidebar--roomy" aria-label="Sidebar">
+      <a class="c-sidebar__close" href="#main" data-ui="nav-close" aria-label="Close menu"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-x"/></svg></a>
+      <div class="c-sidebar__top c-sidebar__top--bar">
+        <a class="c-sidebar__brand c-sidebar__brand--lg" href="index.html">
+          <svg class="c-mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="c-mark__tile" width="32" height="32" rx="8"/><path class="c-mark__glyph" d="M9 22.5a11 11 0 0 1 14-14"/><path class="c-mark__glyph" d="M13 22.5a7 7 0 0 1 9.5-9.5"/><circle class="c-mark__dot" cx="22" cy="22" r="3"/></svg>
           <span class="c-sidebar__wordmark">Halden</span>
         </a>
-        <span class="c-env" title="Test mode: no real money moves">TEST</span>
+        <button class="c-sidebar__collapse" type="button" data-ui="sidebar-toggle" aria-label="Collapse sidebar" hidden><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-sidebar"/></svg></button>
       </div>
 
       <nav class="c-sidebar__nav" aria-label="Main">
@@ -41,7 +47,8 @@
         <details class="c-account c-menu" data-ui="menu">
           <summary class="c-account__trigger" aria-label="Account and appearance">
             <span class="c-avatar c-avatar--sm">AK</span>
-            <span class="c-account__text"><span class="c-account__name">Amina Kariuki</span><span class="c-account__sub">Owner · Halden Studio</span></span>
+            <span class="c-account__text"><span class="c-account__name">Amina Kariuki</span><span class="c-account__sub c-account__sub--mono">owner</span></span>
+            <svg class="c-account__chevron" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevron-up"/></svg>
           </summary>
           <div class="c-menu__panel">
             <div class="c-menu__head"><strong>Amina Kariuki</strong><span class="u-muted u-text-sm">amina@example.invalid</span></div>
@@ -60,18 +67,26 @@
             <a class="c-menu__item" href="signin.html"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-logout"/></svg>Sign out</a>
           </div>
         </details>
-        <button class="c-sidebar__collapse" type="button" data-ui="sidebar-toggle" aria-label="Collapse sidebar" hidden><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-chevrons-left"/></svg></button>
       </div>
     </aside>
+    <a class="c-shell__scrim" href="#main" data-ui="nav-close" tabindex="-1" aria-label="Close menu"></a>
 
     <main class="c-shell__main" id="main">
       <div class="c-art c-art--lattice c-art--band c-art--desktop" aria-hidden="true"></div>
       <div class="c-shell__content">
+        <div class="c-topbar">
+          <nav class="c-breadcrumb" aria-label="Breadcrumb"><ol class="c-breadcrumb__list" role="list"><li class="c-breadcrumb__item"><a href="#main">Halden Studio</a></li><li class="c-breadcrumb__item"><span aria-current="page">Overview</span></li></ol></nav>
+          <div class="c-topbar__tools">
+            <button class="c-command" type="button"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-search"/></svg>Find a screen<kbd class="c-kbd c-command__key">/</kbd></button>
+            <span class="c-status c-status--ok">Online</span>
+          </div>
+        </div>
         <header class="c-page-head">
           <div class="c-page-head__text">
-            <p class="c-page-head__kicker">Halden Studio</p>
             <h1 class="c-page-head__title">Overview</h1>
+            <p class="c-page-head__meta"><span class="c-page-head__id">HAL-01-01</span><span class="c-status c-status--warn">Test mode</span><span>No real money moves</span></p>
             <p class="c-page-head__aside">Money in and out over the last 30 days.</p>
+            <dl class="c-page-head__prov"><div><dt>Source</dt><dd>Payments ledger</dd></div><div><dt>Updated</dt><dd>09:14 GMT+3 · 06:14 UTC</dd></div><div><dt>Times</dt><dd>Local Africa/Nairobi and UTC</dd></div></dl>
           </div>
           <div class="c-page-head__actions">
             <button class="c-button" type="button"><svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-download"/></svg>Export</button>
@@ -87,6 +102,8 @@
           </div>
           <a class="c-button" href="#main">View payouts <svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></a>
         </section>
+
+        <p class="c-datanote"><span class="c-datanote__title">Totals cover the last 30 days of this studio</span>A figure of 0 means the ledger returned 0. A dash means there is no data yet.</p>
 
         <section class="c-stats" aria-label="Last 30 days">
           <div class="c-stats__item"><span class="c-stats__label">Gross volume</span><span class="c-stats__value">94,302.10</span><span class="c-stats__foot"><span class="c-delta c-delta--up">12.4%</span> vs last month</span></div>

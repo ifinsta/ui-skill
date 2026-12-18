@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-density="comfortable">
+<html lang="en" data-density="comfortable" data-look="poster">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,11 +45,10 @@
   </header>
 
   <main id="main">
-    <section class="c-masthead c-masthead--split" aria-labelledby="hero-title">
+    <section class="c-masthead c-masthead--type" aria-labelledby="hero-title">
       <div class="o-container c-masthead__grid">
-        <div class="c-masthead__copy">
-          <a class="c-masthead__eyebrow" href="#features"><span class="c-status c-status--ok">New</span> Mobile money in 14 more countries</a>
-          <h1 class="c-masthead__title" id="hero-title">Get paid by anyone, <em>anywhere</em></h1>
+        <div class="c-masthead__copy c-arrive">
+          <h1 class="c-display" id="hero-title">Get paid by anyone, <em>anywhere</em></h1>
           <p class="c-masthead__lede">One link takes cards, mobile money and bank transfers. Money lands in your account the next working day, with a receipt your customer can actually read.</p>
           <div class="c-masthead__actions">
             <a class="c-button c-button--primary c-button--lg" href="signin.html">Start free <svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></a>
@@ -61,9 +60,45 @@
             <span class="c-masthead__proof-item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-check"/></svg>Works without JavaScript</span>
           </div>
         </div>
-
         <div class="c-masthead__stage">
-          <div class="c-showcase">
+          <svg class="c-geo" viewBox="0 0 400 440" aria-hidden="true">
+            <rect class="c-geo__wash" x="0" y="40" width="400" height="400"/>
+            <circle class="c-geo__accent" cx="250" cy="175" r="132"/>
+            <path class="c-geo__ink" d="M0 440V296A144 144 0 0 1 144 440Z"/>
+            <rect class="c-geo__teal" x="268" y="300" width="132" height="140"/>
+            <circle class="c-geo__amber" cx="86" cy="118" r="50"/>
+            <path class="c-geo__violet" d="M326 12 400 140H252Z"/>
+            <rect class="c-geo__paper" x="118" y="168" width="176" height="232" rx="2"/>
+            <rect class="c-geo__ink" x="140" y="194" width="92" height="10"/>
+            <rect class="c-geo__ink" x="140" y="222" width="132" height="6"/>
+            <rect class="c-geo__ink" x="140" y="240" width="110" height="6"/>
+            <rect class="c-geo__ink" x="140" y="258" width="124" height="6"/>
+            <path class="c-geo__line" d="M140 318h132"/>
+            <rect class="c-geo__accent" x="140" y="336" width="64" height="38"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="c-band c-band--ink c-band--tight" aria-label="What you get">
+      <div class="o-container">
+        <ul class="c-figures" role="list">
+          <li class="c-figures__item"><span class="c-figures__value">1 day</span><span class="c-figures__label">from a payment to money in your bank</span></li>
+          <li class="c-figures__item"><span class="c-figures__value">3 ways</span><span class="c-figures__label">to pay on one link: card, mobile money, bank transfer</span></li>
+          <li class="c-figures__item"><span class="c-figures__value">0</span><span class="c-figures__label">monthly fee on Starter</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="c-band c-band--surface" aria-labelledby="showcase-title">
+      <div class="o-container o-switcher">
+        <div class="o-stack o-stack--lg">
+          <p class="c-overline">Dashboard</p>
+          <h2 class="c-band__title" id="showcase-title">See every payment as it happens</h2>
+          <p class="c-lede">Status in words, amounts in full, and the next payout date on the first screen.</p>
+          <div><a class="c-button" href="dashboard.html">Open the dashboard <svg class="c-button__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-arrow-right"/></svg></a></div>
+        </div>
+        <div class="c-showcase">
             <div class="c-showcase__frame">
               <div class="c-showcase__bar">
                 <p class="c-showcase__title">Halden Studio · Last 30 days</p>
@@ -105,29 +140,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="c-band c-band--tight" aria-label="Customers">
-      <div class="o-container o-stack o-stack--lg">
-        <p class="u-text-center u-muted u-text-sm">Trusted by 4,000 studios, shops and schools</p>
-        <div class="c-marquee c-logo-cloud">
-          <ul class="c-marquee__track" role="list">
-            <li class="c-logo-cloud__item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-layers"/></svg>Stackhouse</li>
-            <li class="c-logo-cloud__item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-globe"/></svg>Meridian</li>
-            <li class="c-logo-cloud__item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-zap"/></svg>Voltline</li>
-            <li class="c-logo-cloud__item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-sparkle"/></svg>Lumen&nbsp;&amp;&nbsp;Co</li>
-            <li class="c-logo-cloud__item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-cube"/></svg>Blockwell</li>
-            <li class="c-logo-cloud__item"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-wave"/></svg>Tidewater</li>
-            <li class="c-logo-cloud__item" aria-hidden="true"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-layers"/></svg>Stackhouse</li>
-            <li class="c-logo-cloud__item" aria-hidden="true"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-globe"/></svg>Meridian</li>
-            <li class="c-logo-cloud__item" aria-hidden="true"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-zap"/></svg>Voltline</li>
-            <li class="c-logo-cloud__item" aria-hidden="true"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-sparkle"/></svg>Lumen&nbsp;&amp;&nbsp;Co</li>
-            <li class="c-logo-cloud__item" aria-hidden="true"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-cube"/></svg>Blockwell</li>
-            <li class="c-logo-cloud__item" aria-hidden="true"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-wave"/></svg>Tidewater</li>
-          </ul>
-        </div>
       </div>
     </section>
 
@@ -267,13 +279,6 @@
       </div>
     </section>
 
-    <section class="c-band c-band--sunken" aria-label="What customers say">
-      <figure class="o-container o-container--narrow c-quote">
-        <blockquote class="c-quote__text">“We switched in an afternoon. Our customers in three countries pay the way they already know, and the money is in our account the next morning.”</blockquote>
-        <figcaption class="c-quote__by"><span class="c-avatar">WM</span><span><strong>Wanjiru Mwangi</strong><br>Founder, Tidewater Kitchens</span></figcaption>
-      </figure>
-    </section>
-
     <section class="c-band" id="faq" aria-labelledby="faq-title">
       <div class="o-container o-container--narrow">
         <div class="c-band__head"><h2 class="c-band__title" id="faq-title">Questions</h2></div>
@@ -284,14 +289,11 @@
       </div>
     </section>
 
-    <section class="c-band c-band--tight" aria-labelledby="cta-title">
-      <div class="o-container">
-        <div class="c-cta">
-          <div class="c-art c-art--rosette c-art--subtle" aria-hidden="true"></div>
-          <h2 class="c-band__title" id="cta-title">Your first payment, today</h2>
-          <p class="c-lede">Free to start. No card needed.</p>
-          <a class="c-button c-button--primary c-button--lg" href="signin.html">Create an account</a>
-        </div>
+    <section class="c-band c-band--brand" aria-labelledby="cta-title">
+      <div class="o-container o-stack o-stack--lg">
+        <h2 class="c-display" id="cta-title">Your first payment, today</h2>
+        <p class="c-lede">Free to start. No card needed.</p>
+        <div><a class="c-button c-button--primary c-button--lg" href="signin.html">Create an account</a></div>
       </div>
     </section>
   </main>

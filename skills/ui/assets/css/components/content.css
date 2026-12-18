@@ -95,7 +95,7 @@
     transition: rotate var(--duration-base) var(--ease-standard);
   }
   .c-disclosure[open] > .c-disclosure__summary::after { rotate: 225deg; translate: 0 25%; }
-  .c-disclosure__summary:focus-visible { outline-offset: 2px; border-radius: var(--radius-xs); }
+  .c-disclosure__summary:focus-visible { outline-offset: 0; border-radius: var(--radius-xs); }
   .c-disclosure__body { padding-block-end: var(--space-4); color: var(--color-fg-soft); max-inline-size: var(--measure); }
   .c-disclosure::details-content { block-size: 0; overflow: clip; transition: block-size var(--duration-slow) var(--ease-standard), content-visibility var(--duration-slow) allow-discrete; }
   .c-disclosure[open]::details-content { block-size: auto; }

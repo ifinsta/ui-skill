@@ -4,6 +4,9 @@ This file records user-facing changes from the public-release preparation onward
 
 ## Unreleased
 
+- Distinctiveness: new `references/distinctiveness.md` (signature move, logo-cover test, looks, solid-colour composition) and a distinctiveness gate in `review.md`. New `data-look` axis (`editorial`, `poster`) for display type and corners only, `c-display`, `c-band--brand` / `c-band--ink`, `c-figures`, `c-geo`, `c-masthead--type`, and a one-time `c-arrive` load-in. Four distinctiveness evaluation cases. Landing example rebuilt around these; the invented logo marquee, "New" pill and testimonial are removed.
+- Phone sidebar is now an off-canvas drawer by default (`c-shell__bar`, `c-sidebar__close`, `c-shell__scrim`, `data-ui="nav-open"`), replacing the scrolling tab strip. Works without script via `:target`; `ui.js` adds focus management, inert background, Escape and resize handling. Applied to the dashboard, console and agent examples.
+- Added `components/shell.css`: branded sidebar head with collapse control, pinned and roomy sidebar modifiers, mono account role, top bar with breadcrumb, command button and status, page-head identity and provenance rows, and the data note. Applied to `examples/dashboard.html`; the "no top bar" rule now applies to simple apps only.
 - Added a 1,000-item improvement catalog with illness- and disability-inclusive design opportunities across fluctuating capacity, privacy, caregiver support, tooling and governance.
 - Added a health-inclusive design reference, care-day example, evaluation case and brief/routing guidance for interruption recovery, low-effort interaction, sensitive-data privacy and supported access; human briefs can now carry a validated `health_inclusive` extension.
 - Improved example fidelity and privacy: scoped list/header icons, matched static progress fills to their announced values, and made the illustrative health note read-only and unsubmitted.
