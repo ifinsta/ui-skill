@@ -118,7 +118,6 @@
     --color-fg-info:      light-dark(var(--ref-sky-800),   var(--ref-sky-300));
 
     /* Borders */
-    --color-border-field:   transparent; /* fields are wells by default; contrast modes and data-fields="outlined" restore an edge */
     --color-border-subtle:  light-dark(var(--ref-n-125), var(--ref-d-750)); /* structure: panel edges, row rules, bars. Quiet on purpose */
     --color-border-default: light-dark(var(--ref-n-200), var(--ref-d-700));
     --color-border-strong:  light-dark(var(--ref-n-400), var(--ref-d-500)); /* controls: 3:1 */

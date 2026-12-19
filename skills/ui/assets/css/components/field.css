@@ -5,10 +5,11 @@
    States    :hover :focus-visible :disabled [aria-invalid="true"] :user-invalid
    Rules     Every control has a visible <label>. Hints and errors are tied
              with aria-describedby. Errors say what to do next. Text fields
-             and selects are tinted wells with no outline. Where that is not
-             enough (contrast themes, increased-contrast requests, forced
-             colours, or data-fields="outlined") they get the 3:1 edge
-             (--color-border-strong) back. Placeholder never replaces a label. */
+             and selects are tinted wells with a thin, light edge
+             (--color-border-default). Where that is not enough (contrast
+             themes, increased-contrast requests, forced colours, or
+             data-fields="outlined") they get the 3:1 edge
+             (--color-border-strong). Placeholder never replaces a label. */
 @layer components {
   .c-field { display: flex; flex-direction: column; gap: calc(var(--density-gap-sm) / 2); min-inline-size: 0; }
   .c-field__label { font-size: var(--density-text); font-weight: var(--weight-medium); color: var(--color-fg-default); }
@@ -26,7 +27,7 @@
     background-color: var(--color-fg-bad); color: var(--color-fg-inverse); font-size: 0.75em; font-weight: var(--weight-bold); }
 
   .c-input, .c-select, .c-textarea {
-    --field-border: var(--color-border-field); /* none by default; see themes.css */
+    --field-border: var(--color-border-field, var(--color-border-default)); /* thin and light by default; stronger in contrast modes (themes.css) */
     inline-size: 100%;
     min-block-size: var(--density-control);
     padding-inline: max(var(--space-2), calc(var(--density-control) * 0.3));
@@ -40,8 +41,7 @@
   @media (pointer: fine) {
     .c-input, .c-select, .c-textarea { font-size: var(--density-text); }
   }
-  /* Hover shows a hairline; the well itself stays quiet. */
-  .c-input:hover, .c-select:hover, .c-textarea:hover { box-shadow: inset 0 0 0 1px var(--color-border-default); }
+  .c-input:hover, .c-select:hover, .c-textarea:hover { --field-border: var(--color-border-strong); }
   .c-input:focus-visible, .c-select:focus-visible, .c-textarea:focus-visible {
     outline: var(--focus-width) solid var(--color-focus);
     outline-offset: -1px;
@@ -68,7 +68,7 @@
   .c-input-group {
     display: flex;
     align-items: stretch;
-    border: var(--border-width) solid var(--color-border-field);
+    border: var(--border-width) solid var(--color-border-field, var(--color-border-default));
     border-radius: var(--radius-sm);
     background-color: var(--color-bg-field);
     overflow: hidden;
