@@ -11,7 +11,7 @@
   .c-sidebar__top--bar { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-2); }
   .c-sidebar__brand--lg { font-size: var(--text-xl); gap: var(--space-2); }
   .c-sidebar__brand--lg .c-mark { inline-size: 2rem; block-size: 2rem; flex-shrink: 0; }
-  .c-sidebar--pinned .c-sidebar__top { border-block-end: var(--border-width) solid var(--color-border-subtle); padding-block-end: var(--space-3); }
+  .c-sidebar--pinned .c-sidebar__top { padding-block-end: var(--space-3); }
   .c-sidebar--pinned .c-sidebar__nav { padding-block-start: var(--space-2); }
   @media (min-width: 48rem) {
     .c-shell[data-collapsed="true"] .c-sidebar__top--bar { flex-direction: column; }

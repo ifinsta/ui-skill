@@ -17,9 +17,11 @@
     align-items: center;
     gap: var(--space-2) var(--space-3);
     padding: calc(var(--density-row) * 0.75) var(--panel-pad);
-    border-block-end: var(--border-width) solid var(--color-border-subtle);
     min-block-size: calc(var(--density-control) + var(--space-3));
   }
+  /* The head is set apart by weight and space, not by a rule. Opt in to a rule
+     with --ruled when a long body needs the break. */
+  .c-panel__head--ruled { border-block-end: var(--border-width) solid var(--color-border-subtle); }
   .c-panel__title { font-size: var(--density-text); font-weight: var(--weight-semibold); margin-inline-end: auto; }
   .c-panel__meta { font-size: var(--density-text-sm); color: var(--color-fg-muted); }
   .c-panel__body { padding: var(--panel-pad); }
@@ -30,7 +32,6 @@
     gap: var(--space-2);
     justify-content: flex-end;
     padding: calc(var(--density-row) * 0.75) var(--panel-pad);
-    border-block-start: var(--border-width) solid var(--color-border-subtle);
   }
   .c-panel--sunken { background-color: var(--color-bg-sunken); }
 
