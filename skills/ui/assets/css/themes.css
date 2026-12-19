@@ -16,7 +16,7 @@
 
 @layer tokens {
   /* ---- Modes ------------------------------------------------------------ */
-  /* Fields are borderless wells by default. Opt in to the 3:1 outline for a
+  /* Fields have a thin, light edge by default. Opt in to the 3:1 outline for a
      whole app or one form: data-fields="outlined". */
   [data-fields="outlined"] { --color-border-field: var(--color-border-strong); }
   [data-theme="light"] { color-scheme: light; }
