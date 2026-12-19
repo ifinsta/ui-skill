@@ -72,7 +72,6 @@
 
   /* ---- Disclosure / accordion (no script required) ---- */
   .c-disclosure { border-block-end: var(--border-width) solid var(--color-border-subtle); }
-  .c-disclosure:first-of-type { border-block-start: var(--border-width) solid var(--color-border-subtle); }
   .c-disclosure__summary {
     display: flex;
     align-items: center;
