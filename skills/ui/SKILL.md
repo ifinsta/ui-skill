@@ -138,9 +138,15 @@ Read `references/task-routing.md` and select a scope. For native Android, use `p
    needed it is 1 px: structure (panel edges, row rules, bars) uses
    `--color-border-subtle`; `--color-border-default` is for fills and
    emphasis; only text fields and other controls that need a visible edge use
-   `--color-border-strong` (3:1). Do not box a thing that already sits on its
-   own surface, and do not rule both sides of a row. In the contrast theme and
-   under increased-contrast requests, subtle lines are strengthened.
+   `--color-border-strong` (3:1) where a control is a glyph (checkbox, radio,
+   switch). Text fields and selects are tinted wells (`--color-bg-field`) with
+   no outline; an error draws a full red outline. Do not box a thing that
+   already sits on its own surface, and do not rule both sides of a row. The
+   contrast theme, `data-contrast="enhanced"`, `prefers-contrast: more` and
+   forced colours restore the 3:1 field edge, and `data-fields="outlined"`
+   opts a product in. Without one of those, a well relies on its tint, its
+   visible label and the focus ring rather than a 3:1 edge, which WCAG 1.4.11
+   asks for on field boundaries. Choose `outlined` for audiences who need it.
 4. **Flat surfaces, everywhere.** Depth comes from hierarchy, solid
    colour fields, typography, clean boundaries and whitespace. Only
    floating layers (menus, dialogs, toasts) use the overlay shadow;

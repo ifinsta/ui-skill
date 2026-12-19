@@ -91,6 +91,7 @@
     --color-bg-surface:       light-dark(var(--ref-white), var(--ref-d-900)); /* cards, inputs */
     --color-bg-sunken:        light-dark(var(--ref-n-75),  var(--ref-d-975)); /* wells, code */
     --color-bg-hover:         light-dark(var(--ref-n-50),  var(--ref-d-850));
+    --color-bg-field:         light-dark(var(--ref-n-125), var(--ref-d-800)); /* text fields, selects: a tinted well, no outline */
     --color-bg-selected:      light-dark(var(--ref-blue-100), var(--ref-blue-950));
     --color-bg-accent:        light-dark(var(--ref-blue-600), var(--ref-blue-300));
     --color-bg-accent-hover:  light-dark(var(--ref-blue-800), var(--ref-blue-200));
@@ -117,6 +118,7 @@
     --color-fg-info:      light-dark(var(--ref-sky-800),   var(--ref-sky-300));
 
     /* Borders */
+    --color-border-field:   transparent; /* fields are wells by default; contrast modes and data-fields="outlined" restore an edge */
     --color-border-subtle:  light-dark(var(--ref-n-125), var(--ref-d-750)); /* structure: panel edges, row rules, bars. Quiet on purpose */
     --color-border-default: light-dark(var(--ref-n-200), var(--ref-d-700));
     --color-border-strong:  light-dark(var(--ref-n-400), var(--ref-d-500)); /* controls: 3:1 */
@@ -341,6 +343,9 @@
    @contrast fg-ok           bg-surface        4.5
    @contrast fg-bad          bg-surface        4.5
    @contrast border-strong   bg-surface        3
+   @contrast fg-default      bg-field          4.5
+   @contrast fg-muted        bg-field          4.5
+   @contrast fg-faint        bg-field          4.5
    @contrast focus           bg-surface        3
    @contrast focus           bg-canvas         3
    @contrast viz-1           bg-surface        3
