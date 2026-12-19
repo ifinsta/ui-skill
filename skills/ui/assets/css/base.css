@@ -71,7 +71,7 @@
   }
   pre { overflow-x: auto; tab-size: 2; }
 
-  hr { border: 0; border-block-start: var(--border-width) solid var(--color-border-default); }
+  hr { border: 0; border-block-start: var(--border-width) solid var(--color-border-subtle); }
 
   abbr[title] { text-decoration: underline dotted; cursor: help; }
 

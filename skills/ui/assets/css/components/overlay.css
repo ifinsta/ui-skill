@@ -9,7 +9,7 @@
     inline-size: min(32rem, calc(100vw - 2 * var(--space-4)));
     max-block-size: calc(100dvh - 2 * var(--space-6));
     margin: auto;
-    border: var(--border-width) solid var(--color-border-default);
+    border: var(--border-width) solid var(--color-border-subtle);
     border-radius: var(--radius-lg);
     background-color: var(--color-bg-surface);
     color: var(--color-fg-default);
@@ -34,7 +34,7 @@
     justify-content: flex-end;
     gap: var(--space-2);
     padding: var(--space-4) var(--space-6);
-    border-block-start: var(--border-width) solid var(--color-border-default);
+    border-block-start: var(--border-width) solid var(--color-border-subtle);
     background-color: var(--color-bg-canvas-dense);
   }
 
@@ -59,7 +59,7 @@
     block-size: 100dvh;
     max-block-size: 100dvh;
     margin: 0 0 0 auto;
-    border-inline-start: var(--border-width) solid var(--color-border-default);
+    border-inline-start: var(--border-width) solid var(--color-border-subtle);
     background-color: var(--color-bg-surface);
     color: var(--color-fg-default);
     box-shadow: var(--shadow-overlay);
