@@ -75,7 +75,7 @@
     --button-bg-hover: var(--color-fg-bad);
   }
 
-  .c-button--sm { --button-h: var(--size-control-sm); --button-px: var(--space-3); font-size: var(--text-sm); }
+  .c-button--sm { --button-h: max(var(--size-control-sm), var(--density-control-min)); --button-px: var(--space-3); font-size: var(--text-sm); }
   .c-button--lg { --button-h: var(--size-control-lg); --button-px: var(--space-6); font-size: var(--text-base); }
   .c-button--block { display: flex; inline-size: 100%; }
   .c-button--icon { --button-px: 0; }
