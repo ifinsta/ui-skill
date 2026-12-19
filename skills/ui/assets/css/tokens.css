@@ -31,6 +31,7 @@
     --ref-n-50:  #f1f4f8;
     --ref-n-75:  #edf0f5;
     --ref-n-100: #e9edf3;
+    --ref-n-125: #e6eaf0;
     --ref-n-150: #dfe4eb;
     --ref-n-200: #d5dbe4;
     --ref-n-400: #858fa1;
@@ -46,6 +47,7 @@
     --ref-d-900: #121822;
     --ref-d-850: #171e2a;
     --ref-d-800: #1c2432;
+    --ref-d-750: #212a3a;
     --ref-d-700: #283244;
     --ref-d-500: #5f6b7f;
     --ref-d-400: #8c97a8;
@@ -115,6 +117,7 @@
     --color-fg-info:      light-dark(var(--ref-sky-800),   var(--ref-sky-300));
 
     /* Borders */
+    --color-border-subtle:  light-dark(var(--ref-n-125), var(--ref-d-750)); /* structure: panel edges, row rules, bars. Quiet on purpose */
     --color-border-default: light-dark(var(--ref-n-200), var(--ref-d-700));
     --color-border-strong:  light-dark(var(--ref-n-400), var(--ref-d-500)); /* controls: 3:1 */
     --color-focus:          light-dark(var(--ref-blue-600), var(--ref-blue-300));
@@ -241,7 +244,8 @@
     --size-column: 27.5rem;     /* 440 — transactional column */
 
     /* ---- Depth ------------------------------------------------------------ */
-    /* In-flow surfaces are flat: hairlines and white-on-grey carry depth.
+    /* In-flow surfaces are flat: space and white-on-grey carry depth, with a
+       quiet line only where tone is not enough.
        Only things that float above the page (menus, dialogs, toasts) cast
        the one overlay shadow. Focus uses the halo. */
     --shadow-overlay: 0 12px 32px -12px light-dark(rgb(15 23 42 / 0.22), rgb(0 0 0 / 0.65)),

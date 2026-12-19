@@ -31,6 +31,7 @@
     --color-bg-selected: #233455;
     --color-bg-accent-wash: #22304a;
     --color-border-default: #354052;
+    --color-border-subtle: #2c3647;
     --color-border-strong: #6f7b8f;
     --color-fg-default: #e3e7ee;
     --color-fg-soft: #c9d0da;
@@ -70,6 +71,7 @@
     --color-fg-bad: #b01a1a;
     --color-fg-info: #1e40af;
     --color-border-default: #ddd0ba;
+    --color-border-subtle: #e8dfcd;
     --color-border-strong: #85775f;
     --color-surface-1: #fffaf1;
     --color-surface-2: #fbf4e8;
@@ -110,6 +112,7 @@
     --color-fg-bad: #ff9a9a;
     --color-fg-info: #a6ccff;
     --color-border-default: #ffffff;
+    --color-border-subtle: #ffffff;
     --color-border-strong: #ffffff;
     --color-focus: #ffe14d;
     --color-art: transparent;
@@ -125,6 +128,7 @@
   @media (prefers-contrast: more) {
     :root:not([data-theme]) {
       --color-border-default: var(--color-border-strong);
+      --color-border-subtle: var(--color-border-strong);
       --color-fg-muted: var(--color-fg-soft);
       --color-fg-faint: var(--color-fg-soft);
       --color-art: transparent;
@@ -209,6 +213,7 @@
     --color-fg-accent: light-dark(oklch(from var(--seed) 0.40 min(c, 0.16) h), oklch(from var(--seed) 0.86 min(c, 0.1) h));
     --color-focus: light-dark(oklch(from var(--seed) 0.40 min(c, 0.16) h), oklch(from var(--seed) 0.86 min(c, 0.1) h));
     --color-border-default: light-dark(#858fa1, #5f6b7f);
+    --color-border-subtle: light-dark(#858fa1, #5f6b7f);
     --color-border-strong: light-dark(#4b5563, #a3adbc);
   }
   [data-theme="warm"][data-contrast="enhanced"] {
@@ -216,6 +221,7 @@
     --color-fg-muted: #32271a;
     --color-fg-faint: #43362a;
     --color-border-default: #85775f;
+    --color-border-subtle: #85775f;
     --color-border-strong: #5a4c38;
   }
   /* ---- Feels: material and touch character ---------------------------- */
@@ -281,6 +287,7 @@
     --color-bg-sunken: light-dark(oklch(from var(--seed) 0.945 0.016 h), oklch(from var(--seed) 0.14 0.012 h));
     --color-bg-hover: light-dark(oklch(from var(--seed) 0.95 0.02 h), oklch(from var(--seed) 0.27 0.02 h));
     --color-border-default: light-dark(oklch(from var(--seed) 0.885 0.016 h), oklch(from var(--seed) 0.33 0.018 h));
+    --color-border-subtle: light-dark(oklch(from var(--seed) 0.925 0.012 h), oklch(from var(--seed) 0.28 0.016 h));
     --color-surface-1: light-dark(oklch(from var(--seed) 0.995 0.004 h), oklch(from var(--seed) 0.16 0.012 h));
     --color-surface-2: light-dark(oklch(from var(--seed) 0.975 0.01 h), oklch(from var(--seed) 0.2 0.015 h));
     --color-surface-3: light-dark(oklch(from var(--seed) 0.955 0.016 h), oklch(from var(--seed) 0.235 0.018 h));

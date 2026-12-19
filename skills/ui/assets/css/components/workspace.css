@@ -18,7 +18,7 @@
     min-block-size: calc(var(--density-control) + var(--space-2));
   }
   .c-toolbar__group { display: inline-flex; align-items: center; gap: var(--space-1); flex-wrap: wrap; }
-  .c-toolbar__sep { inline-size: 0; block-size: calc(var(--density-control) * 0.7); border-inline-start: var(--border-width) solid var(--color-border-default); }
+  .c-toolbar__sep { inline-size: 0; block-size: calc(var(--density-control) * 0.7); border-inline-start: var(--border-width) solid var(--color-border-subtle); }
   .c-toolbar__spacer { flex: 1; }
 
   /* ---- Search with shortcut ---- */
@@ -73,7 +73,7 @@
     align-items: center;
     gap: var(--density-gap-sm);
     padding: calc(var(--density-row) * 0.75) var(--density-pad);
-    border-block-end: var(--border-width) solid var(--color-border-default);
+    border-block-end: var(--border-width) solid var(--color-border-subtle);
     background-color: var(--color-bg-selected);
     font-size: var(--density-text);
   }
@@ -107,9 +107,9 @@
   }
   .c-shell__main:has(> .c-shell__content--fill) { padding-block-end: var(--density-gap); }
 
-  .c-detail__head { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--density-pad); border-block-end: var(--border-width) solid var(--color-border-default); }
+  .c-detail__head { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--density-pad); border-block-end: var(--border-width) solid var(--color-border-subtle); }
   .c-detail__title { font-size: var(--density-text); font-weight: var(--weight-semibold); }
-  .c-detail__section { padding: var(--density-row) var(--density-pad) var(--density-pad); border-block-end: var(--border-width) solid var(--color-border-default); }
+  .c-detail__section { padding: var(--density-row) var(--density-pad) var(--density-pad); border-block-end: var(--border-width) solid var(--color-border-subtle); }
   .c-detail__section:last-child { border-block-end: 0; }
   .c-detail__label { padding-block: var(--density-row); font-size: var(--density-text-sm); font-weight: var(--weight-medium); color: var(--color-fg-faint); }
 
