@@ -7,7 +7,7 @@
   .c-panel {
     min-inline-size: 0;
     --panel-pad: var(--density-pad);
-    border: var(--border-width) solid var(--color-border-default);
+    border: var(--border-width) solid var(--color-border-subtle);
     border-radius: var(--radius-md);
     background-color: var(--color-bg-surface);
   }
@@ -17,9 +17,11 @@
     align-items: center;
     gap: var(--space-2) var(--space-3);
     padding: calc(var(--density-row) * 0.75) var(--panel-pad);
-    border-block-end: var(--border-width) solid var(--color-border-default);
     min-block-size: calc(var(--density-control) + var(--space-3));
   }
+  /* The head is set apart by weight and space, not by a rule. Opt in to a rule
+     with --ruled when a long body needs the break. */
+  .c-panel__head--ruled { border-block-end: var(--border-width) solid var(--color-border-subtle); }
   .c-panel__title { font-size: var(--density-text); font-weight: var(--weight-semibold); margin-inline-end: auto; }
   .c-panel__meta { font-size: var(--density-text-sm); color: var(--color-fg-muted); }
   .c-panel__body { padding: var(--panel-pad); }
@@ -30,7 +32,6 @@
     gap: var(--space-2);
     justify-content: flex-end;
     padding: calc(var(--density-row) * 0.75) var(--panel-pad);
-    border-block-start: var(--border-width) solid var(--color-border-default);
   }
   .c-panel--sunken { background-color: var(--color-bg-sunken); }
 
@@ -50,7 +51,7 @@
     flex-direction: column;
     gap: var(--space-3);
     padding: var(--card-pad);
-    border: var(--border-width) solid var(--color-border-default);
+    border: var(--border-width) solid var(--color-border-subtle);
     border-radius: var(--radius-lg);
     background-color: var(--color-bg-surface);
   }
@@ -86,7 +87,7 @@
   .c-card__preview {
     margin-block-start: auto;
     padding: var(--space-3) var(--space-4);
-    border: var(--border-width) solid var(--color-border-default);
+    border: var(--border-width) solid var(--color-border-subtle);
     border-radius: var(--radius-sm);
     background-color: var(--color-bg-sunken);
     font-family: var(--font-mono);
@@ -132,7 +133,7 @@
   .c-kv { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: 0; margin: 0; }
   .c-kv__key, .c-kv__value {
     padding-block: var(--density-row);
-    border-block-end: var(--border-width) solid var(--color-border-default);
+    border-block-end: var(--border-width) solid var(--color-border-subtle);
   }
   .c-kv__key { color: var(--color-fg-muted); padding-inline-end: var(--space-6); }
   .c-kv__value { margin: 0; min-inline-size: 0; overflow-wrap: anywhere; }
@@ -149,7 +150,7 @@
     align-items: center;
     gap: var(--space-3);
     padding: var(--density-row) var(--density-pad);
-    border-block-end: var(--border-width) solid var(--color-border-default);
+    border-block-end: var(--border-width) solid var(--color-border-subtle);
     min-inline-size: 0;
   }
   .c-list__item:last-child { border-block-end: 0; }
@@ -161,5 +162,5 @@
 
   /* Divider with an optional label */
   .c-divider { display: flex; align-items: center; gap: var(--space-3); color: var(--color-fg-faint); font-size: var(--text-xs); }
-  .c-divider::before, .c-divider::after { content: ""; flex: 1; border-block-start: var(--border-width) solid var(--color-border-default); }
+  .c-divider::before, .c-divider::after { content: ""; flex: 1; border-block-start: var(--border-width) solid var(--color-border-subtle); }
 }

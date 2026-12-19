@@ -14,7 +14,7 @@
              diagram has a text alternative.                          */
 @layer components {
   .c-diagram { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; }
-  .c-diagram__frame { border: var(--border-width) solid var(--color-border-default); border-radius: var(--radius-md); background-color: var(--color-bg-surface); padding: var(--space-4); overflow-x: auto; }
+  .c-diagram__frame { border: var(--border-width) solid var(--color-border-subtle); border-radius: var(--radius-md); background-color: var(--color-bg-surface); padding: var(--space-4); overflow-x: auto; }
   .c-diagram__frame--grid {
     background-color: var(--color-bg-sunken);
     background-image: none; /* The clear surface replaces faux dotted texture. */
@@ -29,10 +29,10 @@
   .c-diagram__node--ok { fill: var(--color-bg-ok); stroke: var(--color-fg-ok); }
   .c-diagram__node--warn { fill: var(--color-bg-warn); stroke: var(--color-fg-warn); }
   .c-diagram__node--bad { fill: var(--color-bg-bad); stroke: var(--color-fg-bad); }
-  .c-diagram__node--muted { fill: var(--color-bg-sunken); stroke: var(--color-border-default); }
+  .c-diagram__node--muted { fill: var(--color-bg-sunken); stroke: var(--color-border-subtle); }
   .c-diagram__node--ghost { fill: none; stroke: var(--color-border-strong); stroke-dasharray: 4 4; }
 
-  .c-diagram__group { fill: color-mix(in srgb, var(--color-bg-sunken) 60%, transparent); stroke: var(--color-border-default); stroke-width: 1; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+  .c-diagram__group { fill: color-mix(in srgb, var(--color-bg-sunken) 60%, transparent); stroke: var(--color-border-subtle); stroke-width: 1; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
   .c-diagram__group-label { fill: var(--color-fg-muted); font-size: 12px; font-weight: var(--weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; }
 
   .c-diagram__edge { fill: none; stroke: var(--color-fg-faint); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }

@@ -4,8 +4,12 @@
              .c-switch  .c-input-group (> .c-input-group__affix + .c-input)
    States    :hover :focus-visible :disabled [aria-invalid="true"] :user-invalid
    Rules     Every control has a visible <label>. Hints and errors are tied
-             with aria-describedby. Errors say what to do next. Inputs keep
-             a 3:1 edge (--color-border-strong).                      */
+             with aria-describedby. Errors say what to do next. Text fields
+             and selects are tinted wells with a thin, light edge
+             (--color-border-default). Where that is not enough (contrast
+             themes, increased-contrast requests, forced colours, or
+             data-fields="outlined") they get the 3:1 edge
+             (--color-border-strong). Placeholder never replaces a label. */
 @layer components {
   .c-field { display: flex; flex-direction: column; gap: calc(var(--density-gap-sm) / 2); min-inline-size: 0; }
   .c-field__label { font-size: var(--density-text); font-weight: var(--weight-medium); color: var(--color-fg-default); }
@@ -23,13 +27,13 @@
     background-color: var(--color-fg-bad); color: var(--color-fg-inverse); font-size: 0.75em; font-weight: var(--weight-bold); }
 
   .c-input, .c-select, .c-textarea {
-    --field-border: var(--color-border-strong);
+    --field-border: var(--color-border-field, var(--color-border-default)); /* thin and light by default; stronger in contrast modes (themes.css) */
     inline-size: 100%;
     min-block-size: var(--density-control);
     padding-inline: max(var(--space-2), calc(var(--density-control) * 0.3));
     border: var(--border-width) solid var(--field-border);
     border-radius: var(--radius-sm);
-    background-color: var(--color-bg-surface);
+    background-color: var(--color-bg-field);
     color: var(--color-fg-default);
     font-size: max(var(--density-text), 1rem); /* 16 px floor stops mobile browsers zooming in */
     transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
@@ -37,16 +41,20 @@
   @media (pointer: fine) {
     .c-input, .c-select, .c-textarea { font-size: var(--density-text); }
   }
-  .c-input:hover, .c-select:hover, .c-textarea:hover { --field-border: var(--color-fg-muted); }
+  .c-input:hover, .c-select:hover, .c-textarea:hover { --field-border: var(--color-border-strong); }
   .c-input:focus-visible, .c-select:focus-visible, .c-textarea:focus-visible {
     outline: var(--focus-width) solid var(--color-focus);
     outline-offset: -1px;
     box-shadow: var(--focus-halo);
   }
   .c-input[aria-invalid="true"], .c-select[aria-invalid="true"], .c-textarea[aria-invalid="true"],
-  .c-input:user-invalid, .c-textarea:user-invalid { --field-border: var(--color-fg-bad); }
+  .c-input:user-invalid, .c-textarea:user-invalid { --field-border: var(--color-fg-bad); } /* an error is a full outline */
+  /* Windows forced colours drop backgrounds, so the edge returns there. */
+  @media (forced-colors: active) {
+    .c-input, .c-select, .c-textarea, .c-input-group { border-color: ButtonText; }
+  }
   .c-input--mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-  .c-input[readonly] { background-color: var(--color-bg-sunken); }
+  .c-input[readonly] { background-color: transparent; border-color: var(--color-border-subtle); }
 
   .c-textarea { padding-block: var(--space-2); min-block-size: 6rem; line-height: var(--leading-normal); field-sizing: content; }
 
@@ -60,9 +68,9 @@
   .c-input-group {
     display: flex;
     align-items: stretch;
-    border: var(--border-width) solid var(--color-border-strong);
+    border: var(--border-width) solid var(--color-border-field, var(--color-border-default));
     border-radius: var(--radius-sm);
-    background-color: var(--color-bg-surface);
+    background-color: var(--color-bg-field);
     overflow: hidden;
   }
   .c-input-group:focus-within { outline: var(--focus-width) solid var(--color-focus); outline-offset: -1px; box-shadow: var(--focus-halo); }
@@ -71,7 +79,7 @@
     display: inline-flex;
     align-items: center;
     padding-inline: var(--space-3);
-    background-color: var(--color-bg-sunken);
+    background-color: var(--color-bg-hover);
     color: var(--color-fg-muted);
     font-size: var(--text-sm);
     white-space: nowrap;
@@ -103,7 +111,7 @@
     gap: var(--space-3);
     align-items: flex-start;
     padding: var(--space-4);
-    border: var(--border-width) solid var(--color-border-default);
+    border: var(--border-width) solid var(--color-border-subtle);
     border-radius: var(--radius-md);
     background-color: var(--color-bg-surface);
     cursor: pointer;

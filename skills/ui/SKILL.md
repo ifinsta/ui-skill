@@ -133,13 +133,27 @@ Read `references/task-routing.md` and select a scope. For native Android, use `p
    (`data-theme`, `data-brand`, `data-density`) that works on `<html>` *or any
    subtree*. Every text pair passes **4.5:1** (3:1 for large text, control
    edges, focus rings and chart marks) in every theme and brand.
-3. **Hairlines, not heavy lines.** Every edge is 1 px. Cards use
-   `--color-border-default`; controls use `--color-border-strong` (3:1).
+3. **Space and tone first; lines are quiet and few.** Group with space and
+   the surface-on-canvas tone before reaching for a line. Where a line is
+   needed it is 1 px: structure (panel edges, row rules, bars) uses
+   `--color-border-subtle`; `--color-border-default` is for fills and
+   emphasis; only text fields and other controls that need a visible edge use
+   `--color-border-strong` (3:1) where a control is a glyph (checkbox, radio,
+   switch). Text fields and selects are tinted wells (`--color-bg-field`) with
+   a thin, light edge (`--color-border-default`), never a heavy box and never
+   no edge at all; an error draws a red outline. Do not box a thing that
+   already sits on its own surface, and do not rule both sides of a row. The
+   contrast theme, `data-contrast="enhanced"`, `prefers-contrast: more` and
+   forced colours restore the 3:1 field edge, and `data-fields="outlined"`
+   opts a product in. Without one of those, a field's edge is about 1.4:1
+   against its surround, below the 3:1 WCAG 1.4.11 asks for on field
+   boundaries; the tint, the visible label and the focus ring carry the rest.
+   Choose `outlined` for audiences who need it.
 4. **Flat surfaces, everywhere.** Depth comes from hierarchy, solid
    colour fields, typography, clean boundaries and whitespace. Only
    floating layers (menus, dialogs, toasts) use the overlay shadow;
    focus keeps its halo. No decorative colour transitions anywhere.
-5. **One grouped surface per section, hairline rows inside, never a card in a
+5. **One grouped surface per section, quiet rows inside, never a card in a
    card.** Several figures share one stat strip. On phones, panels dissolve
    into one continuous surface.
 6. **One accent means interactive.** Links, the primary button, focus and the

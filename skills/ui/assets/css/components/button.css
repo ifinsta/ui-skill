@@ -1,6 +1,6 @@
 /* c-button — actions.
    Anatomy   .c-button > .c-button__icon? + .c-button__label + .c-button__icon?
-   Variants  (default = secondary, outlined) --primary --quiet --danger
+   Variants  (default = secondary, tonal with a light edge) --primary --quiet --danger
    Sizes     --sm --lg   Shape: --icon (square, needs aria-label)  --block
    States    :hover :active :focus-visible :disabled [aria-busy="true"]
              [aria-pressed="true"] (toggle buttons)
@@ -10,9 +10,9 @@
   .c-button {
     --button-h: var(--density-control);
     --button-px: max(var(--space-2-5), calc(var(--density-control) * 0.42));
-    --button-bg: var(--color-bg-surface);
+    --button-bg: var(--color-bg-sunken);   /* tone, not a heavy outline, says "button"; the label names it */
     --button-fg: var(--color-fg-default);
-    --button-border: var(--color-border-strong);
+    --button-border: var(--color-border-default);
     --button-bg-hover: var(--color-bg-accent-wash);
     --button-border-hover: var(--color-border-strong);
 

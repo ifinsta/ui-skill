@@ -26,7 +26,7 @@
   }
   .c-table th, .c-table td {
     padding: var(--table-py) var(--space-3);
-    border-block-end: var(--border-width) solid var(--color-border-default);
+    border-block-end: var(--border-width) solid var(--color-border-subtle);
     text-align: start;
     vertical-align: middle;
     white-space: nowrap;
