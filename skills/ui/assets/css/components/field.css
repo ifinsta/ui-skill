@@ -33,7 +33,6 @@
     padding-inline: max(var(--space-2), calc(var(--density-control) * 0.3));
     border: var(--border-width) solid var(--field-border);
     border-radius: var(--radius-sm);
-    background-color: var(--color-bg-field);
     color: var(--color-fg-default);
     font-size: max(var(--density-text), 1rem); /* 16 px floor stops mobile browsers zooming in */
     transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
@@ -70,7 +69,6 @@
     align-items: stretch;
     border: var(--border-width) solid var(--color-border-field, var(--color-border-default));
     border-radius: var(--radius-sm);
-    background-color: var(--color-bg-field);
     overflow: hidden;
   }
   .c-input-group:focus-within { outline: var(--focus-width) solid var(--color-focus); outline-offset: -1px; box-shadow: var(--focus-halo); }
