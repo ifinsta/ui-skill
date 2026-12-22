@@ -25,6 +25,7 @@
     /* ---- 1. Primitives ---------------------------------------------------- */
     --ref-white: #ffffff;
     --ref-black: #000000;
+    --ref-paper: #f4f2ee;  /* light page ground */
 
     /* Cool neutral ramp (light) */
     --ref-n-25:  #f7f9fc;
@@ -86,8 +87,8 @@
 
     /* ---- 2. Semantic colour ---------------------------------------------- */
     /* Backgrounds */
-    --color-bg-canvas:        light-dark(var(--ref-n-100), var(--ref-d-950)); /* sparse pages */
-    --color-bg-canvas-dense:  light-dark(var(--ref-n-50),  var(--ref-d-925)); /* app/work pages */
+    --color-bg-canvas:        light-dark(var(--ref-paper), var(--ref-d-950)); /* sparse pages */
+    --color-bg-canvas-dense:  light-dark(var(--ref-paper), var(--ref-d-925)); /* app/work pages */
     --color-bg-surface:       light-dark(var(--ref-white), var(--ref-d-900)); /* cards, inputs */
     --color-bg-sunken:        light-dark(var(--ref-n-75),  var(--ref-d-975)); /* wells, code */
     --color-bg-hover:         light-dark(var(--ref-n-50),  var(--ref-d-850));
