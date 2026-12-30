@@ -3,6 +3,7 @@ contrast, warm theme, the 12 px floor and the preference hooks."""
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -34,16 +35,14 @@ class VisualAccessibilityTests(unittest.TestCase):
         self.assertEqual(len({d for _, d in dashes}), 3)
 
     def test_min_text_rule_flags_small_type(self):
-        d = Path(self.id().replace(".", "_") + "_tmp")
-        d.mkdir(exist_ok=True)
-        try:
-            (d / "bad.css").write_text("@layer components {\n  .c-x { font-size: 11px; }\n}\n")
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory).resolve()
+            (d / "bad.css").write_text(
+                "@layer components {\n  .c-x { font-size: 11px; }\n}\n", encoding="utf-8"
+            )
             r = run("scripts/check.py", "--css", str(d), "--no-contrast")
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
             self.assertIn("css/min-text", r.stdout + r.stderr)
-        finally:
-            for f in d.iterdir():
-                f.unlink()
-            d.rmdir()
 
     def test_text_tokens_never_below_12px(self):
         tokens = (CSS / "tokens.css").read_text()
